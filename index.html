@@ -347,7 +347,7 @@
       --accent-color: #334155;
     }
 
-    /* --- ГЛОБАЛЬНЫЙ МИНИМАЛИСТИЧНЫЙ РЕЖИМ (ИСПРАВЛЕНО: СПЛОШНЫЕ ЦВЕТА БЕЗ ГРАДИЕНТОВ) --- */
+    /* --- ГЛОБАЛЬНЫЙ МИНИМАЛИСТИЧНЫЙ РЕЖИМ (СПЛОШНЫЕ ЦВЕТА БЕЗ ГРАДИЕНТОВ) --- */
     body.minimal-mode .bg-animated {
       background: #090d16 !important;
       animation: none !important;
@@ -371,6 +371,9 @@
     body.minimal-mode .btn-icon-play {
       fill: #ffffff !important;
     }
+    body.minimal-mode.light-mode .btn-icon-play {
+      fill: #000000 !important;
+    }
     body.minimal-mode .top-brand {
       background: none !important;
       color: var(--text-main) !important;
@@ -392,6 +395,16 @@
     }
     body.minimal-mode .music-loader span {
       background: var(--text-main) !important;
+    }
+
+    /* Панелька в минималистичном режиме на мобильном */
+    body.minimal-mode .bottom-nav {
+      background: #000000 !important;
+      border: 1.5px solid var(--btn-border) !important;
+    }
+    body.minimal-mode.light-mode .bottom-nav {
+      background: #ffffff !important;
+      border: 1.5px solid var(--btn-border) !important;
     }
 
     * {
@@ -507,7 +520,8 @@
     .track-info,
     .progress-container,
     .controls,
-    .volume-container {
+    .volume-container,
+    .bottom-nav {
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.6s ease, transform 0.6s ease;
@@ -535,7 +549,7 @@
     }
     
     .settings-btn { transform: translateY(-25px); }
-    .cover-container { transform: scale(0.8) translateY(35px); }
+    .cover-container { transform: scale(0.8) translateY(35px); transition: transform 0.1s ease-out, opacity 0.6s ease; }
     .track-info { transform: translateY(35px); }
     .progress-container { transform: translateY(35px); }
     .controls { transform: translateY(35px); }
@@ -549,7 +563,6 @@
       transition-delay: 0.1s;
     }
 
-    /* СОСТОЯНИЕ АКТИВНОГО ПОИСКА (ИСПРАВЛЕНО: НЕ ЗАКРЫВАЕТ ПОИСК, ОСТАЕТСЯ СВЕРХУ) */
     body.app-started.search-active .top-brand {
       transform: translate(-50%, 0) scale(0.9);
     }
@@ -596,7 +609,14 @@
       transition-delay: 0.6s;
     }
 
-    /* ПОИСК (РАСПОЛОЖЕН ПОД ЛОГОТИПОМ PROMUSIC) */
+    body.app-started .bottom-nav {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+      transition-delay: 0.65s;
+    }
+
+    /* ПОИСК (НА ПК - ПОД PROMUSIC, НА ТЕЛЕФОНЕ - СВЕРХУ ПАНЕЛИ) */
     .search-container {
       position: fixed;
       top: 80px;
@@ -670,7 +690,7 @@
       background: var(--btn-hover-bg);
     }
 
-    /* КНОПКА НАСТРОЕК */
+    /* КНОПКА НАСТРОЕК (ДЛЯ ПК) */
     .settings-btn {
       position: fixed;
       top: 20px;
@@ -685,6 +705,7 @@
       align-items: center;
       justify-content: center;
       outline: none;
+      transition: transform 0.2s ease, color 0.2s ease;
     }
 
     .settings-btn:hover {
@@ -694,13 +715,18 @@
     }
 
     .settings-btn:active {
-      transform: scale(0.92) !important;
+      transform: scale(0.9) !important;
     }
 
     .settings-icon {
       width: 30px;
       height: 30px;
       fill: currentColor;
+    }
+
+    /* НИЖНЯЯ ПАНЕЛЬ ДЛЯ ТЕЛЕФОНОВ (MOBILE ONLY) */
+    .bottom-nav {
+      display: none;
     }
 
     /* МОДАЛЬНОЕ ОКНО НАСТРОЕК */
@@ -776,7 +802,7 @@
       margin-bottom: 10px;
     }
 
-    .theme-grid {
+    .theme-grid, .eq-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
@@ -796,6 +822,11 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-card:active {
+      transform: scale(0.92);
     }
 
     .theme-card:hover, .theme-card.active {
@@ -807,6 +838,31 @@
       width: 100%;
       height: 22px;
       border-radius: 8px;
+    }
+
+    .eq-btn {
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--btn-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .eq-btn:active {
+      transform: scale(0.92);
+    }
+
+    .eq-btn.active {
+      background: var(--play-btn-bg);
+      border-color: var(--btn-hover-border);
+      color: #ffffff;
+      box-shadow: 0 0 10px var(--brand-shadow);
     }
 
     .mode-toggle-container {
@@ -828,6 +884,11 @@
       border-radius: 20px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .mode-toggle-btn:active {
+      transform: scale(0.92);
     }
 
     /* ЭКРАН ЗАГРУЗКИ */
@@ -947,6 +1008,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      will-change: transform;
     }
 
     .cover-art {
@@ -1028,6 +1090,11 @@
       width: 100%;
     }
 
+    /* АНИМАЦИИ НАЖАТИЯ КНОПОК ВОСПРОИЗВЕДЕНИЯ И ПЕРЕКЛЮЧЕНИЯ */
+    .btn-side, .btn-naked, .btn-play {
+      transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
     .btn-side {
       background: var(--btn-bg);
       border: 2px solid var(--btn-border);
@@ -1043,6 +1110,11 @@
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     }
 
+    .btn-side:active {
+      transform: scale(0.85) !important;
+      filter: brightness(1.2);
+    }
+
     .btn-naked {
       background: transparent;
       border: none;
@@ -1054,6 +1126,10 @@
       cursor: pointer;
       color: var(--text-main);
       outline: none;
+    }
+
+    .btn-naked:active {
+      transform: scale(0.85) !important;
     }
 
     .btn-play {
@@ -1070,6 +1146,11 @@
       cursor: pointer;
       box-shadow: 0 0 20px var(--play-btn-shadow);
       outline: none;
+    }
+
+    .btn-play:active {
+      transform: scale(0.86) !important;
+      filter: brightness(1.25);
     }
 
     .btn-icon-side {
@@ -1145,7 +1226,6 @@
       visibility: visible;
     }
 
-    /* ЧЕРНЫЙ ЭКРАН С ТАЙМЕРОМ БЕЛАРУСИ */
     .screensaver.black-screen {
       background: #000000 !important;
     }
@@ -1190,7 +1270,7 @@
       font-size: clamp(1.1rem, 3.5vw, 1.6rem);
     }
 
-    /* ОПТИМИЗАЦИЯ ДЛЯ ТЕЛЕФОНОВ И НЕБОЛЬШИХ ЭКРАНОВ */
+    /* ОПТИМИЗАЦИЯ И СТИЛИ ДЛЯ ТЕЛЕФОНОВ (MOBILE) */
     @media (max-width: 768px) {
       * {
         backdrop-filter: none !important;
@@ -1210,35 +1290,27 @@
         display: none !important; 
       }
 
+      /* Скрываем верхнюю кнопку настроек на телефоне */
       .settings-btn {
-        display: flex !important;
-        position: fixed;
-        top: 15px;
-        left: 15px;
-        z-index: 150;
-        padding: 6px;
-      }
-
-      .settings-icon {
-        width: 26px;
-        height: 26px;
+        display: none !important;
       }
 
       .top-brand {
         top: 16px;
         font-size: clamp(1.3rem, 5.5vw, 1.8rem);
         transform: translate(-50%, 0);
+        cursor: default;
       }
 
       .search-container {
-        top: 58px;
+        top: 60px;
         width: 90%;
       }
 
       .app-container {
         justify-content: center;
         align-items: center;
-        padding: 95px 15px 20px 15px;
+        padding: 70px 15px 90px 15px; /* Отступ снизу под нижнюю панель */
         height: 100dvh;
       }
 
@@ -1247,10 +1319,9 @@
       }
 
       .cover-container {
-        width: clamp(160px, 40vw, 210px);
-        height: clamp(160px, 40vw, 210px);
+        width: clamp(160px, 42vw, 220px);
+        height: clamp(160px, 42vw, 220px);
         margin-bottom: 12px;
-        box-shadow: none !important;
       }
 
       .track-info {
@@ -1265,12 +1336,57 @@
         margin-top: 12px;
       }
 
-      .btn-side:active,
-      .btn-naked:active, 
-      .btn-play:active, 
-      .mode-toggle-btn:active, 
-      .theme-card:active {
-        transform: scale(0.9) !important;
+      /* НИЖНЯЯ СЛЕГКА ЗАROUNDED ПАНЕЛЬКА ДЛЯ ТЕЛЕФОНА */
+      .bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        width: 88%;
+        max-width: 360px;
+        height: 58px;
+        background: var(--btn-bg);
+        border: 1.5px solid var(--btn-border);
+        border-radius: 28px;
+        z-index: 1000;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 16px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      .bottom-nav-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        cursor: pointer;
+        outline: none;
+        transition: transform 0.15s ease, color 0.2s ease;
+      }
+
+      .bottom-nav-btn:active {
+        transform: scale(0.85) !important;
+      }
+
+      .bottom-nav-btn svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+      }
+
+      .bottom-nav-btn.center-search {
+        background: var(--play-btn-bg);
+        color: #ffffff;
+        box-shadow: 0 0 12px var(--brand-shadow);
+        width: 46px;
+        height: 46px;
       }
     }
 
@@ -1300,7 +1416,7 @@
   <div id="leaves-container"></div>
   <canvas id="burst-canvas"></canvas>
 
-  <!-- КНОПКА НАСТРОЕК -->
+  <!-- КНОПКА НАСТРОЕК (ДЛЯ ПК) -->
   <button class="settings-btn" id="openSettingsBtn" aria-label="Настройки">
     <svg class="settings-icon" viewBox="0 0 24 24">
       <path d="M12 15.5C10.07 15.5 8.5 13.93 8.5 12C8.5 10.07 10.07 8.5 12 8.5C13.93 8.5 15.5 10.07 15.5 12C15.5 13.93 13.93 15.5 12 15.5ZM19.43 12.98C19.47 12.66 19.5 12.34 19.5 12C19.5 11.66 19.47 11.34 19.43 11.02L21.54 9.37C21.73 9.22 21.78 8.95 21.66 8.73L19.66 5.27C19.54 5.05 19.27 4.97 19.05 5.05L16.56 6.05C16.04 5.66 15.5 5.32 14.87 5.07L14.5 2.42C14.46 2.18 14.25 2 14 2H10C9.75 2 9.54 2.18 9.5 2.42L9.13 5.07C8.5 5.32 7.96 5.66 7.44 6.05L4.95 5.05C4.73 4.96 4.46 5.05 4.34 5.27L2.34 8.73C2.21 8.95 2.27 9.22 2.46 9.37L4.57 11.02C4.53 11.34 4.5 11.66 4.5 12C4.5 12.34 4.53 12.66 4.57 12.98L2.46 14.63C2.27 14.78 2.21 15.05 2.34 15.27L4.34 18.73C4.46 18.95 4.73 19.03 4.95 18.95L7.44 17.95C7.96 18.34 8.5 18.68 9.13 18.93L9.5 21.58C9.54 21.82 9.75 22 10 22H14C14.25 22 14.46 21.82 14.5 21.58L14.87 18.93C15.5 18.68 16.04 18.34 16.56 17.95L19.05 18.95C19.27 19.04 19.54 18.95 19.66 18.73L21.66 15.27C21.78 15.05 21.73 14.78 21.54 14.63L19.43 12.98Z"/>
@@ -1351,6 +1467,16 @@
           </div>
         </div>
 
+        <div style="border-top: 1px solid var(--btn-border); margin-top: 12px; padding-top: 12px;">
+          <div class="settings-section-title">Режимы эквалайзера</div>
+          <div class="eq-grid">
+            <button class="eq-btn active" data-eq="normal">Обычный</button>
+            <button class="eq-btn" data-eq="movie">Кино</button>
+            <button class="eq-btn" data-eq="radio">Радио</button>
+            <button class="eq-btn" data-eq="maxbass">Максимальный басс</button>
+          </div>
+        </div>
+
         <div class="mode-toggle-container">
           <span>Светлая тема</span>
           <button class="mode-toggle-btn" id="toggleLightMode">ВЫКЛ</button>
@@ -1361,7 +1487,6 @@
           <button class="mode-toggle-btn" id="toggleMinimalMode">ВЫКЛ</button>
         </div>
 
-        <!-- ТАЙМЕР ВЫКЛЮЧЕНИЯ ПО ВРЕМЕНИ БЕЛАРУСИ (UTC+3) -->
         <div style="border-top: 1px solid var(--btn-border); margin-top: 12px; padding-top: 12px;">
           <div class="settings-section-title">Таймер выключения (Беларусь UTC+3)</div>
           <div class="mode-toggle-container" style="flex-direction: column; gap: 10px; align-items: stretch;">
@@ -1431,15 +1556,15 @@
       </div>
 
       <div class="controls">
-        <button class="btn-side" id="prevBtn">
+        <button class="btn-side" id="prevBtn" aria-label="Назад">
           <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
         </button>
         
-        <button class="btn-play" id="playBtn">
+        <button class="btn-play" id="playBtn" aria-label="Воспроизведение/Пауза">
           <svg class="btn-icon-play" viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
         </button>
 
-        <button class="btn-side" id="nextBtn">
+        <button class="btn-side" id="nextBtn" aria-label="Вперед">
           <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
         </button>
         
@@ -1455,6 +1580,21 @@
         <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="1">
       </div>
     </div>
+  </div>
+
+  <!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ (ТОЛЬКО НА ТЕЛЕФОНЕ) -->
+  <div class="bottom-nav" id="bottomNav">
+    <button class="bottom-nav-btn" id="mobileSettingsBtn" aria-label="Настройки">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 15.5C10.07 15.5 8.5 13.93 8.5 12C8.5 10.07 10.07 8.5 12 8.5C13.93 8.5 15.5 10.07 15.5 12C15.5 13.93 13.93 15.5 12 15.5ZM19.43 12.98C19.47 12.66 19.5 12.34 19.5 12C19.5 11.66 19.47 11.34 19.43 11.02L21.54 9.37C21.73 9.22 21.78 8.95 21.66 8.73L19.66 5.27C19.54 5.05 19.27 4.97 19.05 5.05L16.56 6.05C16.04 5.66 15.5 5.32 14.87 5.07L14.5 2.42C14.46 2.18 14.25 2 14 2H10C9.75 2 9.54 2.18 9.5 2.42L9.13 5.07C8.5 5.32 7.96 5.66 7.44 6.05L4.95 5.05C4.73 4.96 4.46 5.05 4.34 5.27L2.34 8.73C2.21 8.95 2.27 9.22 2.46 9.37L4.57 11.02C4.53 11.34 4.5 11.66 4.5 12C4.5 12.34 4.53 12.66 4.57 12.98L2.46 14.63C2.27 14.78 2.21 15.05 2.34 15.27L4.34 18.73C4.46 18.95 4.73 19.03 4.95 18.95L7.44 17.95C7.96 18.34 8.5 18.68 9.13 18.93L9.5 21.58C9.54 21.82 9.75 22 10 22H14C14.25 22 14.46 21.82 14.5 21.58L14.87 18.93C15.5 18.68 16.04 18.34 16.56 17.95L19.05 18.95C19.27 19.04 19.54 18.95 19.66 18.73L21.66 15.27C21.78 15.05 21.73 14.78 21.54 14.63L19.43 12.98Z"/>
+      </svg>
+    </button>
+
+    <button class="bottom-nav-btn center-search" id="mobileSearchBtn" aria-label="Поиск">
+      <svg viewBox="0 0 24 24">
+        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+      </svg>
+    </button>
   </div>
 
   <audio id="audioPlayer"></audio>
@@ -1489,10 +1629,11 @@
     let currentTrackIndex = 0; 
     let isDraggingSlider = false;
 
-    // --- ЭКВАЛАЙЗЕР И АУДИОКОНТЕКСТ ---
+    // --- ЭКВАЛАЙЗЕР И СВЕРХЧУВСТВИТЕЛЬНЫЙ ВИЗУАЛИЗАТОР ---
     let audioCtx;
     let analyser;
     let source;
+    let eqLow, eqMid, eqHigh;
     let isAudioCtxInit = false;
 
     function initAudioVisualizer() {
@@ -1500,10 +1641,32 @@
       try {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 64; 
+        analyser.fftSize = 128;
+        analyser.smoothingTimeConstant = 0.75; // Высокая отзывчивость
+
+        // Фильтры Эквалайзера
+        eqLow = audioCtx.createBiquadFilter();
+        eqLow.type = "lowshelf";
+        eqLow.frequency.value = 250;
+
+        eqMid = audioCtx.createBiquadFilter();
+        eqMid.type = "peaking";
+        eqMid.frequency.value = 1500;
+        eqMid.Q.value = 1;
+
+        eqHigh = audioCtx.createBiquadFilter();
+        eqHigh.type = "highshelf";
+        eqHigh.frequency.value = 4000;
+
         source = audioCtx.createMediaElementSource(audioPlayer);
-        source.connect(analyser);
+        
+        // Цепочка подключения: Source -> Low -> Mid -> High -> Analyser -> Output
+        source.connect(eqLow);
+        eqLow.connect(eqMid);
+        eqMid.connect(eqHigh);
+        eqHigh.connect(analyser);
         analyser.connect(audioCtx.destination);
+
         isAudioCtxInit = true;
         visualizeEqualizer();
       } catch (err) {
@@ -1521,22 +1684,54 @@
       const data = new Uint8Array(analyser.frequencyBinCount);
       analyser.getByteFrequencyData(data);
       
-      let bassSum = 0;
-      for(let i = 0; i < 5; i++) {
-         bassSum += data[i];
+      // Сверхчувствительный расчет низких частот и баса
+      let sum = 0;
+      let count = Math.min(8, data.length);
+      for(let i = 0; i < count; i++) {
+         sum += data[i];
       }
-      let bassAvg = bassSum / 5;
+      let avg = sum / count;
       
-      let scale = 1;
-      if (bassAvg > 50) { 
-         let intensity = Math.pow((bassAvg - 50) / 205, 1.5); 
-         scale = 1 + (intensity * 0.4); 
+      if (avg > 5) { 
+         let intensity = (avg - 5) / 250;
+         let scale = 1 + (Math.pow(intensity, 1.2) * 0.16); 
+         coverContainer.style.transform = `scale(${scale.toFixed(3)})`;
+      } else {
+         coverContainer.style.transform = `scale(1)`;
       }
-      
-      coverContainer.style.transform = `scale(${scale})`;
     }
 
-    // --- РАСТЯГИВАНИЕ И ТОЧНОЕ УПРАВЛЕНИЕ ПОЛЗУНКОМ ГРОМКОСТИ НА СЕНСОРЕ ---
+    // Режимы эквалайзера
+    function setEqPreset(preset) {
+      if (!isAudioCtxInit) initAudioVisualizer();
+      if (!eqLow || !eqMid || !eqHigh) return;
+
+      switch(preset) {
+        case 'movie':
+          eqLow.gain.value = 5;
+          eqMid.gain.value = -3;
+          eqHigh.gain.value = 4;
+          break;
+        case 'radio':
+          eqLow.gain.value = -7;
+          eqMid.gain.value = 7;
+          eqHigh.gain.value = -5;
+          break;
+        case 'maxbass':
+          eqLow.gain.value = 14;
+          eqMid.gain.value = 1;
+          eqHigh.gain.value = -2;
+          break;
+        case 'normal':
+        default:
+          eqLow.gain.value = 0;
+          eqMid.gain.value = 0;
+          eqHigh.gain.value = 0;
+          break;
+      }
+    }
+
+    // --- УПРАВЛЕНИЕ ПОЛЗУНКОМ ГРОМКОСТИ НА СЕНСОРЕ ---
     let volDrag = false;
     let volBaseRect;
 
@@ -1559,7 +1754,6 @@
 
     document.addEventListener('pointermove', (e) => {
       if (!volDrag) return;
-      
       let pointerX = e.clientX;
       let rightEdge = volBaseRect.right;
       
@@ -1585,12 +1779,13 @@
       }
     });
 
-    // --- УМНАЯ ЛОГИКА ПОИСКА ПЕСЕН ---
+    // --- УМНАЯ ЛОГИКА ПОИСКА (ПК И МОБИЛЬНЫЕ) ---
     const topBrandBtn = document.getElementById('topBrandBtn');
     const searchInput = document.getElementById('searchInput');
     const searchResults = document.getElementById('searchResults');
+    const mobileSearchBtn = document.getElementById('mobileSearchBtn');
 
-    topBrandBtn.addEventListener('click', () => {
+    function toggleSearch() {
       document.body.classList.toggle('search-active');
       if (document.body.classList.contains('search-active')) {
         setTimeout(() => searchInput.focus(), 100);
@@ -1599,6 +1794,18 @@
         searchInput.value = '';
         searchResults.style.display = 'none';
       }
+    }
+
+    // На ПК клик по логотипу открывает поиск
+    topBrandBtn.addEventListener('click', () => {
+      if (window.innerWidth > 768) {
+        toggleSearch();
+      }
+    });
+
+    // На телефоне клик по центральной кнопке снизу открывает поиск
+    mobileSearchBtn.addEventListener('click', () => {
+      toggleSearch();
     });
 
     searchInput.addEventListener('input', (e) => {
@@ -1631,47 +1838,25 @@
         return;
       }
 
-      // Подсчет релевантности треков
       const scored = playlist.map((file, index) => {
         const name = file.name.replace(/\.[^/.]+$/, "").toLowerCase();
         let score = 0;
 
-        if (name === q) {
-          score = 1000; // Точное совпадение
-        } else if (name.startsWith(q)) {
-          score = 500 + (q.length / name.length) * 100; // Начинается с этого слова
-        } else if (name.includes(q)) {
-          score = 200 + (q.length / name.length) * 100; // Содержит фразу
-        } else {
-          // Проверка по отдельным словам и символам
+        if (name === q) score = 1000;
+        else if (name.startsWith(q)) score = 500 + (q.length / name.length) * 100;
+        else if (name.includes(q)) score = 200 + (q.length / name.length) * 100;
+        else {
           const words = q.split(/\s+/);
           let wordMatches = 0;
           words.forEach(w => {
             if (w && name.includes(w)) wordMatches++;
           });
-
-          if (wordMatches > 0) {
-            score = 50 * wordMatches;
-          } else {
-            let lastIdx = -1;
-            let charMatches = 0;
-            for (let i = 0; i < q.length; i++) {
-              const idx = name.indexOf(q[i], lastIdx + 1);
-              if (idx > lastIdx) {
-                charMatches++;
-                lastIdx = idx;
-              }
-            }
-            if (charMatches === q.length && q.length > 1) {
-              score = 10;
-            }
-          }
+          if (wordMatches > 0) score = 50 * wordMatches;
         }
 
         return { file, index, score };
       });
 
-      // Сортировка по убыванию совпадений
       const matched = scored.filter(item => item.score > 0).sort((a, b) => b.score - a.score);
 
       if (matched.length === 0) {
@@ -1693,7 +1878,7 @@
       searchResults.style.display = 'flex';
     }
 
-    // --- ТАЙМЕР ЗАГРУЗКИ 2 СЕКУНДЫ ---
+    // --- ЭКРАН ЗАГРУЗКИ ---
     let isSplashLoaded = false;
     const splashLoader = document.getElementById('splashLoader');
     const splashHint = document.getElementById('splashHint');
@@ -1712,9 +1897,7 @@
     });
 
     // --- ДОБАВЛЕНИЕ МУЗЫКИ (+) ---
-    addMusicBtn.addEventListener('click', () => {
-      audioInput.click();
-    });
+    addMusicBtn.addEventListener('click', () => audioInput.click());
 
     audioInput.addEventListener('change', (e) => {
       const files = Array.from(e.target.files);
@@ -1752,7 +1935,6 @@
       jsmediatags.read(file, {
         onSuccess: function(tag) {
           const tags = tag.tags;
-          
           if (tags.title) trackTitle.textContent = tags.title;
           if (tags.artist) trackArtist.textContent = tags.artist;
 
@@ -1765,14 +1947,12 @@
             }
             const base64 = window.btoa(base64String);
             const imageUrl = `data:${format};base64,${base64}`;
-            
             coverArt.innerHTML = `<img src="${imageUrl}" alt="Cover">`;
           } else {
             resetCover();
           }
         },
         onError: function(error) {
-          console.log("Ошибка чтения тегов:", error);
           resetCover();
         }
       });
@@ -1813,7 +1993,6 @@
       }
     });
 
-    // --- КНОПКИ ВПЕРЕД / НАЗАД ---
     prevBtn.addEventListener('click', () => {
       if (playlist.length === 0) return;
       currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
@@ -1877,127 +2056,61 @@
       }
     });
 
-    // --- УПРАВЛЕНИЕ ГРОМКОСТЬЮ ---
     volumeSlider.addEventListener('input', (e) => {
       audioPlayer.volume = e.target.value;
     });
 
-    // --- НАСТРОИКИ (ТЕМЫ И РЕЖИМЫ) ---
+    // --- НАСТРОИКИ, ТЕМЫ И ЭКВАЛАЙЗЕР ---
     const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const mobileSettingsBtn = document.getElementById('mobileSettingsBtn');
     const closeSettingsBtn = document.getElementById('closeSettingsBtn');
     const settingsModal = document.getElementById('settingsModal');
     const themeCards = document.querySelectorAll('.theme-card');
+    const eqBtns = document.querySelectorAll('.eq-btn');
     
     const toggleLightMode = document.getElementById('toggleLightMode');
     const toggleMinimalMode = document.getElementById('toggleMinimalMode');
 
-    if (openSettingsBtn) {
-      openSettingsBtn.addEventListener('click', () => settingsModal.classList.add('active'));
+    function openSettings() {
+      settingsModal.classList.add('active');
     }
+
+    if (openSettingsBtn) openSettingsBtn.addEventListener('click', openSettings);
+    if (mobileSettingsBtn) mobileSettingsBtn.addEventListener('click', openSettings);
     
     closeSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('active'));
 
+    // Переключение тем
     themeCards.forEach(card => {
       card.addEventListener('click', () => {
         themeCards.forEach(c => c.classList.remove('active'));
         card.classList.add('active');
-        
         const themeNum = card.dataset.theme;
-        document.body.className = document.body.className.replace(/theme-\d/, `theme-${themeNum}`);
+        document.body.className = document.body.className.replace(/theme-\d+/g, `theme-${themeNum}`);
       });
     });
 
+    // Пресеты эквалайзера
+    eqBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        eqBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setEqPreset(btn.dataset.eq);
+      });
+    });
+
+    // Светлый режим
     toggleLightMode.addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
-      if (document.body.classList.contains('light-mode')) {
-        toggleLightMode.textContent = "ВКЛ";
-      } else {
-        toggleLightMode.textContent = "ВЫКЛ";
-      }
+      const isLight = document.body.classList.contains('light-mode');
+      toggleLightMode.textContent = isLight ? 'ВКЛ' : 'ВЫКЛ';
     });
 
+    // Минималистичный режим
     toggleMinimalMode.addEventListener('click', () => {
       document.body.classList.toggle('minimal-mode');
-      if (document.body.classList.contains('minimal-mode')) {
-        toggleMinimalMode.textContent = "ВКЛ";
-      } else {
-        toggleMinimalMode.textContent = "ВЫКЛ";
-      }
-    });
-
-    // --- ТАЙМЕР ВЫКЛЮЧЕНИЯ И ЧЕРНЫЙ ЭКРАН (БЕЛАРУСЬ UTC+3) ---
-    let sleepTimerTime = null;
-    let isSleepTimerActive = false;
-
-    const sleepTimeInput = document.getElementById('sleepTimeInput');
-    const toggleSleepTimerBtn = document.getElementById('toggleSleepTimerBtn');
-    const sleepTimerStatus = document.getElementById('sleepTimerStatus');
-
-    toggleSleepTimerBtn.addEventListener('click', () => {
-      if (isSleepTimerActive) {
-        isSleepTimerActive = false;
-        toggleSleepTimerBtn.textContent = "Включить таймер";
-        toggleSleepTimerBtn.style.background = "var(--play-btn-bg)";
-        sleepTimerStatus.style.display = "none";
-      } else {
-        if (!sleepTimeInput.value) {
-          alert("Пожалуйста, выберите время таймера!");
-          return;
-        }
-        sleepTimerTime = sleepTimeInput.value; // ЧЧ:ММ
-        isSleepTimerActive = true;
-        toggleSleepTimerBtn.textContent = "Выключить таймер";
-        toggleSleepTimerBtn.style.background = "#e11d48";
-        sleepTimerStatus.textContent = `Музыка выключится в ${sleepTimerTime} (Беларусь)`;
-        sleepTimerStatus.style.display = "block";
-      }
-    });
-
-    function getBelarusTimeString() {
-      return new Date().toLocaleTimeString("ru-RU", { 
-        timeZone: "Europe/Minsk", 
-        hour: "2-digit", 
-        minute: "2-digit", 
-        second: "2-digit" 
-      });
-    }
-
-    function getBelarusHM() {
-      return new Date().toLocaleTimeString("ru-RU", { 
-        timeZone: "Europe/Minsk", 
-        hour: "2-digit", 
-        minute: "2-digit" 
-      });
-    }
-
-    setInterval(() => {
-      const currentHM = getBelarusHM();
-
-      if (screensaver.classList.contains('active')) {
-        screensaverTime.textContent = getBelarusTimeString();
-      }
-
-      if (isSleepTimerActive && currentHM === sleepTimerTime) {
-        isSleepTimerActive = false;
-        toggleSleepTimerBtn.textContent = "Включить таймер";
-        toggleSleepTimerBtn.style.background = "var(--play-btn-bg)";
-        sleepTimerStatus.style.display = "none";
-
-        if (isPlaying) {
-          audioPlayer.pause();
-          isPlaying = false;
-          updatePlayIcon();
-        }
-
-        screensaver.classList.add('active', 'black-screen');
-        screensaverText.textContent = "Нажмите для отклика";
-        screensaverTime.textContent = getBelarusTimeString();
-      }
-    }, 1000);
-
-    screensaver.addEventListener('click', () => {
-      screensaver.classList.remove('active', 'black-screen');
-      screensaverText.textContent = "PROMUSIC";
+      const isMinimal = document.body.classList.contains('minimal-mode');
+      toggleMinimalMode.textContent = isMinimal ? 'ВКЛ' : 'ВЫКЛ';
     });
   </script>
 </body>
