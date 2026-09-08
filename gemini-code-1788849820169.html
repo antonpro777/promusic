@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>PROMUSIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+  
+  <style>
+    /* 1. ОСНОВНАЯ СИНЯЯ ТЕМА (ТЁМНАЯ) */
+    body.theme-1 {
+      --bg-gradient: linear-gradient(-45deg, #020617, #050e26, #091a42, #0d2859, #040a1a);
+      --cloud-1: radial-gradient(circle, rgba(0, 55, 180, 0.45) 0%, rgba(2, 6, 23, 0.6) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(10, 35, 90, 0.5) 0%, rgba(2, 6, 23, 0.7) 70%, transparent 100%);
+      --text-main: #ffffff;
+      --text-sub: #3b82f6;
+      --brand-gradient: linear-gradient(135deg, #ffffff 0%, #3b82f6 50%, #1d4ed8 100%);
+      --brand-shadow: rgba(29, 78, 216, 0.6);
+      --btn-bg: rgba(10, 25, 55, 0.95);
+      --btn-border: rgba(37, 99, 235, 0.4);
+      --btn-hover-bg: rgba(29, 78, 216, 0.4);
+      --btn-hover-border: #3b82f6;
+      --play-btn-bg: linear-gradient(135deg, #1d4ed8 0%, #0033aa 100%);
+      --play-btn-shadow: rgba(29, 78, 216, 0.8);
+      --progress-bg: rgba(255, 255, 255, 0.12);
+      --progress-fill: linear-gradient(90deg, #1d4ed8, #2563eb);
+      --splash-bg: rgba(2, 6, 23, 0.85);
+      --accent-color: #2563eb;
+    }
+
+    /* 1. ОСНОВНАЯ СИНЯЯ ТЕМА (СВЕТЛАЯ) */
+    body.theme-1.light-mode {
+      --bg-gradient: linear-gradient(-45deg, #bde0fe, #48cae4, #0096c7, #023e8a, #0077b6, #90e0ef);
+      --cloud-1: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(72, 202, 228, 0.4) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(0, 180, 216, 0.75) 0%, rgba(189, 224, 254, 0.3) 70%, transparent 100%);
+      --text-main: #03045e;
+      --text-sub: #0077b6;
+      --brand-gradient: linear-gradient(135deg, #03045e 0%, #0077b6 50%, #00b4d8 100%);
+      --brand-shadow: rgba(0, 180, 216, 0.5);
+      --btn-bg: rgba(255, 255, 255, 0.95);
+      --btn-border: rgba(3, 4, 94, 0.4);
+      --btn-hover-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover-border: #0077b6;
+      --play-btn-bg: linear-gradient(135deg, #03045e 0%, #0077b6 100%);
+      --play-btn-shadow: rgba(3, 4, 94, 0.6);
+      --progress-bg: rgba(3, 4, 94, 0.2);
+      --progress-fill: linear-gradient(90deg, #03045e, #00b4d8);
+      --splash-bg: rgba(189, 224, 254, 0.45);
+      --accent-color: #0077b6;
+    }
+
+    /* 2. НЕОНОВАЯ ФИОЛЕТОВАЯ ТЕМА (ТЁМНАЯ) */
+    body.theme-2 {
+      --bg-gradient: linear-gradient(-45deg, #0f051d, #240046, #3c096c, #5a189a, #10002b);
+      --cloud-1: radial-gradient(circle, rgba(157, 78, 221, 0.45) 0%, rgba(15, 5, 29, 0.6) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(114, 9, 183, 0.5) 0%, rgba(15, 5, 29, 0.7) 70%, transparent 100%);
+      --text-main: #ffffff;
+      --text-sub: #e0aaff;
+      --brand-gradient: linear-gradient(135deg, #ffffff 0%, #c77dff 50%, #7b2cbf 100%);
+      --brand-shadow: rgba(157, 78, 221, 0.7);
+      --btn-bg: rgba(36, 0, 70, 0.95);
+      --btn-border: rgba(157, 78, 221, 0.4);
+      --btn-hover-bg: rgba(123, 44, 191, 0.4);
+      --btn-hover-border: #c77dff;
+      --play-btn-bg: linear-gradient(135deg, #9d4edd 0%, #5a189a 100%);
+      --play-btn-shadow: rgba(157, 78, 221, 0.8);
+      --progress-bg: rgba(255, 255, 255, 0.12);
+      --progress-fill: linear-gradient(90deg, #7b2cbf, #c77dff);
+      --splash-bg: rgba(15, 5, 29, 0.85);
+      --accent-color: #9d4edd;
+    }
+
+    /* 2. НЕОНОВАЯ ФИОЛЕТОВАЯ ТЕМА (СВЕТЛАЯ) */
+    body.theme-2.light-mode {
+      --bg-gradient: linear-gradient(-45deg, #f3e8ff, #e9d5ff, #d8b4fe, #c084fc, #a855f7);
+      --cloud-1: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(216, 180, 254, 0.4) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(192, 132, 252, 0.75) 0%, rgba(243, 232, 255, 0.3) 70%, transparent 100%);
+      --text-main: #3b0764;
+      --text-sub: #7e22ce;
+      --brand-gradient: linear-gradient(135deg, #3b0764 0%, #7e22ce 50%, #a855f7 100%);
+      --brand-shadow: rgba(168, 85, 247, 0.5);
+      --btn-bg: rgba(255, 255, 255, 0.95);
+      --btn-border: rgba(59, 7, 100, 0.4);
+      --btn-hover-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover-border: #7e22ce;
+      --play-btn-bg: linear-gradient(135deg, #581c87 0%, #7e22ce 100%);
+      --play-btn-shadow: rgba(88, 28, 135, 0.6);
+      --progress-bg: rgba(59, 7, 100, 0.2);
+      --progress-fill: linear-gradient(90deg, #581c87, #a855f7);
+      --splash-bg: rgba(243, 232, 255, 0.5);
+      --accent-color: #7e22ce;
+    }
+
+    /* 3. ИЗУМРУДНАЯ ТЕМА (ТЁМНАЯ) */
+    body.theme-3 {
+      --bg-gradient: linear-gradient(-45deg, #022c22, #064e3b, #047857, #059669, #011e17);
+      --cloud-1: radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, rgba(2, 44, 34, 0.6) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(5, 150, 105, 0.5) 0%, rgba(2, 44, 34, 0.7) 70%, transparent 100%);
+      --text-main: #ffffff;
+      --text-sub: #34d399;
+      --brand-gradient: linear-gradient(135deg, #ffffff 0%, #34d399 50%, #059669 100%);
+      --brand-shadow: rgba(16, 185, 129, 0.6);
+      --btn-bg: rgba(6, 78, 59, 0.95);
+      --btn-border: rgba(16, 185, 129, 0.4);
+      --btn-hover-bg: rgba(4, 120, 87, 0.4);
+      --btn-hover-border: #34d399;
+      --play-btn-bg: linear-gradient(135deg, #059669 0%, #022c22 100%);
+      --play-btn-shadow: rgba(16, 185, 129, 0.8);
+      --progress-bg: rgba(255, 255, 255, 0.12);
+      --progress-fill: linear-gradient(90deg, #059669, #34d399);
+      --splash-bg: rgba(2, 44, 34, 0.85);
+      --accent-color: #10b981;
+    }
+
+    /* 3. ИЗУМРУДНАЯ ТЕМА (СВЕТЛАЯ) */
+    body.theme-3.light-mode {
+      --bg-gradient: linear-gradient(-45deg, #ecfdf5, #d1fae5, #a7f3d0, #6ee7b7, #34d399);
+      --cloud-1: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(167, 243, 208, 0.4) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(110, 231, 183, 0.75) 0%, rgba(236, 253, 245, 0.3) 70%, transparent 100%);
+      --text-main: #064e3b;
+      --text-sub: #047857;
+      --brand-gradient: linear-gradient(135deg, #064e3b 0%, #047857 50%, #10b981 100%);
+      --brand-shadow: rgba(16, 185, 129, 0.5);
+      --btn-bg: rgba(255, 255, 255, 0.95);
+      --btn-border: rgba(6, 78, 59, 0.4);
+      --btn-hover-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover-border: #047857;
+      --play-btn-bg: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      --play-btn-shadow: rgba(6, 78, 59, 0.6);
+      --progress-bg: rgba(6, 78, 59, 0.2);
+      --progress-fill: linear-gradient(90deg, #064e3b, #10b981);
+      --splash-bg: rgba(236, 253, 245, 0.5);
+      --accent-color: #047857;
+    }
+
+    /* 4. ЗАКАТНАЯ ТЕМА (ТЁМНАЯ) */
+    body.theme-4 {
+      --bg-gradient: linear-gradient(-45deg, #1c0a00, #431407, #7c2d12, #c2410c, #ea580c);
+      --cloud-1: radial-gradient(circle, rgba(249, 115, 22, 0.45) 0%, rgba(28, 10, 0, 0.6) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(194, 65, 12, 0.5) 0%, rgba(28, 10, 0, 0.7) 70%, transparent 100%);
+      --text-main: #ffffff;
+      --text-sub: #fb923c;
+      --brand-gradient: linear-gradient(135deg, #ffffff 0%, #fb923c 50%, #ea580c 100%);
+      --brand-shadow: rgba(249, 115, 22, 0.6);
+      --btn-bg: rgba(67, 20, 7, 0.95);
+      --btn-border: rgba(249, 115, 22, 0.4);
+      --btn-hover-bg: rgba(124, 45, 18, 0.4);
+      --btn-hover-border: #fb923c;
+      --play-btn-bg: linear-gradient(135deg, #c2410c 0%, #431407 100%);
+      --play-btn-shadow: rgba(249, 115, 22, 0.8);
+      --progress-bg: rgba(255, 255, 255, 0.12);
+      --progress-fill: linear-gradient(90deg, #c2410c, #fb923c);
+      --splash-bg: rgba(28, 10, 0, 0.85);
+      --accent-color: #f97316;
+    }
+
+    /* 4. ЗАКАТНАЯ ТЕМА (СВЕТЛАЯ) */
+    body.theme-4.light-mode {
+      --bg-gradient: linear-gradient(-45deg, #fff7ed, #ffedd5, #fed7aa, #fb923c, #f97316);
+      --cloud-1: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(254, 215, 170, 0.4) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(251, 146, 60, 0.75) 0%, rgba(255, 247, 237, 0.3) 70%, transparent 100%);
+      --text-main: #7c2d12;
+      --text-sub: #c2410c;
+      --brand-gradient: linear-gradient(135deg, #7c2d12 0%, #c2410c 50%, #f97316 100%);
+      --brand-shadow: rgba(249, 115, 22, 0.5);
+      --btn-bg: rgba(255, 255, 255, 0.95);
+      --btn-border: rgba(124, 45, 18, 0.4);
+      --btn-hover-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover-border: #c2410c;
+      --play-btn-bg: linear-gradient(135deg, #7c2d12 0%, #c2410c 100%);
+      --play-btn-shadow: rgba(124, 45, 18, 0.6);
+      --progress-bg: rgba(124, 45, 18, 0.2);
+      --progress-fill: linear-gradient(90deg, #7c2d12, #f97316);
+      --splash-bg: rgba(255, 247, 237, 0.5);
+      --accent-color: #c2410c;
+    }
+
+    /* 5. ВИШНЕВАЯ ТЕМА (ТЁМНАЯ) */
+    body.theme-5 {
+      --bg-gradient: linear-gradient(-45deg, #1a0510, #3d0a1f, #701133, #a3174a, #1a0510);
+      --cloud-1: radial-gradient(circle, rgba(225, 29, 72, 0.45) 0%, rgba(26, 5, 16, 0.6) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(159, 18, 57, 0.5) 0%, rgba(26, 5, 16, 0.7) 70%, transparent 100%);
+      --text-main: #ffffff;
+      --text-sub: #fda4af;
+      --brand-gradient: linear-gradient(135deg, #ffffff 0%, #fb7185 50%, #e11d48 100%);
+      --brand-shadow: rgba(225, 29, 72, 0.6);
+      --btn-bg: rgba(61, 10, 31, 0.95);
+      --btn-border: rgba(225, 29, 72, 0.4);
+      --btn-hover-bg: rgba(112, 17, 51, 0.4);
+      --btn-hover-border: #fb7185;
+      --play-btn-bg: linear-gradient(135deg, #e11d48 0%, #881337 100%);
+      --play-btn-shadow: rgba(225, 29, 72, 0.8);
+      --progress-bg: rgba(255, 255, 255, 0.12);
+      --progress-fill: linear-gradient(90deg, #9f1239, #f43f5e);
+      --splash-bg: rgba(26, 5, 16, 0.85);
+      --accent-color: #e11d48;
+    }
+
+    /* 5. ВИШНЕВАЯ ТЕМА (СВЕТЛАЯ) */
+    body.theme-5.light-mode {
+      --bg-gradient: linear-gradient(-45deg, #ffe4e6, #fecdd3, #fda4af, #fb7185, #f43f5e);
+      --cloud-1: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(254, 205, 211, 0.4) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(251, 113, 133, 0.75) 0%, rgba(255, 228, 230, 0.3) 70%, transparent 100%);
+      --text-main: #4c0519;
+      --text-sub: #881337;
+      --brand-gradient: linear-gradient(135deg, #4c0519 0%, #9f1239 50%, #e11d48 100%);
+      --brand-shadow: rgba(225, 29, 72, 0.5);
+      --btn-bg: rgba(255, 255, 255, 0.95);
+      --btn-border: rgba(136, 19, 55, 0.4);
+      --btn-hover-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover-border: #e11d48;
+      --play-btn-bg: linear-gradient(135deg, #881337 0%, #e11d48 100%);
+      --play-btn-shadow: rgba(159, 18, 57, 0.6);
+      --progress-bg: rgba(136, 19, 55, 0.2);
+      --progress-fill: linear-gradient(90deg, #881337, #e11d48);
+      --splash-bg: rgba(255, 228, 230, 0.5);
+      --accent-color: #e11d48;
+    }
+
+    /* 6. ЗОЛОТАЯ ТЕМА (ТЁМНАЯ) */
+    body.theme-6 {
+      --bg-gradient: linear-gradient(-45deg, #1c1917, #292524, #44403c, #78716c, #1c1917);
+      --cloud-1: radial-gradient(circle, rgba(234, 179, 8, 0.45) 0%, rgba(28, 25, 23, 0.6) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(202, 138, 4, 0.5) 0%, rgba(28, 25, 23, 0.7) 70%, transparent 100%);
+      --text-main: #ffffff;
+      --text-sub: #fde047;
+      --brand-gradient: linear-gradient(135deg, #ffffff 0%, #facc15 50%, #eab308 100%);
+      --brand-shadow: rgba(234, 179, 8, 0.6);
+      --btn-bg: rgba(41, 37, 36, 0.95);
+      --btn-border: rgba(234, 179, 8, 0.4);
+      --btn-hover-bg: rgba(68, 64, 60, 0.4);
+      --btn-hover-border: #facc15;
+      --play-btn-bg: linear-gradient(135deg, #eab308 0%, #854d0e 100%);
+      --play-btn-shadow: rgba(234, 179, 8, 0.8);
+      --progress-bg: rgba(255, 255, 255, 0.12);
+      --progress-fill: linear-gradient(90deg, #ca8a04, #facc15);
+      --splash-bg: rgba(28, 25, 23, 0.85);
+      --accent-color: #eab308;
+    }
+
+    /* 6. ЗОЛОТАЯ ТЕМА (СВЕТЛАЯ) */
+    body.theme-6.light-mode {
+      --bg-gradient: linear-gradient(-45deg, #fefce8, #fef08a, #fde047, #facc15, #eab308);
+      --cloud-1: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(253, 224, 71, 0.4) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(250, 204, 21, 0.75) 0%, rgba(254, 252, 232, 0.3) 70%, transparent 100%);
+      --text-main: #422006;
+      --text-sub: #854d0e;
+      --brand-gradient: linear-gradient(135deg, #422006 0%, #a16207 50%, #ca8a04 100%);
+      --brand-shadow: rgba(202, 138, 4, 0.5);
+      --btn-bg: rgba(255, 255, 255, 0.95);
+      --btn-border: rgba(113, 63, 18, 0.4);
+      --btn-hover-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover-border: #ca8a04;
+      --play-btn-bg: linear-gradient(135deg, #a16207 0%, #eab308 100%);
+      --play-btn-shadow: rgba(161, 98, 7, 0.6);
+      --progress-bg: rgba(113, 63, 18, 0.2);
+      --progress-fill: linear-gradient(90deg, #854d0e, #ca8a04);
+      --splash-bg: rgba(254, 252, 232, 0.5);
+      --accent-color: #ca8a04;
+    }
+
+    /* 7. КИБЕРПАНК ТЕМА (ТЁМНАЯ) */
+    body.theme-7 {
+      --bg-gradient: linear-gradient(-45deg, #021a24, #042f3e, #085a70, #0e7490, #031a24);
+      --cloud-1: radial-gradient(circle, rgba(6, 182, 212, 0.45) 0%, rgba(2, 26, 36, 0.6) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(14, 116, 144, 0.5) 0%, rgba(2, 26, 36, 0.7) 70%, transparent 100%);
+      --text-main: #ffffff;
+      --text-sub: #67e8f9;
+      --brand-gradient: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #06b6d4 100%);
+      --brand-shadow: rgba(6, 182, 212, 0.6);
+      --btn-bg: rgba(8, 47, 62, 0.95);
+      --btn-border: rgba(6, 182, 212, 0.4);
+      --btn-hover-bg: rgba(14, 116, 144, 0.4);
+      --btn-hover-border: #38bdf8;
+      --play-btn-bg: linear-gradient(135deg, #06b6d4 0%, #083344 100%);
+      --play-btn-shadow: rgba(6, 182, 212, 0.8);
+      --progress-bg: rgba(255, 255, 255, 0.12);
+      --progress-fill: linear-gradient(90deg, #0891b2, #38bdf8);
+      --splash-bg: rgba(2, 26, 36, 0.85);
+      --accent-color: #06b6d4;
+    }
+
+    /* 7. КИБЕРПАНК ТЕМА (СВЕТЛАЯ) */
+    body.theme-7.light-mode {
+      --bg-gradient: linear-gradient(-45deg, #ecfeff, #cffaff, #a5f3fc, #67e8f9, #22d3ee);
+      --cloud-1: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(165, 243, 252, 0.4) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(103, 232, 249, 0.75) 0%, rgba(236, 254, 255, 0.3) 70%, transparent 100%);
+      --text-main: #083344;
+      --text-sub: #0e7490;
+      --brand-gradient: linear-gradient(135deg, #083344 0%, #0e7490 50%, #06b6d4 100%);
+      --brand-shadow: rgba(6, 182, 212, 0.5);
+      --btn-bg: rgba(255, 255, 255, 0.95);
+      --btn-border: rgba(8, 51, 68, 0.4);
+      --btn-hover-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover-border: #0e7490;
+      --play-btn-bg: linear-gradient(135deg, #083344 0%, #0e7490 100%);
+      --play-btn-shadow: rgba(8, 51, 68, 0.6);
+      --progress-bg: rgba(8, 51, 68, 0.2);
+      --progress-fill: linear-gradient(90deg, #083344, #06b6d4);
+      --splash-bg: rgba(236, 254, 255, 0.5);
+      --accent-color: #0e7490;
+    }
+
+    /* 8. ГРАФИТОВАЯ ТЕМА (ТЁМНАЯ) */
+    body.theme-8 {
+      --bg-gradient: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569, #0f172a);
+      --cloud-1: radial-gradient(circle, rgba(148, 163, 184, 0.35) 0%, rgba(15, 23, 42, 0.6) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(100, 116, 139, 0.4) 0%, rgba(15, 23, 42, 0.7) 70%, transparent 100%);
+      --text-main: #ffffff;
+      --text-sub: #cbd5e1;
+      --brand-gradient: linear-gradient(135deg, #ffffff 0%, #94a3b8 50%, #64748b 100%);
+      --brand-shadow: rgba(148, 163, 184, 0.5);
+      --btn-bg: rgba(30, 41, 59, 0.95);
+      --btn-border: rgba(148, 163, 184, 0.3);
+      --btn-hover-bg: rgba(51, 65, 85, 0.5);
+      --btn-hover-border: #94a3b8;
+      --play-btn-bg: linear-gradient(135deg, #64748b 0%, #1e293b 100%);
+      --play-btn-shadow: rgba(100, 116, 139, 0.7);
+      --progress-bg: rgba(255, 255, 255, 0.12);
+      --progress-fill: linear-gradient(90deg, #475569, #94a3b8);
+      --splash-bg: rgba(15, 23, 42, 0.85);
+      --accent-color: #94a3b8;
+    }
+
+    /* 8. ГРАФИТОВАЯ ТЕМА (СВЕТЛАЯ) */
+    body.theme-8.light-mode {
+      --bg-gradient: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #cbd5e1, #94a3b8);
+      --cloud-1: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(226, 232, 240, 0.4) 70%, transparent 100%);
+      --cloud-2: radial-gradient(circle, rgba(203, 213, 225, 0.75) 0%, rgba(248, 250, 252, 0.3) 70%, transparent 100%);
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --brand-gradient: linear-gradient(135deg, #0f172a 0%, #334155 50%, #64748b 100%);
+      --brand-shadow: rgba(100, 116, 139, 0.4);
+      --btn-bg: rgba(255, 255, 255, 0.95);
+      --btn-border: rgba(15, 23, 42, 0.3);
+      --btn-hover-bg: rgba(255, 255, 255, 0.95);
+      --btn-hover-border: #334155;
+      --play-btn-bg: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+      --play-btn-shadow: rgba(30, 41, 59, 0.5);
+      --progress-bg: rgba(15, 23, 42, 0.2);
+      --progress-fill: linear-gradient(90deg, #1e293b, #64748b);
+      --splash-bg: rgba(248, 250, 252, 0.5);
+      --accent-color: #334155;
+    }
+
+    /* --- ГЛОБАЛЬНЫЙ МИНИМАЛИСТИЧНЫЙ РЕЖИМ (ИСПРАВЛЕНО: СПЛОШНЫЕ ЦВЕТА БЕЗ ГРАДИЕНТОВ) --- */
+    body.minimal-mode .bg-animated {
+      background: #090d16 !important;
+      animation: none !important;
+    }
+    body.minimal-mode.light-mode .bg-animated {
+      background: #f1f5f9 !important;
+    }
+    body.minimal-mode * {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    body.minimal-mode .btn-play, 
+    body.minimal-mode .btn-side,
+    body.minimal-mode .cover-container,
+    body.minimal-mode .search-input,
+    body.minimal-mode .search-results,
+    body.minimal-mode .settings-content {
+      background: var(--btn-bg) !important;
+      border: 1.5px solid var(--btn-border) !important;
+    }
+    body.minimal-mode .btn-icon-play {
+      fill: #ffffff !important;
+    }
+    body.minimal-mode .top-brand {
+      background: none !important;
+      color: var(--text-main) !important;
+      -webkit-text-fill-color: var(--text-main) !important;
+    }
+    body.minimal-mode .cloud,
+    body.minimal-mode #leaves-container {
+      display: none !important;
+    }
+    body.minimal-mode .theme-card {
+      border: 1px solid var(--btn-border) !important;
+      background: var(--btn-bg) !important;
+    }
+    body.minimal-mode .splash-title,
+    body.minimal-mode .time {
+      background: none !important;
+      color: var(--text-main) !important;
+      -webkit-text-fill-color: var(--text-main) !important;
+    }
+    body.minimal-mode .music-loader span {
+      background: var(--text-main) !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #020617;
+      color: var(--text-main);
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bg-animated {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: var(--bg-gradient);
+      background-size: 350% 350%;
+      animation: gradientShift 10s ease infinite alternate;
+      transform: translateZ(0);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .bg-clouds {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    .cloud {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatCloud 12s infinite ease-in-out alternate;
+    }
+
+    .cloud-1 {
+      width: 80vw;
+      height: 80vw;
+      max-width: 800px;
+      max-height: 800px;
+      background: var(--cloud-1);
+      top: -10%;
+      left: -10%;
+    }
+
+    .cloud-2 {
+      width: 90vw;
+      height: 90vw;
+      max-width: 900px;
+      max-height: 900px;
+      background: var(--cloud-2);
+      bottom: -15%;
+      right: -15%;
+    }
+
+    @keyframes floatCloud {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(30px, 20px, 0) scale(1.05); }
+      100% { transform: translate3d(-20px, -20px, 0) scale(0.95); }
+    }
+
+    #leaves-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2001; 
+      display: none;
+    }
+    body.leaves-active #leaves-container {
+      display: block;
+    }
+
+    #burst-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    /* АНИМАЦИИ ПОЯВЛЕНИЯ ПРИ СТАРТЕ ПРИЛОЖЕНИЯ */
+    .top-brand,
+    .settings-btn,
+    .cover-container,
+    .track-info,
+    .progress-container,
+    .controls,
+    .volume-container {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .top-brand {
+      position: fixed;
+      top: 25px;
+      left: 50%;
+      z-index: 30;
+      font-size: clamp(1.6rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: clamp(3px, 1.5vw, 12px);
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translate(-50%, -10px);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .settings-btn { transform: translateY(-25px); }
+    .cover-container { transform: scale(0.8) translateY(35px); }
+    .track-info { transform: translateY(35px); }
+    .progress-container { transform: translateY(35px); }
+    .controls { transform: translateY(35px); }
+    .volume-container { transform: translateY(35px); }
+
+    /* СОСТОЯНИЕ ПОСЛЕ НАЖАТИЯ СТАРТА */
+    body.app-started .top-brand {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+      transition-delay: 0.1s;
+    }
+
+    /* СОСТОЯНИЕ АКТИВНОГО ПОИСКА (ИСПРАВЛЕНО: НЕ ЗАКРЫВАЕТ ПОИСК, ОСТАЕТСЯ СВЕРХУ) */
+    body.app-started.search-active .top-brand {
+      transform: translate(-50%, 0) scale(0.9);
+    }
+
+    body.app-started .settings-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition-delay: 0.15s;
+    }
+
+    body.app-started .cover-container {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+      transition-delay: 0.2s;
+    }
+
+    body.app-started .track-info {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition-delay: 0.3s;
+    }
+
+    body.app-started .progress-container {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition-delay: 0.4s;
+    }
+
+    body.app-started .controls {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition-delay: 0.5s;
+    }
+
+    body.app-started .volume-container {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition-delay: 0.6s;
+    }
+
+    /* ПОИСК (РАСПОЛОЖЕН ПОД ЛОГОТИПОМ PROMUSIC) */
+    .search-container {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translate(-50%, -10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 35;
+      width: 85%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.search-active .search-container {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 24px;
+      border: 2px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      box-shadow: 0 0 15px var(--brand-shadow);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-sub);
+      opacity: 0.7;
+    }
+
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: var(--btn-bg);
+      border: 2px solid var(--btn-border);
+      border-radius: 16px;
+      margin-top: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 40;
+    }
+
+    .search-result-item {
+      padding: 12px 16px;
+      color: var(--text-main);
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover {
+      background: var(--btn-hover-bg);
+    }
+
+    /* КНОПКА НАСТРОЕК */
+    .settings-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 100;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+    }
+
+    .settings-btn:hover {
+      transform: scale(1.15) !important;
+      color: var(--accent-color);
+      opacity: 0.9;
+    }
+
+    .settings-btn:active {
+      transform: scale(0.92) !important;
+    }
+
+    .settings-icon {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    /* МОДАЛЬНОЕ ОКНО НАСТРОЕК */
+    .settings-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 1200;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .settings-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .settings-content {
+      background: var(--btn-bg);
+      border: 2px solid var(--btn-border);
+      border-radius: 24px;
+      padding: 24px;
+      width: 90%;
+      max-width: 420px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 0 25px var(--brand-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .settings-modal.active .settings-content {
+      transform: scale(1);
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--btn-border);
+      padding-bottom: 12px;
+    }
+
+    .settings-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .settings-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .theme-card {
+      padding: 10px;
+      border-radius: 14px;
+      border: 2px solid var(--btn-border);
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .theme-card:hover, .theme-card.active {
+      border-color: var(--btn-hover-border);
+      background: var(--btn-hover-bg);
+    }
+
+    .theme-color-preview {
+      width: 100%;
+      height: 22px;
+      border-radius: 8px;
+    }
+
+    .mode-toggle-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--btn-border);
+      margin-top: 8px;
+    }
+
+    .mode-toggle-btn {
+      background: var(--play-btn-bg);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ЭКРАН ЗАГРУЗКИ */
+    #splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2500;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      background: var(--bg-gradient);
+      background-size: 350% 350%;
+      animation: gradientShift 10s ease infinite alternate;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .splash-title {
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      font-weight: 900;
+      letter-spacing: clamp(4px, 2vw, 16px);
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(40px) scale(0.85);
+      animation: splashTitleAnim 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+    }
+
+    .music-loader {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 50px;
+      margin-top: 30px;
+    }
+
+    .music-loader span {
+      display: block;
+      width: 8px;
+      height: 100%;
+      background: var(--brand-gradient);
+      border-radius: 4px;
+      animation: loaderWave 1s ease-in-out infinite alternate;
+    }
+
+    .music-loader span:nth-child(1) { animation-delay: 0.0s; }
+    .music-loader span:nth-child(2) { animation-delay: 0.2s; }
+    .music-loader span:nth-child(3) { animation-delay: 0.4s; }
+    .music-loader span:nth-child(4) { animation-delay: 0.6s; }
+    .music-loader span:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes loaderWave {
+      0% { height: 15px; opacity: 0.4; }
+      100% { height: 50px; opacity: 1; }
+    }
+
+    .splash-hint {
+      margin-top: 30px;
+      font-size: clamp(0.9rem, 3vw, 1.15rem);
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: hintPulse 1.5s infinite ease-in-out;
+    }
+
+    @keyframes splashTitleAnim {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 2vw 30px 20px; 
+    }
+
+    .player-wrapper {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cover-container {
+      width: clamp(180px, 28vw, 280px);
+      height: clamp(180px, 28vw, 280px);
+      margin-bottom: 20px;
+      position: relative;
+      border-radius: 24px;
+      padding: 8px;
+      background: var(--btn-bg);
+      border: 2px solid var(--btn-border);
+      box-shadow: 0 0 20px var(--brand-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cover-art {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .cover-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .cover-placeholder-icon {
+      width: 50%;
+      height: 50%;
+      fill: var(--text-sub);
+      opacity: 0.8;
+    }
+
+    .track-info {
+      width: 100%;
+      margin-bottom: 20px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .track-title {
+      font-size: clamp(1.4rem, 4.5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .track-artist {
+      font-size: clamp(0.95rem, 3vw, 1.4rem);
+      font-weight: 600;
+      color: var(--text-sub);
+      letter-spacing: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .progress-container {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .time-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      opacity: 0.9;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 3vw, 26px);
+      width: 100%;
+    }
+
+    .btn-side {
+      background: var(--btn-bg);
+      border: 2px solid var(--btn-border);
+      width: clamp(50px, 9vw, 72px);
+      height: clamp(50px, 9vw, 72px);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      color: var(--text-main);
+      outline: none;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-naked {
+      background: transparent;
+      border: none;
+      width: clamp(50px, 9vw, 72px);
+      height: clamp(50px, 9vw, 72px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .btn-play {
+      position: relative;
+      width: clamp(66px, 13vw, 95px);
+      height: clamp(66px, 13vw, 95px);
+      border-radius: 50%;
+      border: none;
+      background: var(--play-btn-bg);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 20px var(--play-btn-shadow);
+      outline: none;
+    }
+
+    .btn-icon-side {
+      width: 45%;
+      height: 45%;
+      fill: currentColor;
+    }
+
+    .btn-icon-play {
+      width: 45%;
+      height: 45%;
+      fill: #ffffff;
+    }
+
+    .volume-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 300px;
+      margin-top: 20px;
+    }
+
+    .volume-icon {
+      width: 22px;
+      height: 22px;
+      fill: var(--text-main);
+      opacity: 0.85;
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 12px; 
+      background: var(--progress-bg);
+      border-radius: 10px;
+      outline: none;
+      cursor: pointer;
+      overflow: hidden;
+      transform-origin: left center; 
+      touch-action: none;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 1px;
+      height: 12px;
+      background: transparent;
+      box-shadow: -400px 0 0 400px var(--text-main);
+      cursor: pointer;
+    }
+
+    .screensaver {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 3000;
+      background: var(--bg-gradient);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      cursor: pointer;
+    }
+
+    .screensaver.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ЧЕРНЫЙ ЭКРАН С ТАЙМЕРОМ БЕЛАРУСИ */
+    .screensaver.black-screen {
+      background: #000000 !important;
+    }
+
+    .screensaver-content {
+      text-align: center;
+      color: var(--text-main);
+      padding: 20px;
+    }
+
+    .screensaver-content .time {
+      font-size: clamp(3rem, 10vw, 7.5rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: var(--brand-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      line-height: 1.1;
+    }
+
+    .screensaver.black-screen .time {
+      background: none !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    .screensaver-content .screensaver-text {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .screensaver.black-screen .screensaver-text {
+      color: #ffffff !important;
+      text-transform: none;
+      letter-spacing: 1px;
+      font-weight: 600;
+      font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+    }
+
+    /* ОПТИМИЗАЦИЯ ДЛЯ ТЕЛЕФОНОВ И НЕБОЛЬШИХ ЭКРАНОВ */
+    @media (max-width: 768px) {
+      * {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .bg-clouds {
+        display: none !important; 
+      }
+
+      .bg-animated {
+        animation: none !important; 
+        background-size: 100% 100% !important;
+      }
+
+      #leaves-container {
+        display: none !important; 
+      }
+
+      .settings-btn {
+        display: flex !important;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 150;
+        padding: 6px;
+      }
+
+      .settings-icon {
+        width: 26px;
+        height: 26px;
+      }
+
+      .top-brand {
+        top: 16px;
+        font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+        transform: translate(-50%, 0);
+      }
+
+      .search-container {
+        top: 58px;
+        width: 90%;
+      }
+
+      .app-container {
+        justify-content: center;
+        align-items: center;
+        padding: 95px 15px 20px 15px;
+        height: 100dvh;
+      }
+
+      .player-wrapper {
+        max-width: 100%;
+      }
+
+      .cover-container {
+        width: clamp(160px, 40vw, 210px);
+        height: clamp(160px, 40vw, 210px);
+        margin-bottom: 12px;
+        box-shadow: none !important;
+      }
+
+      .track-info {
+        margin-bottom: 10px;
+      }
+
+      .progress-container {
+        margin-bottom: 12px;
+      }
+
+      .volume-container {
+        margin-top: 12px;
+      }
+
+      .btn-side:active,
+      .btn-naked:active, 
+      .btn-play:active, 
+      .mode-toggle-btn:active, 
+      .theme-card:active {
+        transform: scale(0.9) !important;
+      }
+    }
+
+    /* МАСШТАБ И СМЕЩЕНИЕ ВПРАВО ДЛЯ ПК */
+    @media (min-width: 769px) {
+      .settings-icon {
+        width: 38px; 
+        height: 38px;
+      }
+
+      .app-container {
+        justify-content: flex-end;
+        padding-right: 12vw;
+        transform: scale(0.85);
+        transform-origin: center center;
+      }
+    }
+  </style>
+</head>
+<body class="theme-1 leaves-active">
+  <div class="bg-animated" id="bgAnimated"></div>
+  <div class="bg-clouds">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+  
+  <div id="leaves-container"></div>
+  <canvas id="burst-canvas"></canvas>
+
+  <!-- КНОПКА НАСТРОЕК -->
+  <button class="settings-btn" id="openSettingsBtn" aria-label="Настройки">
+    <svg class="settings-icon" viewBox="0 0 24 24">
+      <path d="M12 15.5C10.07 15.5 8.5 13.93 8.5 12C8.5 10.07 10.07 8.5 12 8.5C13.93 8.5 15.5 10.07 15.5 12C15.5 13.93 13.93 15.5 12 15.5ZM19.43 12.98C19.47 12.66 19.5 12.34 19.5 12C19.5 11.66 19.47 11.34 19.43 11.02L21.54 9.37C21.73 9.22 21.78 8.95 21.66 8.73L19.66 5.27C19.54 5.05 19.27 4.97 19.05 5.05L16.56 6.05C16.04 5.66 15.5 5.32 14.87 5.07L14.5 2.42C14.46 2.18 14.25 2 14 2H10C9.75 2 9.54 2.18 9.5 2.42L9.13 5.07C8.5 5.32 7.96 5.66 7.44 6.05L4.95 5.05C4.73 4.96 4.46 5.05 4.34 5.27L2.34 8.73C2.21 8.95 2.27 9.22 2.46 9.37L4.57 11.02C4.53 11.34 4.5 11.66 4.5 12C4.5 12.34 4.53 12.66 4.57 12.98L2.46 14.63C2.27 14.78 2.21 15.05 2.34 15.27L4.34 18.73C4.46 18.95 4.73 19.03 4.95 18.95L7.44 17.95C7.96 18.34 8.5 18.68 9.13 18.93L9.5 21.58C9.54 21.82 9.75 22 10 22H14C14.25 22 14.46 21.82 14.5 21.58L14.87 18.93C15.5 18.68 16.04 18.34 16.56 17.95L19.05 18.95C19.27 19.04 19.54 18.95 19.66 18.73L21.66 15.27C21.78 15.05 21.73 14.78 21.54 14.63L19.43 12.98Z"/>
+    </svg>
+  </button>
+
+  <div class="settings-modal" id="settingsModal">
+    <div class="settings-content">
+      <div class="settings-header">
+        <div class="settings-title">Настройки</div>
+        <button class="close-btn" id="closeSettingsBtn">&times;</button>
+      </div>
+
+      <div>
+        <div class="settings-section-title">Выбор темы</div>
+        <div class="theme-grid">
+          <div class="theme-card active" data-theme="1">
+            <div class="theme-color-preview" style="background: linear-gradient(135deg, #0d2859, #3b82f6);"></div>
+            <span>Основная</span>
+          </div>
+          <div class="theme-card" data-theme="2">
+            <div class="theme-color-preview" style="background: linear-gradient(135deg, #240046, #c77dff);"></div>
+            <span>Неоновая</span>
+          </div>
+          <div class="theme-card" data-theme="3">
+            <div class="theme-color-preview" style="background: linear-gradient(135deg, #064e3b, #34d399);"></div>
+            <span>Изумрудная</span>
+          </div>
+          <div class="theme-card" data-theme="4">
+            <div class="theme-color-preview" style="background: linear-gradient(135deg, #431407, #fb923c);"></div>
+            <span>Закатная</span>
+          </div>
+          <div class="theme-card" data-theme="5">
+            <div class="theme-color-preview" style="background: linear-gradient(135deg, #3d0a1f, #fb7185);"></div>
+            <span>Вишневая</span>
+          </div>
+          <div class="theme-card" data-theme="6">
+            <div class="theme-color-preview" style="background: linear-gradient(135deg, #292524, #facc15);"></div>
+            <span>Золотая</span>
+          </div>
+          <div class="theme-card" data-theme="7">
+            <div class="theme-color-preview" style="background: linear-gradient(135deg, #083344, #06b6d4);"></div>
+            <span>Киберпанк</span>
+          </div>
+          <div class="theme-card" data-theme="8">
+            <div class="theme-color-preview" style="background: linear-gradient(135deg, #1e293b, #94a3b8);"></div>
+            <span>Графитовая</span>
+          </div>
+        </div>
+
+        <div class="mode-toggle-container">
+          <span>Светлая тема</span>
+          <button class="mode-toggle-btn" id="toggleLightMode">ВЫКЛ</button>
+        </div>
+
+        <div class="mode-toggle-container">
+          <span>Минималистичный дизайн</span>
+          <button class="mode-toggle-btn" id="toggleMinimalMode">ВЫКЛ</button>
+        </div>
+
+        <!-- ТАЙМЕР ВЫКЛЮЧЕНИЯ ПО ВРЕМЕНИ БЕЛАРУСИ (UTC+3) -->
+        <div style="border-top: 1px solid var(--btn-border); margin-top: 12px; padding-top: 12px;">
+          <div class="settings-section-title">Таймер выключения (Беларусь UTC+3)</div>
+          <div class="mode-toggle-container" style="flex-direction: column; gap: 10px; align-items: stretch;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.85rem; font-weight: 600;">Время выключения:</span>
+              <input type="time" id="sleepTimeInput" style="background: var(--btn-bg); color: var(--text-main); border: 1px solid var(--btn-border); border-radius: 8px; padding: 4px 8px; font-family: inherit; font-weight: bold; outline: none;">
+            </div>
+            <button class="mode-toggle-btn" id="toggleSleepTimerBtn" style="width: 100%;">Включить таймер</button>
+            <div id="sleepTimerStatus" style="font-size: 0.75rem; color: var(--text-sub); text-align: center; display: none;"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН ЗАГРУЗКИ -->
+  <div id="splash-screen">
+    <div class="splash-title">PROMUSIC</div>
+    <div class="music-loader" id="splashLoader">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="splash-hint" id="splashHint" style="display: none;">нажмите что бы начать</div>
+  </div>
+
+  <div class="screensaver" id="screensaver">
+    <div class="screensaver-content">
+      <div class="time" id="screensaver-time">00:00</div>
+      <div class="screensaver-text" id="screensaver-text">PROMUSIC</div>
+    </div>
+  </div>
+
+  <!-- БЛОК ПОИСКА И ЛОГОТИПА -->
+  <div class="top-brand" id="topBrandBtn">PROMUSIC</div>
+  
+  <div class="search-container" id="searchContainer">
+    <input type="text" id="searchInput" class="search-input" placeholder="Поиск песен...">
+    <div id="searchResults" class="search-results"></div>
+  </div>
+
+  <div class="app-container">
+    <div class="player-wrapper">
+      
+      <div class="cover-container" id="coverContainer">
+        <div class="cover-art" id="coverArt">
+          <svg class="cover-placeholder-icon" viewBox="0 0 24 24" id="defaultCover">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="track-info">
+        <div class="track-title" id="trackTitle">PROMUSIC</div>
+        <div class="track-artist" id="trackArtist">Нет трека</div>
+      </div>
+
+      <div class="progress-container">
+        <input type="range" class="volume-slider" id="progressSlider" min="0" max="100" value="0" step="0.1" style="margin-bottom: 12px;">
+        <div class="time-labels">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-side" id="prevBtn">
+          <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        
+        <button class="btn-play" id="playBtn">
+          <svg class="btn-icon-play" viewBox="0 0 24 24" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+
+        <button class="btn-side" id="nextBtn">
+          <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        
+        <button class="btn-naked" id="addMusicBtn" title="Добавить музыку">
+          <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        </button>
+        
+        <input type="file" id="audioInput" accept="audio/*" multiple style="display: none;">
+      </div>
+
+      <div class="volume-container">
+        <svg class="volume-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer"></audio>
+
+  <script>
+    // --- ПЕРЕМЕННЫЕ И ЭЛЕМЕНТЫ ---
+    const audioPlayer = document.getElementById('audioPlayer');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const addMusicBtn = document.getElementById('addMusicBtn');
+    const audioInput = document.getElementById('audioInput');
+    
+    const coverContainer = document.getElementById('coverContainer');
+    const coverArt = document.getElementById('coverArt');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackArtist = document.getElementById('trackArtist');
+    
+    const progressSlider = document.getElementById('progressSlider');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const volumeSlider = document.getElementById('volumeSlider');
+    
+    const splashScreen = document.getElementById('splash-screen');
+    const screensaver = document.getElementById('screensaver');
+    const screensaverText = document.getElementById('screensaver-text');
+    const screensaverTime = document.getElementById('screensaver-time');
+    
+    let isPlaying = false;
+    let playlist = []; 
+    let currentTrackIndex = 0; 
+    let isDraggingSlider = false;
+
+    // --- ЭКВАЛАЙЗЕР И АУДИОКОНТЕКСТ ---
+    let audioCtx;
+    let analyser;
+    let source;
+    let isAudioCtxInit = false;
+
+    function initAudioVisualizer() {
+      if (isAudioCtxInit) return;
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 64; 
+        source = audioCtx.createMediaElementSource(audioPlayer);
+        source.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        isAudioCtxInit = true;
+        visualizeEqualizer();
+      } catch (err) {
+        console.error("Ошибка инициализации AudioContext:", err);
+      }
+    }
+
+    function visualizeEqualizer() {
+      requestAnimationFrame(visualizeEqualizer);
+      if (!isPlaying) {
+         coverContainer.style.transform = `scale(1)`;
+         return;
+      }
+      
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(data);
+      
+      let bassSum = 0;
+      for(let i = 0; i < 5; i++) {
+         bassSum += data[i];
+      }
+      let bassAvg = bassSum / 5;
+      
+      let scale = 1;
+      if (bassAvg > 50) { 
+         let intensity = Math.pow((bassAvg - 50) / 205, 1.5); 
+         scale = 1 + (intensity * 0.4); 
+      }
+      
+      coverContainer.style.transform = `scale(${scale})`;
+    }
+
+    // --- РАСТЯГИВАНИЕ И ТОЧНОЕ УПРАВЛЕНИЕ ПОЛЗУНКОМ ГРОМКОСТИ НА СЕНСОРЕ ---
+    let volDrag = false;
+    let volBaseRect;
+
+    function updateVolumeFromPointer(e) {
+      if (!volBaseRect || volBaseRect.width === 0) return;
+      let offsetX = e.clientX - volBaseRect.left;
+      let percent = offsetX / volBaseRect.width;
+      if (percent < 0) percent = 0;
+      if (percent > 1) percent = 1;
+      volumeSlider.value = percent;
+      audioPlayer.volume = percent;
+    }
+
+    volumeSlider.addEventListener('pointerdown', (e) => {
+      volDrag = true;
+      volBaseRect = volumeSlider.getBoundingClientRect();
+      volumeSlider.style.transition = 'none';
+      updateVolumeFromPointer(e);
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!volDrag) return;
+      
+      let pointerX = e.clientX;
+      let rightEdge = volBaseRect.right;
+      
+      if (pointerX > rightEdge && parseFloat(volumeSlider.value) >= 0.95) {
+         let stretchAmount = pointerX - rightEdge;
+         let scale = 1 + (stretchAmount / 350); 
+         if (scale > 1.1) scale = 1.1; 
+         volumeSlider.style.transform = `scaleX(${scale})`;
+         volumeSlider.value = 1;
+         audioPlayer.volume = 1;
+      } else {
+         volumeSlider.style.transform = `scaleX(1)`;
+         updateVolumeFromPointer(e);
+      }
+    });
+
+    document.addEventListener('pointerup', () => {
+      if (volDrag) {
+        volDrag = false;
+        volumeSlider.style.transition = 'transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        void volumeSlider.offsetWidth; 
+        volumeSlider.style.transform = `scaleX(1)`; 
+      }
+    });
+
+    // --- УМНАЯ ЛОГИКА ПОИСКА ПЕСЕН ---
+    const topBrandBtn = document.getElementById('topBrandBtn');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    topBrandBtn.addEventListener('click', () => {
+      document.body.classList.toggle('search-active');
+      if (document.body.classList.contains('search-active')) {
+        setTimeout(() => searchInput.focus(), 100);
+        updateSearch(searchInput.value);
+      } else {
+        searchInput.value = '';
+        searchResults.style.display = 'none';
+      }
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      updateSearch(e.target.value);
+    });
+
+    function updateSearch(query) {
+      searchResults.innerHTML = '';
+      if (playlist.length === 0) {
+        searchResults.innerHTML = '<div class="search-result-item">Сначала добавьте музыку (+)</div>';
+        searchResults.style.display = 'flex';
+        return;
+      }
+
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        playlist.forEach((file, index) => {
+          const div = document.createElement('div');
+          div.className = 'search-result-item';
+          div.textContent = file.name.replace(/\.[^/.]+$/, "");
+          div.addEventListener('click', () => {
+            currentTrackIndex = index;
+            loadTrack(currentTrackIndex);
+            document.body.classList.remove('search-active');
+            searchInput.value = '';
+          });
+          searchResults.appendChild(div);
+        });
+        searchResults.style.display = 'flex';
+        return;
+      }
+
+      // Подсчет релевантности треков
+      const scored = playlist.map((file, index) => {
+        const name = file.name.replace(/\.[^/.]+$/, "").toLowerCase();
+        let score = 0;
+
+        if (name === q) {
+          score = 1000; // Точное совпадение
+        } else if (name.startsWith(q)) {
+          score = 500 + (q.length / name.length) * 100; // Начинается с этого слова
+        } else if (name.includes(q)) {
+          score = 200 + (q.length / name.length) * 100; // Содержит фразу
+        } else {
+          // Проверка по отдельным словам и символам
+          const words = q.split(/\s+/);
+          let wordMatches = 0;
+          words.forEach(w => {
+            if (w && name.includes(w)) wordMatches++;
+          });
+
+          if (wordMatches > 0) {
+            score = 50 * wordMatches;
+          } else {
+            let lastIdx = -1;
+            let charMatches = 0;
+            for (let i = 0; i < q.length; i++) {
+              const idx = name.indexOf(q[i], lastIdx + 1);
+              if (idx > lastIdx) {
+                charMatches++;
+                lastIdx = idx;
+              }
+            }
+            if (charMatches === q.length && q.length > 1) {
+              score = 10;
+            }
+          }
+        }
+
+        return { file, index, score };
+      });
+
+      // Сортировка по убыванию совпадений
+      const matched = scored.filter(item => item.score > 0).sort((a, b) => b.score - a.score);
+
+      if (matched.length === 0) {
+        searchResults.innerHTML = '<div class="search-result-item">Ничего не найдено</div>';
+      } else {
+        matched.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'search-result-item';
+          div.textContent = item.file.name.replace(/\.[^/.]+$/, "");
+          div.addEventListener('click', () => {
+            currentTrackIndex = item.index;
+            loadTrack(currentTrackIndex);
+            document.body.classList.remove('search-active');
+            searchInput.value = '';
+          });
+          searchResults.appendChild(div);
+        });
+      }
+      searchResults.style.display = 'flex';
+    }
+
+    // --- ТАЙМЕР ЗАГРУЗКИ 2 СЕКУНДЫ ---
+    let isSplashLoaded = false;
+    const splashLoader = document.getElementById('splashLoader');
+    const splashHint = document.getElementById('splashHint');
+
+    setTimeout(() => {
+      if (splashLoader) splashLoader.style.display = 'none';
+      if (splashHint) splashHint.style.display = 'block';
+      isSplashLoaded = true;
+    }, 2000);
+
+    splashScreen.addEventListener('click', () => {
+      if (!isSplashLoaded) return;
+      document.body.classList.add('app-started');
+      splashScreen.style.opacity = '0';
+      setTimeout(() => splashScreen.style.visibility = 'hidden', 800);
+    });
+
+    // --- ДОБАВЛЕНИЕ МУЗЫКИ (+) ---
+    addMusicBtn.addEventListener('click', () => {
+      audioInput.click();
+    });
+
+    audioInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      if (files.length === 0) return;
+
+      const startIndex = playlist.length;
+      playlist.push(...files); 
+      
+      currentTrackIndex = startIndex;
+      loadTrack(currentTrackIndex);
+      
+      if (document.body.classList.contains('search-active')) {
+        updateSearch(searchInput.value);
+      }
+    });
+
+    // --- ФУНКЦИЯ ЗАГРУЗКИ ТРЕКА ---
+    function loadTrack(index) {
+      if (index < 0 || index >= playlist.length) return;
+      const file = playlist[index];
+      
+      const objectUrl = URL.createObjectURL(file);
+      audioPlayer.src = objectUrl;
+      
+      audioPlayer.play().then(() => {
+        isPlaying = true;
+        updatePlayIcon();
+        initAudioVisualizer(); 
+      }).catch(err => console.log("Автозапуск заблокирован браузером", err));
+
+      trackTitle.textContent = file.name.replace(/\.[^/.]+$/, "");
+      trackArtist.textContent = "Неизвестный исполнитель";
+
+      const jsmediatags = window.jsmediatags;
+      jsmediatags.read(file, {
+        onSuccess: function(tag) {
+          const tags = tag.tags;
+          
+          if (tags.title) trackTitle.textContent = tags.title;
+          if (tags.artist) trackArtist.textContent = tags.artist;
+
+          if (tags.picture) {
+            const data = tags.picture.data;
+            const format = tags.picture.format;
+            let base64String = "";
+            for (let i = 0; i < data.length; i++) {
+              base64String += String.fromCharCode(data[i]);
+            }
+            const base64 = window.btoa(base64String);
+            const imageUrl = `data:${format};base64,${base64}`;
+            
+            coverArt.innerHTML = `<img src="${imageUrl}" alt="Cover">`;
+          } else {
+            resetCover();
+          }
+        },
+        onError: function(error) {
+          console.log("Ошибка чтения тегов:", error);
+          resetCover();
+        }
+      });
+    }
+
+    function resetCover() {
+      coverArt.innerHTML = `<svg class="cover-placeholder-icon" viewBox="0 0 24 24" id="defaultCover">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+      </svg>`;
+    }
+
+    // --- УПРАВЛЕНИЕ ВОСПРОИЗВЕДЕНИЕМ ---
+    function updatePlayIcon() {
+      if (isPlaying) {
+        playIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
+      } else {
+        playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
+      }
+    }
+
+    playBtn.addEventListener('click', () => {
+      initAudioVisualizer();
+      if (!audioPlayer.src || playlist.length === 0) return;
+      
+      if (isPlaying) {
+        audioPlayer.pause();
+      } else {
+        audioPlayer.play();
+      }
+      isPlaying = !isPlaying;
+      updatePlayIcon();
+    });
+
+    audioPlayer.addEventListener('play', () => {
+      initAudioVisualizer();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    });
+
+    // --- КНОПКИ ВПЕРЕД / НАЗАД ---
+    prevBtn.addEventListener('click', () => {
+      if (playlist.length === 0) return;
+      currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+      loadTrack(currentTrackIndex);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (playlist.length === 0) return;
+      currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+      loadTrack(currentTrackIndex);
+    });
+
+    // --- ПРОГРЕСС-БАР ---
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return "0:00";
+      const min = Math.floor(seconds / 60);
+      const sec = Math.floor(seconds % 60);
+      return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+    }
+
+    audioPlayer.addEventListener('timeupdate', () => {
+      const current = audioPlayer.currentTime;
+      const duration = audioPlayer.duration;
+      
+      if (!isDraggingSlider) {
+        currentTimeEl.textContent = formatTime(current);
+        if (duration) {
+          progressSlider.max = duration;
+          progressSlider.value = current;
+        }
+      }
+    });
+
+    progressSlider.addEventListener('input', () => {
+      isDraggingSlider = true;
+      currentTimeEl.textContent = formatTime(progressSlider.value);
+    });
+
+    progressSlider.addEventListener('change', () => {
+      if (audioPlayer.src) {
+        audioPlayer.currentTime = progressSlider.value;
+      }
+      isDraggingSlider = false;
+    });
+
+    audioPlayer.addEventListener('loadedmetadata', () => {
+      const duration = audioPlayer.duration;
+      durationEl.textContent = formatTime(duration);
+      progressSlider.max = duration;
+    });
+
+    audioPlayer.addEventListener('ended', () => {
+      if (playlist.length > 0) {
+        currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+        loadTrack(currentTrackIndex);
+      } else {
+        isPlaying = false;
+        updatePlayIcon();
+        progressSlider.value = 0;
+        audioPlayer.currentTime = 0;
+      }
+    });
+
+    // --- УПРАВЛЕНИЕ ГРОМКОСТЬЮ ---
+    volumeSlider.addEventListener('input', (e) => {
+      audioPlayer.volume = e.target.value;
+    });
+
+    // --- НАСТРОИКИ (ТЕМЫ И РЕЖИМЫ) ---
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+    const settingsModal = document.getElementById('settingsModal');
+    const themeCards = document.querySelectorAll('.theme-card');
+    
+    const toggleLightMode = document.getElementById('toggleLightMode');
+    const toggleMinimalMode = document.getElementById('toggleMinimalMode');
+
+    if (openSettingsBtn) {
+      openSettingsBtn.addEventListener('click', () => settingsModal.classList.add('active'));
+    }
+    
+    closeSettingsBtn.addEventListener('click', () => settingsModal.classList.remove('active'));
+
+    themeCards.forEach(card => {
+      card.addEventListener('click', () => {
+        themeCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        
+        const themeNum = card.dataset.theme;
+        document.body.className = document.body.className.replace(/theme-\d/, `theme-${themeNum}`);
+      });
+    });
+
+    toggleLightMode.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      if (document.body.classList.contains('light-mode')) {
+        toggleLightMode.textContent = "ВКЛ";
+      } else {
+        toggleLightMode.textContent = "ВЫКЛ";
+      }
+    });
+
+    toggleMinimalMode.addEventListener('click', () => {
+      document.body.classList.toggle('minimal-mode');
+      if (document.body.classList.contains('minimal-mode')) {
+        toggleMinimalMode.textContent = "ВКЛ";
+      } else {
+        toggleMinimalMode.textContent = "ВЫКЛ";
+      }
+    });
+
+    // --- ТАЙМЕР ВЫКЛЮЧЕНИЯ И ЧЕРНЫЙ ЭКРАН (БЕЛАРУСЬ UTC+3) ---
+    let sleepTimerTime = null;
+    let isSleepTimerActive = false;
+
+    const sleepTimeInput = document.getElementById('sleepTimeInput');
+    const toggleSleepTimerBtn = document.getElementById('toggleSleepTimerBtn');
+    const sleepTimerStatus = document.getElementById('sleepTimerStatus');
+
+    toggleSleepTimerBtn.addEventListener('click', () => {
+      if (isSleepTimerActive) {
+        isSleepTimerActive = false;
+        toggleSleepTimerBtn.textContent = "Включить таймер";
+        toggleSleepTimerBtn.style.background = "var(--play-btn-bg)";
+        sleepTimerStatus.style.display = "none";
+      } else {
+        if (!sleepTimeInput.value) {
+          alert("Пожалуйста, выберите время таймера!");
+          return;
+        }
+        sleepTimerTime = sleepTimeInput.value; // ЧЧ:ММ
+        isSleepTimerActive = true;
+        toggleSleepTimerBtn.textContent = "Выключить таймер";
+        toggleSleepTimerBtn.style.background = "#e11d48";
+        sleepTimerStatus.textContent = `Музыка выключится в ${sleepTimerTime} (Беларусь)`;
+        sleepTimerStatus.style.display = "block";
+      }
+    });
+
+    function getBelarusTimeString() {
+      return new Date().toLocaleTimeString("ru-RU", { 
+        timeZone: "Europe/Minsk", 
+        hour: "2-digit", 
+        minute: "2-digit", 
+        second: "2-digit" 
+      });
+    }
+
+    function getBelarusHM() {
+      return new Date().toLocaleTimeString("ru-RU", { 
+        timeZone: "Europe/Minsk", 
+        hour: "2-digit", 
+        minute: "2-digit" 
+      });
+    }
+
+    setInterval(() => {
+      const currentHM = getBelarusHM();
+
+      if (screensaver.classList.contains('active')) {
+        screensaverTime.textContent = getBelarusTimeString();
+      }
+
+      if (isSleepTimerActive && currentHM === sleepTimerTime) {
+        isSleepTimerActive = false;
+        toggleSleepTimerBtn.textContent = "Включить таймер";
+        toggleSleepTimerBtn.style.background = "var(--play-btn-bg)";
+        sleepTimerStatus.style.display = "none";
+
+        if (isPlaying) {
+          audioPlayer.pause();
+          isPlaying = false;
+          updatePlayIcon();
+        }
+
+        screensaver.classList.add('active', 'black-screen');
+        screensaverText.textContent = "Нажмите для отклика";
+        screensaverTime.textContent = getBelarusTimeString();
+      }
+    }, 1000);
+
+    screensaver.addEventListener('click', () => {
+      screensaver.classList.remove('active', 'black-screen');
+      screensaverText.textContent = "PROMUSIC";
+    });
+  </script>
+</body>
+</html>
