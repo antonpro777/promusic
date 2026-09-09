@@ -512,7 +512,7 @@
       pointer-events: none;
     }
 
-    .top-brand,
+    .top-brand-container,
     .settings-btn,
     .cover-container,
     .track-info,
@@ -525,11 +525,20 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .top-brand {
+    .top-brand-container {
       position: fixed;
       top: 25px;
       left: 50%;
       z-index: 30;
+      transform: translate(-50%, -10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .top-brand {
       font-size: clamp(1.6rem, 4.5vw, 3.5rem);
       font-weight: 900;
       letter-spacing: clamp(3px, 1.5vw, 12px);
@@ -541,11 +550,138 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      transform: translate(-50%, -10px);
-      cursor: pointer;
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    
+
+    .ny-sub-text {
+      font-size: clamp(0.85rem, 2.5vw, 1.2rem);
+      font-weight: 800;
+      color: #38bdf8;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+      letter-spacing: 2px;
+      margin-top: 2px;
+      text-transform: uppercase;
+      animation: pulseNy 2s infinite alternate;
+    }
+
+    @keyframes pulseNy {
+      0% { transform: scale(1); opacity: 0.85; }
+      100% { transform: scale(1.06); opacity: 1; color: #facc15; text-shadow: 0 0 15px rgba(250, 204, 21, 0.9); }
+    }
+
+    /* АНИМАЦИИ КНОПОК */
+    .btn-anim-pulse { animation: btnPulse 0.45s ease; }
+    @keyframes btnPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 rgba(59, 130, 246, 0.8); }
+      50% { transform: scale(1.22); box-shadow: 0 0 25px rgba(59, 130, 246, 1); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-anim-glow { animation: btnGlow 0.45s ease; }
+    @keyframes btnGlow {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(2.2) drop-shadow(0 0 18px #38bdf8); }
+      100% { filter: brightness(1); }
+    }
+
+    .btn-anim-ripple { animation: btnRipple 0.45s ease; }
+    @keyframes btnRipple {
+      0% { outline: 0px solid rgba(234, 179, 8, 0.9); }
+      50% { outline: 8px solid rgba(234, 179, 8, 0.5); }
+      100% { outline: 18px solid rgba(234, 179, 8, 0); }
+    }
+
+    .btn-anim-rotate { animation: btnRotate 0.45s ease; }
+    @keyframes btnRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .btn-anim-bounce { animation: btnBounce 0.45s ease; }
+    @keyframes btnBounce {
+      0% { transform: translateY(0); }
+      40% { transform: translateY(-14px); }
+      70% { transform: translateY(4px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* НОВОГОДНИЙ ЭКРАН */
+    .ny-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+      background: radial-gradient(circle, #1e1b4b 0%, #020617 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .ny-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .ny-content {
+      text-align: center;
+      color: #ffffff;
+      padding: 30px;
+    }
+
+    .ny-top-title {
+      font-size: clamp(1.3rem, 4.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      color: #38bdf8;
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.7);
+      text-transform: uppercase;
+    }
+
+    .ny-timer {
+      font-size: clamp(3.8rem, 14vw, 8.5rem);
+      font-weight: 900;
+      font-family: monospace, sans-serif;
+      color: #f43f5e;
+      text-shadow: 0 0 35px rgba(244, 63, 94, 0.85);
+      margin-bottom: 20px;
+    }
+
+    .ny-message {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #facc15 0%, #ef4444 50%, #22c55e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: nyGlow 1.5s infinite alternate;
+    }
+
+    @keyframes nyGlow {
+      0% { transform: scale(0.95); filter: drop-shadow(0 0 10px #facc15); }
+      100% { transform: scale(1.05); filter: drop-shadow(0 0 25px #22c55e); }
+    }
+
+    .ny-close-btn {
+      margin-top: 30px;
+      padding: 12px 32px;
+      background: #22c55e;
+      color: #ffffff;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+      transition: transform 0.2s ease;
+    }
+    .ny-close-btn:active { transform: scale(0.92); }
+
     .settings-btn { transform: translateY(-25px); }
     .cover-container { transform: scale(0.8) translateY(35px); transition: transform 0.1s ease-out, opacity 0.6s ease; }
     .track-info { transform: translateY(35px); }
@@ -553,14 +689,14 @@
     .controls { transform: translateY(35px); }
     .volume-container { transform: translateY(35px); }
 
-    body.app-started .top-brand {
+    body.app-started .top-brand-container {
       opacity: 1;
       pointer-events: auto;
       transform: translate(-50%, 0);
       transition-delay: 0.1s;
     }
 
-    body.app-started.search-active .top-brand {
+    body.app-started.search-active .top-brand-container {
       transform: translate(-50%, 0) scale(0.9);
     }
 
@@ -1301,11 +1437,14 @@
         display: none !important;
       }
 
-      .top-brand {
+      .top-brand-container {
         top: 16px;
-        font-size: clamp(1.3rem, 5.5vw, 1.8rem);
         transform: translate(-50%, 0);
         cursor: default;
+      }
+
+      .top-brand {
+        font-size: clamp(1.3rem, 5.5vw, 1.8rem);
       }
 
       .search-container {
@@ -1348,8 +1487,8 @@
         bottom: 16px;
         left: 50%;
         transform: translateX(-50%) translateY(20px);
-        width: 88%;
-        max-width: 360px;
+        width: 90%;
+        max-width: 380px;
         height: 58px;
         background: var(--btn-bg);
         border: 1.5px solid var(--btn-border);
@@ -1357,7 +1496,7 @@
         z-index: 1000;
         align-items: center;
         justify-content: space-around;
-        padding: 0 16px;
+        padding: 0 12px;
         box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
       }
 
@@ -1480,6 +1619,17 @@
           </div>
         </div>
 
+        <div style="border-top: 1px solid var(--btn-border); margin-top: 12px; padding-top: 12px;">
+          <div class="settings-section-title">Анимация кнопок</div>
+          <div class="eq-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <button class="anim-select-btn eq-btn active" data-anim="pulse">Пульсация</button>
+            <button class="anim-select-btn eq-btn" data-anim="glow">Свечение</button>
+            <button class="anim-select-btn eq-btn" data-anim="ripple">Всплеск</button>
+            <button class="anim-select-btn eq-btn" data-anim="rotate">Вращение</button>
+            <button class="anim-select-btn eq-btn" data-anim="bounce" style="grid-column: span 2;">Подпрыгивание</button>
+          </div>
+        </div>
+
         <div class="mode-toggle-container">
           <span>Светлая тема</span>
           <button class="mode-toggle-btn" id="toggleLightMode">ВЫКЛ</button>
@@ -1525,7 +1675,22 @@
     </div>
   </div>
 
-  <div class="top-brand" id="topBrandBtn">PROMUSIC</div>
+  <!-- НОВОГОДНИЙ ЭКРАН (ОТСЧЕТ 23:59) -->
+  <div class="ny-overlay" id="nyOverlay">
+    <div class="ny-content">
+      <div class="ny-top-title" id="nyTopTitle">Новый год будет через</div>
+      <div class="ny-timer" id="nyTimer">00:00</div>
+      <div class="ny-message" id="nyMessage" style="display:none;">С Новым Годом! 🎉</div>
+      <button class="ny-close-btn" id="nyCloseBtn" style="display:none;">Закрыть</button>
+    </div>
+  </div>
+
+  <div class="top-brand-container">
+    <div class="top-brand" id="topBrandBtn">
+      <span>PROMUSIC</span>
+    </div>
+    <div class="ny-sub-text" id="nySubText" style="display:none;">c новым годом!</div>
+  </div>
   
   <div class="search-container" id="searchContainer">
     <input type="text" id="searchInput" class="search-input" placeholder="Поиск песен...">
@@ -1655,6 +1820,10 @@
 
     // --- ЛОКАЛЬНОЕ СОХРАНЕНИЕ НАСТРОЕК (LOCALSTORAGE) ---
     const SETTINGS_KEY = 'promusic_state';
+    let currentEqPreset = 'normal';
+    let tracks = [];
+    let currentTrackIndex = -1;
+    let selectedButtonAnim = localStorage.getItem('promusic_button_anim') || 'pulse';
 
     function saveState() {
       const currentTheme = Array.from(document.body.classList)
@@ -1665,6 +1834,7 @@
         isLightMode: document.body.classList.contains('light-mode'),
         isMinimalMode: document.body.classList.contains('minimal-mode'),
         eqPreset: currentEqPreset,
+        buttonAnim: selectedButtonAnim,
         currentTrackIndex: currentTrackIndex,
         currentTime: audioPlayer.currentTime || 0,
         volume: audioPlayer.volume
@@ -1678,7 +1848,39 @@
       try { return JSON.parse(raw); } catch(e) { return null; }
     }
 
-    // --- ПЕРЕМЕННЫЕ ПЛЕЕРА ---
+    // --- АНИМАЦИИ КНОПОК ---
+    function triggerButtonAnim(el) {
+      if (!el || !selectedButtonAnim) return;
+      const animClass = 'btn-anim-' + selectedButtonAnim;
+      el.classList.remove('btn-anim-pulse', 'btn-anim-glow', 'btn-anim-ripple', 'btn-anim-rotate', 'btn-anim-bounce');
+      void el.offsetWidth;
+      el.classList.add(animClass);
+      setTimeout(() => {
+        el.classList.remove(animClass);
+      }, 450);
+    }
+
+    function updateButtonAnimUI() {
+      document.querySelectorAll('.anim-select-btn').forEach(btn => {
+        if (btn.dataset.anim === selectedButtonAnim) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    document.querySelectorAll('.anim-select-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedButtonAnim = btn.dataset.anim;
+        localStorage.setItem('promusic_button_anim', selectedButtonAnim);
+        updateButtonAnimUI();
+        triggerButtonAnim(btn);
+        saveState();
+      });
+    });
+
+    // --- АУДИОПЛЕЕР И ЭКВАЛАЙЗЕР ---
     const audioPlayer = document.getElementById('audioPlayer');
     const playBtn = document.getElementById('playBtn');
     const playIcon = document.getElementById('playIcon');
@@ -1686,247 +1888,200 @@
     const nextBtn = document.getElementById('nextBtn');
     const addMusicBtn = document.getElementById('addMusicBtn');
     const audioInput = document.getElementById('audioInput');
-    
-    const coverContainer = document.getElementById('coverContainer');
-    const coverArt = document.getElementById('coverArt');
-    const trackTitle = document.getElementById('trackTitle');
-    const trackArtist = document.getElementById('trackArtist');
-    
     const progressSlider = document.getElementById('progressSlider');
+    const volumeSlider = document.getElementById('volumeSlider');
     const currentTimeEl = document.getElementById('currentTime');
     const durationEl = document.getElementById('duration');
-    const volumeSlider = document.getElementById('volumeSlider');
-    
-    const splashScreen = document.getElementById('splash-screen');
-    const splashLoader = document.getElementById('splashLoader');
-    const splashHint = document.getElementById('splashHint');
+    const trackTitleEl = document.getElementById('trackTitle');
+    const trackArtistEl = document.getElementById('trackArtist');
+    const coverArt = document.getElementById('coverArt');
 
-    let isPlaying = false;
-    let playlist = []; // Хранит обьект: { id, name, file (Blob), url }
-    let currentTrackIndex = 0; 
-    let currentEqPreset = 'normal';
-    let isDraggingSlider = false;
+    let audioCtx, sourceNode, lowFilter, midFilter, highFilter;
 
-    // --- АУДИОКОНТЕКСТ И ЭКВАЛАЙЗЕР ---
-    let audioCtx, analyser, source;
-    let eqLow, eqMid, eqHigh;
-    let isAudioCtxInit = false;
+    function initAudioContext() {
+      if (audioCtx) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      audioCtx = new AudioCtx();
+      
+      sourceNode = audioCtx.createMediaElementSource(audioPlayer);
+      lowFilter = audioCtx.createBiquadFilter();
+      midFilter = audioCtx.createBiquadFilter();
+      highFilter = audioCtx.createBiquadFilter();
 
-    function initAudioVisualizer() {
-      if (isAudioCtxInit) return;
-      try {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 128;
-        analyser.smoothingTimeConstant = 0.75;
+      lowFilter.type = 'lowshelf';
+      lowFilter.frequency.value = 250;
 
-        eqLow = audioCtx.createBiquadFilter();
-        eqLow.type = "lowshelf";
-        eqLow.frequency.value = 250;
+      midFilter.type = 'peaking';
+      midFilter.frequency.value = 1000;
 
-        eqMid = audioCtx.createBiquadFilter();
-        eqMid.type = "peaking";
-        eqMid.frequency.value = 1500;
-        eqMid.Q.value = 1;
+      highFilter.type = 'highshelf';
+      highFilter.frequency.value = 4000;
 
-        eqHigh = audioCtx.createBiquadFilter();
-        eqHigh.type = "highshelf";
-        eqHigh.frequency.value = 4000;
+      sourceNode.connect(lowFilter);
+      lowFilter.connect(midFilter);
+      midFilter.connect(highFilter);
+      highFilter.connect(audioCtx.destination);
 
-        source = audioCtx.createMediaElementSource(audioPlayer);
-        
-        source.connect(eqLow);
-        eqLow.connect(eqMid);
-        eqMid.connect(eqHigh);
-        eqHigh.connect(analyser);
-        analyser.connect(audioCtx.destination);
-
-        isAudioCtxInit = true;
-        setEqPreset(currentEqPreset);
-        visualizeEqualizer();
-      } catch (err) {
-        console.error("Ошибка инициализации AudioContext:", err);
-      }
+      applyEqPreset(currentEqPreset);
     }
 
-    function visualizeEqualizer() {
-      requestAnimationFrame(visualizeEqualizer);
-      if (!isPlaying) {
-         coverContainer.style.transform = `scale(1)`;
-         return;
-      }
-      
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteFrequencyData(data);
-      
-      let sum = 0;
-      let count = Math.min(8, data.length);
-      for(let i = 0; i < count; i++) {
-         sum += data[i];
-      }
-      let avg = sum / count;
-      
-      if (avg > 5) { 
-         let intensity = (avg - 5) / 250;
-         let scale = 1 + (Math.pow(intensity, 1.2) * 0.16); 
-         coverContainer.style.transform = `scale(${scale.toFixed(3)})`;
-      } else {
-         coverContainer.style.transform = `scale(1)`;
-      }
-    }
-
-    function setEqPreset(preset) {
+    function applyEqPreset(preset) {
       currentEqPreset = preset;
-      if (!isAudioCtxInit) return;
-      if (!eqLow || !eqMid || !eqHigh) return;
+      if (!lowFilter) return;
 
-      switch(preset) {
+      switch (preset) {
         case 'movie':
-          eqLow.gain.value = 5;
-          eqMid.gain.value = -3;
-          eqHigh.gain.value = 4;
+          lowFilter.gain.value = 6;
+          midFilter.gain.value = -2;
+          highFilter.gain.value = 5;
           break;
         case 'radio':
-          eqLow.gain.value = -7;
-          eqMid.gain.value = 7;
-          eqHigh.gain.value = -5;
+          lowFilter.gain.value = -6;
+          midFilter.gain.value = 7;
+          highFilter.gain.value = -4;
           break;
         case 'maxbass':
-          eqLow.gain.value = 14;
-          eqMid.gain.value = 1;
-          eqHigh.gain.value = -2;
+          lowFilter.gain.value = 12;
+          midFilter.gain.value = 1;
+          highFilter.gain.value = 2;
           break;
         case 'normal':
         default:
-          eqLow.gain.value = 0;
-          eqMid.gain.value = 0;
-          eqHigh.gain.value = 0;
+          lowFilter.gain.value = 0;
+          midFilter.gain.value = 0;
+          highFilter.gain.value = 0;
           break;
       }
       saveState();
     }
 
-    // --- ЗАГРУЗКА И ВОСПРОИЗВЕДЕНИЕ ТРЕКОВ ---
-    function loadTrack(index, restoredTime = 0) {
-      if (playlist.length === 0 || index < 0 || index >= playlist.length) return;
-      
-      currentTrackIndex = index;
-      const track = playlist[index];
+    document.querySelectorAll('.eq-btn[data-eq]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.eq-btn[data-eq]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyEqPreset(btn.dataset.eq);
+        triggerButtonAnim(btn);
+      });
+    });
 
-      audioPlayer.src = track.url;
-      trackTitle.textContent = track.name.replace(/\.[^/.]+$/, "");
-      trackArtist.textContent = "Неизвестный исполнитель";
-
-      // Парсинг метаданных (обложка, исполнитель)
-      if (window.jsmediatags && track.file) {
-        jsmediatags.read(track.file, {
-          onSuccess: function(tag) {
-            const tags = tag.tags;
-            if (tags.artist) trackArtist.textContent = tags.artist;
-            if (tags.title) trackTitle.textContent = tags.title;
-            if (tags.picture) {
-              const { data, format } = tags.picture;
-              let base64String = "";
-              for (let i = 0; i < data.length; i++) {
-                base64String += String.fromCharCode(data[i]);
-              }
-              const imageUrl = `data:${format};base64,${btoa(base64String)}`;
-              coverArt.innerHTML = `<img src="${imageUrl}" alt="Cover">`;
-            } else {
-              resetCover();
-            }
-          },
-          onError: function() {
-            resetCover();
-          }
-        });
-      } else {
-        resetCover();
-      }
-
-      audioPlayer.onloadedmetadata = () => {
-        durationEl.textContent = formatTime(audioPlayer.duration);
-        progressSlider.max = audioPlayer.duration;
-        if (restoredTime > 0 && restoredTime < audioPlayer.duration) {
-          audioPlayer.currentTime = restoredTime;
-          progressSlider.value = restoredTime;
-          currentTimeEl.textContent = formatTime(restoredTime);
-        }
-      };
-
-      saveState();
-    }
-
-    function resetCover() {
-      coverArt.innerHTML = `<svg class="cover-placeholder-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`;
-    }
-
-    function togglePlay() {
-      if (playlist.length === 0) return;
-      if (!isAudioCtxInit) initAudioVisualizer();
-
-      if (isPlaying) {
-        audioPlayer.pause();
-        playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
-        isPlaying = false;
-      } else {
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        audioPlayer.play().then(() => {
-          playIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
-          isPlaying = true;
-        }).catch(err => console.error("Ошибка воспроизведения:", err));
-      }
-    }
-
+    // --- УПРАВЛЕНИЕ ВОСПРОИЗВЕДЕНИЕМ ---
     function formatTime(secs) {
-      if (isNaN(secs)) return "0:00";
+      if (isNaN(secs) || secs < 0) return '0:00';
       const m = Math.floor(secs / 60);
       const s = Math.floor(secs % 60);
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    // --- ОБРАБОТЧИКИ СОБЫТИЙ УПРАВЛЕНИЯ ---
+    function loadTrack(index) {
+      if (index < 0 || index >= tracks.length) return;
+      currentTrackIndex = index;
+      const track = tracks[index];
+
+      trackTitleEl.textContent = track.title || track.name;
+      trackArtistEl.textContent = track.artist || 'Неизвестный исполнитель';
+
+      if (track.coverUrl) {
+        coverArt.innerHTML = `<img src="${track.coverUrl}" alt="Cover">`;
+      } else {
+        coverArt.innerHTML = `
+          <svg class="cover-placeholder-icon" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>`;
+      }
+
+      const url = URL.createObjectURL(track.blob);
+      audioPlayer.src = url;
+      saveState();
+    }
+
+    function togglePlay() {
+      if (!audioCtx) initAudioContext();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+
+      if (tracks.length === 0) {
+        addMusicBtn.click();
+        return;
+      }
+
+      if (audioPlayer.paused) {
+        if (currentTrackIndex === -1 && tracks.length > 0) loadTrack(0);
+        audioPlayer.play();
+      } else {
+        audioPlayer.pause();
+      }
+      triggerButtonAnim(playBtn);
+    }
+
     playBtn.addEventListener('click', togglePlay);
 
     prevBtn.addEventListener('click', () => {
-      if (playlist.length === 0) return;
-      currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
-      loadTrack(currentTrackIndex);
-      if (isPlaying) audioPlayer.play();
+      triggerButtonAnim(prevBtn);
+      if (tracks.length === 0) return;
+      let nextIndex = currentTrackIndex - 1;
+      if (nextIndex < 0) nextIndex = tracks.length - 1;
+      loadTrack(nextIndex);
+      audioPlayer.play();
     });
 
     nextBtn.addEventListener('click', () => {
-      if (playlist.length === 0) return;
-      currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
-      loadTrack(currentTrackIndex);
-      if (isPlaying) audioPlayer.play();
+      triggerButtonAnim(nextBtn);
+      if (tracks.length === 0) return;
+      let nextIndex = currentTrackIndex + 1;
+      if (nextIndex >= tracks.length) nextIndex = 0;
+      loadTrack(nextIndex);
+      audioPlayer.play();
     });
 
-    addMusicBtn.addEventListener('click', () => audioInput.click());
+    addMusicBtn.addEventListener('click', () => {
+      triggerButtonAnim(addMusicBtn);
+      audioInput.click();
+    });
 
     audioInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files);
-      if (files.length === 0) return;
-
       for (const file of files) {
         const id = await saveTrackToDB(file);
-        const url = URL.createObjectURL(file);
-        playlist.push({ id, name: file.name, file: file, url });
-      }
+        const trackObj = { id, name: file.name, blob: file, title: file.name.replace(/\.[^/.]+$/, ""), artist: 'Неизвестный' };
+        tracks.push(trackObj);
 
-      if (playlist.length === files.length) {
+        if (window.jsmediatags) {
+          window.jsmediatags.read(file, {
+            onSuccess: (tag) => {
+              const tags = tag.tags;
+              if (tags.title) trackObj.title = tags.title;
+              if (tags.artist) trackObj.artist = tags.artist;
+              if (tags.picture) {
+                const { data, format } = tags.picture;
+                let base64String = "";
+                for (let i = 0; i < data.length; i++) base64String += String.fromCharCode(data[i]);
+                trackObj.coverUrl = `data:${format};base64,${window.btoa(base64String)}`;
+              }
+              if (currentTrackIndex === tracks.length - 1) loadTrack(currentTrackIndex);
+            }
+          });
+        }
+      }
+      if (currentTrackIndex === -1 && tracks.length > 0) {
         loadTrack(0);
       }
-      updateSearch(searchInput.value);
+      renderSearchResults();
     });
 
     audioPlayer.addEventListener('timeupdate', () => {
-      if (!isDraggingSlider) {
-        progressSlider.value = audioPlayer.currentTime;
+      if (audioPlayer.duration) {
+        progressSlider.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
         currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+        durationEl.textContent = formatTime(audioPlayer.duration);
       }
+    });
+
+    audioPlayer.addEventListener('play', () => {
+      playIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
+    });
+
+    audioPlayer.addEventListener('pause', () => {
+      playIcon.innerHTML = `<path d="M8 5v14l11-7z"/>`;
     });
 
     audioPlayer.addEventListener('ended', () => {
@@ -1934,76 +2089,139 @@
     });
 
     progressSlider.addEventListener('input', () => {
-      isDraggingSlider = true;
-      currentTimeEl.textContent = formatTime(progressSlider.value);
+      if (audioPlayer.duration) {
+        audioPlayer.currentTime = (progressSlider.value / 100) * audioPlayer.duration;
+      }
     });
 
-    progressSlider.addEventListener('change', () => {
-      audioPlayer.currentTime = progressSlider.value;
-      isDraggingSlider = false;
+    volumeSlider.addEventListener('input', () => {
+      audioPlayer.volume = volumeSlider.value;
       saveState();
     });
 
-    volumeSlider.addEventListener('input', (e) => {
-      audioPlayer.volume = e.target.value;
-      saveState();
-    });
+    // --- ЗАГРУЗКА СОХРАНЕННЫХ ТРЕКОВ И НАСТРОЕК ---
+    async function initApp() {
+      const savedState = loadSavedState();
+      
+      if (savedState) {
+        if (savedState.theme) {
+          document.body.className = `theme-${savedState.theme} leaves-active`;
+        }
+        if (savedState.isLightMode) document.body.classList.add('light-mode');
+        if (savedState.isMinimalMode) document.body.classList.add('minimal-mode');
+        if (savedState.buttonAnim) selectedButtonAnim = savedState.buttonAnim;
+        if (savedState.volume !== undefined) {
+          audioPlayer.volume = savedState.volume;
+          volumeSlider.value = savedState.volume;
+        }
+        if (savedState.eqPreset) {
+          currentEqPreset = savedState.eqPreset;
+          document.querySelectorAll('.eq-btn[data-eq]').forEach(b => {
+            b.classList.toggle('active', b.dataset.eq === currentEqPreset);
+          });
+        }
+      }
 
-    // --- УПРАВЛЕНИЕ НАСТРОЙКАМИ И МОДАЛЬНЫМ ОКНОМ ---
+      updateButtonAnimUI();
+
+      try {
+        const dbTracks = await getAllTracksFromDB();
+        for (const item of dbTracks) {
+          const trackObj = { id: item.id, name: item.name, blob: item.blob, title: item.name.replace(/\.[^/.]+$/, ""), artist: 'Неизвестный' };
+          tracks.push(trackObj);
+
+          if (window.jsmediatags) {
+            window.jsmediatags.read(item.blob, {
+              onSuccess: (tag) => {
+                const tags = tag.tags;
+                if (tags.title) trackObj.title = tags.title;
+                if (tags.artist) trackObj.artist = tags.artist;
+                if (tags.picture) {
+                  const { data, format } = tags.picture;
+                  let base64String = "";
+                  for (let i = 0; i < data.length; i++) base64String += String.fromCharCode(data[i]);
+                  trackObj.coverUrl = `data:${format};base64,${window.btoa(base64String)}`;
+                }
+              }
+            });
+          }
+        }
+
+        if (tracks.length > 0) {
+          let idx = (savedState && savedState.currentTrackIndex < tracks.length && savedState.currentTrackIndex >= 0)
+            ? savedState.currentTrackIndex : 0;
+          loadTrack(idx);
+          if (savedState && savedState.currentTime) {
+            audioPlayer.currentTime = savedState.currentTime;
+          }
+        }
+      } catch (err) {
+        console.error('Ошибка при загрузке треков:', err);
+      }
+    }
+
+    // --- МОДАЛЬНОЕ ОКНО НАСТРОЕКИ ПОИСК ---
+    const settingsModal = document.getElementById('settingsModal');
     const openSettingsBtn = document.getElementById('openSettingsBtn');
     const mobileSettingsBtn = document.getElementById('mobileSettingsBtn');
     const closeSettingsBtn = document.getElementById('closeSettingsBtn');
-    const settingsModal = document.getElementById('settingsModal');
 
-    function openSettings() { settingsModal.classList.add('active'); }
-    function closeSettings() { settingsModal.classList.remove('active'); }
+    function openSettings() {
+      settingsModal.classList.add('active');
+    }
+    function closeSettings() {
+      settingsModal.classList.remove('active');
+    }
 
     openSettingsBtn.addEventListener('click', openSettings);
-    mobileSettingsBtn.addEventListener('click', openSettings);
+    if (mobileSettingsBtn) mobileSettingsBtn.addEventListener('click', openSettings);
     closeSettingsBtn.addEventListener('click', closeSettings);
 
-    // Выбор темы
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeSettings();
+    });
+
+    // ТЕМЫ
     document.querySelectorAll('.theme-card').forEach(card => {
       card.addEventListener('click', () => {
         document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
         card.classList.add('active');
+        const themeNum = card.dataset.theme;
         
-        const themeId = card.dataset.theme;
-        document.body.className = document.body.className.replace(/theme-\d+/g, '');
-        document.body.classList.add(`theme-${themeId}`);
+        const isLight = document.body.classList.contains('light-mode');
+        const isMinimal = document.body.classList.contains('minimal-mode');
+        
+        document.body.className = `theme-${themeNum} leaves-active`;
+        if (isLight) document.body.classList.add('light-mode');
+        if (isMinimal) document.body.classList.add('minimal-mode');
+
+        triggerButtonAnim(card);
         saveState();
       });
     });
 
-    // Выбор эквалайзера
-    document.querySelectorAll('.eq-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.eq-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        setEqPreset(btn.dataset.eq);
-      });
-    });
+    // СВЕТЛАЯ ТЕМА И МИНИМАЛИЗМ
+    const toggleLightModeBtn = document.getElementById('toggleLightMode');
+    const toggleMinimalModeBtn = document.getElementById('toggleMinimalMode');
 
-    // Переключение светлого/минималистичного режима
-    const toggleLightBtn = document.getElementById('toggleLightMode');
-    const toggleMinimalBtn = document.getElementById('toggleMinimalMode');
-
-    toggleLightBtn.addEventListener('click', () => {
+    toggleLightModeBtn.addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
-      const isLight = document.body.classList.contains('light-mode');
-      toggleLightBtn.textContent = isLight ? 'ВКЛ' : 'ВЫКЛ';
+      const active = document.body.classList.contains('light-mode');
+      toggleLightModeBtn.textContent = active ? 'ВКЛ' : 'ВЫКЛ';
+      triggerButtonAnim(toggleLightModeBtn);
       saveState();
     });
 
-    toggleMinimalBtn.addEventListener('click', () => {
+    toggleMinimalModeBtn.addEventListener('click', () => {
       document.body.classList.toggle('minimal-mode');
-      const isMinimal = document.body.classList.contains('minimal-mode');
-      toggleMinimalBtn.textContent = isMinimal ? 'ВКЛ' : 'ВЫКЛ';
+      const active = document.body.classList.contains('minimal-mode');
+      toggleMinimalModeBtn.textContent = active ? 'ВКЛ' : 'ВЫКЛ';
+      triggerButtonAnim(toggleMinimalModeBtn);
       saveState();
     });
 
-    // --- УМНАЯ ЛОГИКА ПОИСКА И УДАЛЕНИЯ ---
-    const topBrandBtn = document.getElementById('topBrandBtn');
+    // ПОИСК ТРЕКОВ
+    const searchContainer = document.getElementById('searchContainer');
     const searchInput = document.getElementById('searchInput');
     const searchResults = document.getElementById('searchResults');
     const mobileSearchBtn = document.getElementById('mobileSearchBtn');
@@ -2011,161 +2229,186 @@
     function toggleSearch() {
       document.body.classList.toggle('search-active');
       if (document.body.classList.contains('search-active')) {
-        setTimeout(() => searchInput.focus(), 100);
-        updateSearch(searchInput.value);
-      } else {
-        searchInput.value = '';
-        searchResults.style.display = 'none';
+        searchInput.focus();
+        renderSearchResults();
       }
     }
 
-    topBrandBtn.addEventListener('click', () => {
-      if (window.innerWidth > 768) toggleSearch();
-    });
+    if (mobileSearchBtn) mobileSearchBtn.addEventListener('click', toggleSearch);
 
-    mobileSearchBtn.addEventListener('click', toggleSearch);
-
-    searchInput.addEventListener('input', (e) => updateSearch(e.target.value));
-
-    function updateSearch(query) {
+    function renderSearchResults(query = '') {
       searchResults.innerHTML = '';
-      if (playlist.length === 0) {
-        searchResults.innerHTML = '<div class="search-result-item">Музыка не добавлена (+)</div>';
-        searchResults.style.display = 'flex';
+      const filtered = tracks.filter(t => 
+        (t.title && t.title.toLowerCase().includes(query.toLowerCase())) ||
+        (t.artist && t.artist.toLowerCase().includes(query.toLowerCase())) ||
+        (t.name && t.name.toLowerCase().includes(query.toLowerCase()))
+      );
+
+      if (filtered.length === 0) {
+        searchResults.style.display = 'none';
         return;
       }
 
-      const q = query.trim().toLowerCase();
-      playlist.forEach((track, index) => {
-        const name = track.name.replace(/\.[^/.]+$/, "");
-        if (!q || name.toLowerCase().includes(q)) {
-          const div = document.createElement('div');
-          div.className = 'search-result-item';
-          
-          const textSpan = document.createElement('span');
-          textSpan.textContent = name;
-          textSpan.style.flex = '1';
-          textSpan.addEventListener('click', () => {
-            loadTrack(index);
-            if (isPlaying) audioPlayer.play();
-            document.body.classList.remove('search-active');
-          });
-
-          const delBtn = document.createElement('button');
-          delBtn.className = 'delete-track-btn';
-          delBtn.innerHTML = '&times;';
-          delBtn.title = 'Удалить';
-          delBtn.addEventListener('click', async (e) => {
-            e.stopPropagation();
-            await deleteTrackFromDB(track.id);
-            playlist.splice(index, 1);
-            if (currentTrackIndex === index) {
-              if (playlist.length > 0) {
-                loadTrack(0);
-              } else {
-                audioPlayer.src = '';
-                trackTitle.textContent = 'PROMUSIC';
-                trackArtist.textContent = 'Нет трека';
-                resetCover();
-              }
-            }
-            updateSearch(searchInput.value);
-            saveState();
-          });
-
-          div.appendChild(textSpan);
-          div.appendChild(delBtn);
-          searchResults.appendChild(div);
-        }
-      });
       searchResults.style.display = 'flex';
+      filtered.forEach((t) => {
+        const index = tracks.indexOf(t);
+        const item = document.createElement('div');
+        item.className = 'search-result-item';
+        item.innerHTML = `
+          <div>
+            <div style="font-size: 0.9rem;">${t.title || t.name}</div>
+            <div style="font-size: 0.75rem; color: var(--text-sub);">${t.artist || 'Неизвестный'}</div>
+          </div>
+          <button class="delete-track-btn" title="Удалить">&times;</button>
+        `;
+
+        item.addEventListener('click', (e) => {
+          if (e.target.classList.contains('delete-track-btn')) {
+            e.stopPropagation();
+            deleteTrackFromDB(t.id).then(() => {
+              tracks.splice(index, 1);
+              if (currentTrackIndex === index) {
+                if (tracks.length > 0) loadTrack(0);
+                else {
+                  audioPlayer.pause();
+                  trackTitleEl.textContent = "PROMUSIC";
+                  trackArtistEl.textContent = "Нет трека";
+                }
+              }
+              renderSearchResults(searchInput.value);
+            });
+            return;
+          }
+          loadTrack(index);
+          audioPlayer.play();
+          document.body.classList.remove('search-active');
+        });
+
+        searchResults.appendChild(item);
+      });
     }
 
-    // --- ВОССТАНОВЛЕНИЕ СОСТОЯНИЯ ПРИ ЗАПУСКЕ ПРИЛОЖЕНИЯ ---
-    async function restoreSavedData() {
-      const savedState = loadSavedState();
+    searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
 
-      // 1. Восстановление сохраненных треков из IndexedDB
-      try {
-        const storedTracks = await getAllTracksFromDB();
-        playlist = storedTracks.map(t => ({
-          id: t.id,
-          name: t.name,
-          file: t.blob,
-          url: URL.createObjectURL(t.blob)
-        }));
-      } catch (e) {
-        console.error("Ошибка чтения IndexedDB:", e);
+    // --- ТАЙМЕР ВЫКЛЮЧЕНИЯ (БЕЛАРУСЬ UTC+3) ---
+    let sleepTimerId = null;
+    const sleepTimeInput = document.getElementById('sleepTimeInput');
+    const toggleSleepTimerBtn = document.getElementById('toggleSleepTimerBtn');
+    const sleepTimerStatus = document.getElementById('sleepTimerStatus');
+
+    toggleSleepTimerBtn.addEventListener('click', () => {
+      triggerButtonAnim(toggleSleepTimerBtn);
+      if (sleepTimerId) {
+        clearInterval(sleepTimerId);
+        sleepTimerId = null;
+        toggleSleepTimerBtn.textContent = 'Включить таймер';
+        sleepTimerStatus.style.display = 'none';
+        return;
       }
 
-      // 2. Применение сохраненных настроек
-      if (savedState) {
-        // Тема
-        if (savedState.theme) {
-          document.body.className = document.body.className.replace(/theme-\d+/g, '');
-          document.body.classList.add(`theme-${savedState.theme}`);
-          document.querySelectorAll('.theme-card').forEach(c => {
-            c.classList.toggle('active', c.dataset.theme === savedState.theme);
-          });
-        }
+      const val = sleepTimeInput.value;
+      if (!val) return;
 
-        // Светлый режим
-        if (savedState.isLightMode) {
-          document.body.classList.add('light-mode');
-          toggleLightBtn.textContent = 'ВКЛ';
-        }
+      toggleSleepTimerBtn.textContent = 'Выключить таймер';
+      sleepTimerStatus.style.display = 'block';
+      sleepTimerStatus.textContent = `Таймер установлен на ${val}`;
 
-        // Минималистичный режим
-        if (savedState.isMinimalMode) {
-          document.body.classList.add('minimal-mode');
-          toggleMinimalBtn.textContent = 'ВКЛ';
-        }
+      sleepTimerId = setInterval(() => {
+        const now = new Date();
+        const nowUtc = now.getTime() + (now.getTimezoneOffset() * 60000);
+        const belarusTime = new Date(nowUtc + (3600000 * 3));
 
-        // Громкость
-        if (typeof savedState.volume === 'number') {
-          audioPlayer.volume = savedState.volume;
-          volumeSlider.value = savedState.volume;
-        }
+        const hours = String(belarusTime.getHours()).padStart(2, '0');
+        const minutes = String(belarusTime.getMinutes()).padStart(2, '0');
+        const currentTimeStr = `${hours}:${minutes}`;
 
-        // Пресет эквалайзера
-        if (savedState.eqPreset) {
-          currentEqPreset = savedState.eqPreset;
-          document.querySelectorAll('.eq-btn').forEach(b => {
-            b.classList.toggle('active', b.dataset.eq === currentEqPreset);
-          });
+        if (currentTimeStr === val) {
+          audioPlayer.pause();
+          clearInterval(sleepTimerId);
+          sleepTimerId = null;
+          toggleSleepTimerBtn.textContent = 'Включить таймер';
+          sleepTimerStatus.textContent = 'Плеер остановлен по таймеру';
         }
+      }, 5000);
+    });
 
-        // Восстановление активного трека и времени
-        if (playlist.length > 0) {
-          const restoreIdx = (savedState.currentTrackIndex < playlist.length) ? savedState.currentTrackIndex : 0;
-          loadTrack(restoreIdx, savedState.currentTime || 0);
-        }
-      } else if (playlist.length > 0) {
-        loadTrack(0);
-      }
-    }
-
-    // --- ЭКРАН ЗАГРУЗКИ И СТАРТ ---
-    let isSplashLoaded = false;
+    // --- ЭКРАН ОЖИДАНИЯ (SCREENSAVER) И СПЛАШ-ЭКРАН ---
+    const splashScreen = document.getElementById('splash-screen');
+    const splashLoader = document.getElementById('splashLoader');
+    const splashHint = document.getElementById('splashHint');
 
     setTimeout(() => {
       if (splashLoader) splashLoader.style.display = 'none';
       if (splashHint) splashHint.style.display = 'block';
-      isSplashLoaded = true;
-    }, 1200);
+    }, 1500);
 
     splashScreen.addEventListener('click', () => {
-      if (!isSplashLoaded) return;
       splashScreen.style.opacity = '0';
       splashScreen.style.visibility = 'hidden';
       document.body.classList.add('app-started');
-      
-      // Инициализируем аудиоконтекст при клике по экрану
-      initAudioVisualizer();
+      initAudioContext();
     });
 
-    // Запуск восстановления данных при старте страницы
-    window.addEventListener('DOMContentLoaded', restoreSavedData);
+    const screensaver = document.getElementById('screensaver');
+    const screensaverTime = document.getElementById('screensaver-time');
+    let idleTimer = null;
+
+    function resetIdleTimer() {
+      if (screensaver.classList.contains('active')) {
+        screensaver.classList.remove('active');
+      }
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        screensaver.classList.add('active');
+      }, 45000);
+    }
+
+    ['mousemove', 'keydown', 'touchstart', 'click'].forEach(evt => {
+      window.addEventListener(evt, resetIdleTimer);
+    });
+
+    function updateScreensaverClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      screensaverTime.textContent = `${h}:${m}`;
+    }
+    setInterval(updateScreensaverClock, 1000);
+    updateScreensaverClock();
+
+    screensaver.addEventListener('click', () => {
+      screensaver.classList.remove('active');
+      resetIdleTimer();
+    });
+
+    // НОВОГОДНИЙ ОТСЧЕТ
+    function checkNewYearCountdown() {
+      const now = new Date();
+      if (now.getMonth() === 11 && now.getDate() === 31 && now.getHours() === 23 && now.getMinutes() >= 59) {
+        const nyOverlay = document.getElementById('nyOverlay');
+        const nyTimer = document.getElementById('nyTimer');
+        const nyMessage = document.getElementById('nyMessage');
+        const nyCloseBtn = document.getElementById('nyCloseBtn');
+
+        nyOverlay.classList.add('active');
+        const secondsLeft = 60 - now.getSeconds();
+        nyTimer.textContent = `00:${String(secondsLeft).padStart(2, '0')}`;
+
+        if (secondsLeft <= 0 || now.getHours() === 0) {
+          nyTimer.style.display = 'none';
+          nyMessage.style.display = 'block';
+          nyCloseBtn.style.display = 'inline-block';
+        }
+      }
+    }
+    setInterval(checkNewYearCountdown, 1000);
+
+    document.getElementById('nyCloseBtn').addEventListener('click', () => {
+      document.getElementById('nyOverlay').classList.remove('active');
+    });
+
+    // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
