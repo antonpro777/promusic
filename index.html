@@ -1860,7 +1860,7 @@
           publicId: row.id,
           isPublic: true,
           name: row.file_name,
-          title: row.title || row.file_name.replace(/\\.[^/.]+$/, ''),
+          title: row.title || row.file_name.replace(/\.[^/.]+$/, ''),
           artist: row.artist || 'Неизвестный исполнитель',
           url: data.publicUrl
         });
