@@ -1906,9 +1906,17 @@
           artist: row.artist || 'Неизвестный исполнитель'
         });
       }
+      // Переносим в облако и те треки, которые были добавлены локально до входа.
+      for (const localTrack of tracks.filter(t => !t.cloudId && t.blob)) {
+        try {
+          await saveTrackToCloud(localTrack.blob, localTrack);
+        } catch (syncError) {
+          console.warn('Не удалось синхронизировать локальный трек:', syncError.message);
+        }
+      }
       renderSearchResults(searchInput.value);
       if (currentTrackIndex === -1 && tracks.length > 0) loadTrack(0);
-      setCloudStatus('Облачная библиотека синхронизирована. Треков: ' + (rows || []).length + '.');
+      setCloudStatus('Облачная библиотека синхронизирована. Треков: ' + tracks.filter(t => t.cloudId).length + '.');
     }
 
     async function saveTrackToCloud(file, trackObj) {
