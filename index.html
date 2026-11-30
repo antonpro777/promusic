@@ -1548,6 +1548,7 @@
         transform-origin: center center;
       }
     }
+      [hidden] { display: none !important; }
   </style>
 </head>
 <body class="theme-1 leaves-active">
@@ -1968,7 +1969,7 @@
       if (!email || !password) return setCloudStatus('Введи почту и пароль.');
       if (password.length < 8) return setCloudStatus('Пароль должен содержать минимум 8 символов.');
       setCloudStatus('Создаю аккаунт…');
-      const { data, error } = await cloudClient.auth.signUp({ email, password });
+      const { data, error } = await cloudClient.auth.signUp({ email, password, options: { emailRedirectTo: 'https://promusic-six.vercel.app' } });
       if (error) setCloudStatus('Ошибка регистрации: ' + error.message);
       else if (!data.session) setCloudStatus('Аккаунт создан. Проверь почту и подтверди регистрацию, затем войди.');
       else setCloudStatus('Аккаунт создан и выполнен вход.');
