@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
   
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <style>
     /* 1. ОСНОВНАЯ СИНЯЯ ТЕМА (ТЁМНАЯ) */
@@ -1739,6 +1740,21 @@
         </button>
         
         <input type="file" id="audioInput" accept="audio/*" multiple style="display: none;">
+        <button class="btn-naked" id="cloudAuthBtn" title="Облачная библиотека">☁ Аккаунт</button>
+        <div id="cloudAuthPanel" hidden style="position:fixed;z-index:10020;right:16px;bottom:90px;width:min(340px,calc(100vw - 32px));padding:18px;border:1px solid var(--btn-border);border-radius:18px;background:var(--btn-bg);color:var(--text-main);box-shadow:0 18px 55px #0008;backdrop-filter:blur(18px);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+            <strong>Облачная библиотека</strong>
+            <button type="button" id="cloudCloseBtn" aria-label="Закрыть" style="background:transparent;border:0;color:inherit;font-size:22px;cursor:pointer;">×</button>
+          </div>
+          <div id="cloudAccountStatus" style="font-size:13px;opacity:.8;margin-bottom:12px;">Войди или создай аккаунт, чтобы синхронизировать музыку.</div>
+          <input id="cloudEmail" type="email" autocomplete="email" placeholder="Электронная почта" style="box-sizing:border-box;width:100%;margin:5px 0;padding:11px;border-radius:10px;border:1px solid var(--btn-border);background:transparent;color:inherit;">
+          <input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Пароль" style="box-sizing:border-box;width:100%;margin:5px 0 10px;padding:11px;border-radius:10px;border:1px solid var(--btn-border);background:transparent;color:inherit;">
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="cloudSignInBtn" class="btn-side" style="flex:1;">Войти</button>
+            <button type="button" id="cloudSignUpBtn" class="btn-side" style="flex:1;">Регистрация</button>
+          </div>
+          <button type="button" id="cloudSignOutBtn" class="btn-side" hidden style="width:100%;margin-top:8px;">Выйти</button>
+        </div>
       </div>
 
       <div class="volume-container">
@@ -1769,6 +1785,13 @@
     const DB_NAME = 'ProMusicDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'tracks';
+
+    // Облачная библиотека PROMUSIC. Используется только publishable key — секретные ключи
+    // никогда не помещаются в браузер.
+    const SUPABASE_URL = 'https://iyodomgnoabjmamfrady.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_L7SRxhlZKnEN0iGNHap2zQ_q_DzXS_4';
+    const cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    let cloudUser = null;
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -1808,14 +1831,25 @@
     }
 
     async function deleteTrackFromDB(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(id);
-        req.onsuccess = () => resolve();
-        req.onerror = () => reject(req.error);
-      });
+      const track = tracks.find(t => t.id === id);
+      if (track?.cloudId && cloudUser) {
+        const { error: rowError } = await cloudClient.from('music_tracks').delete().eq('id', track.cloudId);
+        if (rowError) throw rowError;
+        if (track.filePath) {
+          const { error: fileError } = await cloudClient.storage.from('music').remove([track.filePath]);
+          if (fileError) console.warn('Файл удалён из списка, но не из хранилища:', fileError.message);
+        }
+      }
+      if (typeof id === 'number') {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.delete(id);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      }
     }
 
     // --- ЛОКАЛЬНОЕ СОХРАНЕНИЕ НАСТРОЕК (LOCALSTORAGE) ---
@@ -1824,6 +1858,126 @@
     let tracks = [];
     let currentTrackIndex = -1;
     let selectedButtonAnim = localStorage.getItem('promusic_button_anim') || 'pulse';
+
+    const cloudPanel = document.getElementById('cloudAuthPanel');
+    const cloudStatus = document.getElementById('cloudAccountStatus');
+    const cloudAuthBtn = document.getElementById('cloudAuthBtn');
+    const cloudSignOutBtn = document.getElementById('cloudSignOutBtn');
+
+    function setCloudStatus(message) {
+      if (cloudStatus) cloudStatus.textContent = message;
+    }
+
+    function updateCloudAccountUI() {
+      if (!cloudAuthBtn) return;
+      cloudAuthBtn.textContent = cloudUser ? '☁ ' + (cloudUser.email || 'Аккаунт') : '☁ Войти';
+      cloudSignOutBtn.hidden = !cloudUser;
+      setCloudStatus(cloudUser
+        ? 'Выполнен вход: ' + (cloudUser.email || 'аккаунт') + '. Новые загрузки сохраняются в облаке.'
+        : 'Войди или создай аккаунт, чтобы синхронизировать музыку.');
+    }
+
+    async function loadCloudTracks() {
+      if (!cloudUser) return;
+      setCloudStatus('Загружаю облачную библиотеку…');
+      const { data: rows, error } = await cloudClient
+        .from('music_tracks')
+        .select('id,title,artist,file_name,file_path')
+        .order('created_at', { ascending: true });
+      if (error) {
+        setCloudStatus('Не удалось получить список музыки: ' + error.message);
+        return;
+      }
+      for (const row of rows || []) {
+        if (tracks.some(t => t.cloudId === row.id)) continue;
+        const { data: blob, error: downloadError } = await cloudClient.storage.from('music').download(row.file_path);
+        if (downloadError) {
+          console.warn('Не удалось загрузить трек из облака:', downloadError.message);
+          continue;
+        }
+        tracks.push({
+          id: 'cloud-' + row.id,
+          cloudId: row.id,
+          filePath: row.file_path,
+          name: row.file_name,
+          blob,
+          title: row.title || row.file_name.replace(/\\.[^/.]+$/, ''),
+          artist: row.artist || 'Неизвестный исполнитель'
+        });
+      }
+      renderSearchResults(searchInput.value);
+      if (currentTrackIndex === -1 && tracks.length > 0) loadTrack(0);
+      setCloudStatus('Облачная библиотека синхронизирована. Треков: ' + (rows || []).length + '.');
+    }
+
+    async function saveTrackToCloud(file, trackObj) {
+      if (!cloudUser) return false;
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100) || 'track.mp3';
+      const filePath = cloudUser.id + '/' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2)) + '-' + safeName;
+      const { error: uploadError } = await cloudClient.storage.from('music').upload(filePath, file, {
+        contentType: file.type || 'audio/mpeg',
+        upsert: false
+      });
+      if (uploadError) throw uploadError;
+      const { data, error } = await cloudClient.from('music_tracks').insert({
+        user_id: cloudUser.id,
+        title: trackObj.title || file.name,
+        artist: trackObj.artist || 'Неизвестный исполнитель',
+        file_name: file.name,
+        file_path: filePath
+      }).select('id').single();
+      if (error) {
+        await cloudClient.storage.from('music').remove([filePath]);
+        throw error;
+      }
+      trackObj.cloudId = data.id;
+      trackObj.filePath = filePath;
+      setCloudStatus('Трек сохранён в облаке: ' + file.name);
+      return true;
+    }
+
+    async function initCloudAuth() {
+      const { data: { session } } = await cloudClient.auth.getSession();
+      cloudUser = session?.user || null;
+      updateCloudAccountUI();
+      if (cloudUser) await loadCloudTracks();
+      cloudClient.auth.onAuthStateChange(async (_event, sessionNow) => {
+        cloudUser = sessionNow?.user || null;
+        updateCloudAccountUI();
+        if (cloudUser) await loadCloudTracks();
+      });
+    }
+
+    cloudAuthBtn.addEventListener('click', () => {
+      cloudPanel.hidden = !cloudPanel.hidden;
+    });
+    document.getElementById('cloudCloseBtn').addEventListener('click', () => cloudPanel.hidden = true);
+
+    document.getElementById('cloudSignInBtn').addEventListener('click', async () => {
+      const email = document.getElementById('cloudEmail').value.trim();
+      const password = document.getElementById('cloudPassword').value;
+      if (!email || !password) return setCloudStatus('Введи почту и пароль.');
+      setCloudStatus('Выполняю вход…');
+      const { error } = await cloudClient.auth.signInWithPassword({ email, password });
+      setCloudStatus(error ? 'Ошибка входа: ' + error.message : 'Вход выполнен.');
+    });
+
+    document.getElementById('cloudSignUpBtn').addEventListener('click', async () => {
+      const email = document.getElementById('cloudEmail').value.trim();
+      const password = document.getElementById('cloudPassword').value;
+      if (!email || !password) return setCloudStatus('Введи почту и пароль.');
+      if (password.length < 8) return setCloudStatus('Пароль должен содержать минимум 8 символов.');
+      setCloudStatus('Создаю аккаунт…');
+      const { data, error } = await cloudClient.auth.signUp({ email, password });
+      if (error) setCloudStatus('Ошибка регистрации: ' + error.message);
+      else if (!data.session) setCloudStatus('Аккаунт создан. Проверь почту и подтверди регистрацию, затем войди.');
+      else setCloudStatus('Аккаунт создан и выполнен вход.');
+    });
+
+    cloudSignOutBtn.addEventListener('click', async () => {
+      const { error } = await cloudClient.auth.signOut();
+      setCloudStatus(error ? 'Ошибка выхода: ' + error.message : 'Ты вышел из аккаунта.');
+    });
 
     function saveState() {
       const currentTheme = Array.from(document.body.classList)
@@ -2044,6 +2198,17 @@
         const id = await saveTrackToDB(file);
         const trackObj = { id, name: file.name, blob: file, title: file.name.replace(/\.[^/.]+$/, ""), artist: 'Неизвестный' };
         tracks.push(trackObj);
+
+        if (cloudUser) {
+          try {
+            await saveTrackToCloud(file, trackObj);
+          } catch (cloudError) {
+            console.error('Ошибка облачной загрузки:', cloudError);
+            setCloudStatus('Файл остался на этом устройстве, но не загрузился в облако: ' + cloudError.message);
+          }
+        } else {
+          setCloudStatus('Файл сохранён на этом устройстве. Войди в аккаунт, чтобы сохранить его в облаке.');
+        }
 
         if (window.jsmediatags) {
           window.jsmediatags.read(file, {
@@ -2408,7 +2573,10 @@
     });
 
     // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
-    window.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('DOMContentLoaded', async () => {
+      await initApp();
+      await initCloudAuth();
+    });
   </script>
 </body>
 </html>
