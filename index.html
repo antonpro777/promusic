@@ -1550,25 +1550,13 @@
     }
       [hidden] { display: none !important; }
 
-    .recommendation-card{width:min(92vw,390px);margin:0 auto 12px;padding:8px 11px;border-radius:15px;border:1px solid var(--btn-border);background:var(--btn-bg);display:flex;align-items:center;justify-content:space-between;gap:9px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
-    body.app-started .recommendation-card{opacity:1;transform:translateY(0)}
-    .recommendation-copy{min-width:0;display:flex;align-items:center;gap:8px}
-    .recommendation-label{font-size:.66rem;font-weight:850;letter-spacing:.7px;color:var(--text-sub);white-space:nowrap}
-    .recommendation-next{font-size:.72rem;color:var(--text-sub);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    #nextTrackTitle{display:inline;font-size:.76rem;font-weight:800;color:var(--text-main);margin-left:5px}
-    .recommendation-refresh{flex:none;border:1px solid var(--btn-border);border-radius:999px;padding:7px 10px;background:transparent;color:var(--text-main);font:700 .66rem Montserrat,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s}
-    .recommendation-refresh:active{transform:scale(.94)}
-    .water-overlay{position:fixed;inset:0;z-index:4000;pointer-events:none;overflow:hidden;opacity:0}
-    .water-overlay.active{opacity:1}
-    .water-splash{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%) scale(.1);border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(112,202,255,.78) 24%,rgba(40,130,230,.35) 58%,rgba(40,130,230,0) 72%);filter:blur(.3px);animation:waterBurst 1.05s cubic-bezier(.12,.7,.2,1) both}
-    .water-ring{position:absolute;left:50%;top:50%;width:20px;height:20px;border:3px solid rgba(130,205,255,.85);border-radius:50%;transform:translate(-50%,-50%) scale(.1);animation:waterRing 1.15s cubic-bezier(.12,.65,.2,1) both}
-    .water-ring.second{animation-delay:.14s;border-width:2px;opacity:.7}
-    .water-drop{position:absolute;left:50%;top:50%;width:9px;height:15px;border-radius:70% 30% 65% 35%;background:linear-gradient(145deg,rgba(235,250,255,.95),rgba(65,160,245,.75));transform:translate(-50%,-50%);animation:waterDrop 1s ease-out both}
-    .water-drop.d1{--dx:-29vw;--dy:-19vh}.water-drop.d2{--dx:25vw;--dy:-23vh;animation-delay:.04s}.water-drop.d3{--dx:34vw;--dy:12vh;animation-delay:.08s}.water-drop.d4{--dx:-32vw;--dy:16vh;animation-delay:.12s}.water-drop.d5{--dx:8vw;--dy:-34vh;animation-delay:.06s}.water-drop.d6{--dx:-9vw;--dy:31vh;animation-delay:.1s}
-    @keyframes waterBurst{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}18%{opacity:.85}100%{transform:translate(-50%,-50%) scale(150);opacity:0}}
-    @keyframes waterRing{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}12%{opacity:.9}100%{transform:translate(-50%,-50%) scale(65);opacity:0}}
-    @keyframes waterDrop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}18%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.35)}}
-    @media(max-width:520px){.recommendation-card{width:min(94vw,390px);padding:7px 9px;gap:6px}.recommendation-label{font-size:.6rem}.recommendation-next{font-size:.66rem}#nextTrackTitle{font-size:.68rem}.recommendation-refresh{padding:6px 8px;font-size:.6rem}}
+    .recommendation-card{display:none}
+    .recommendation-refresh{display:block;margin:10px auto 12px;padding:5px 11px;border:1px solid var(--btn-border);border-radius:999px;background:transparent;color:var(--text-sub);font:600 .62rem Montserrat,sans-serif;line-height:1.2;cursor:pointer;white-space:nowrap;transition:transform .18s,background .18s}
+    .recommendation-refresh:active{transform:scale(.95);background:var(--btn-bg)}
+    .top-brand{font-size:clamp(1.05rem,3vw,1.7rem);letter-spacing:clamp(2px,.8vw,6px)}
+    .search-open-btn{margin-top:7px;padding:5px 14px;border:1px solid var(--btn-border);border-radius:999px;background:var(--btn-bg);color:var(--text-main);font:600 .68rem Montserrat,sans-serif;cursor:pointer}
+    .search-open-btn:active{transform:scale(.96)}
+    @media(max-width:520px){.recommendation-refresh{padding:5px 10px;font-size:.6rem}.search-open-btn{margin-top:5px;padding:5px 12px;font-size:.64rem}}
 
     .admin-upload-modal{display:none;position:fixed;inset:0;z-index:5000;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(12px)}
     .admin-upload-modal.active{display:flex}
@@ -1722,6 +1710,7 @@
     <div class="top-brand" id="topBrandBtn">
       <span>PROMUSIC</span>
     </div>
+    <button class="search-open-btn" id="topSearchBtn" type="button">Поиск</button>
     <div class="ny-sub-text" id="nySubText" style="display:none;">c новым годом!</div>
   </div>
   
@@ -1733,13 +1722,6 @@
   <div class="app-container">
     <div class="player-wrapper">
       
-      <div class="recommendation-card">
-        <div class="recommendation-copy">
-          <span class="recommendation-label">РЕКОМЕНДАЦИИ</span>
-          <span class="recommendation-next">Далее:<strong id="nextTrackTitle">Подбираем музыку…</strong></span>
-        </div>
-        <button class="recommendation-refresh" id="refreshWave" type="button">Обновить рекомендации</button>
-      </div>
       <div class="cover-container" id="coverContainer">
         <div class="cover-art" id="coverArt">
           <svg class="cover-placeholder-icon" viewBox="0 0 24 24" id="defaultCover">
@@ -1760,6 +1742,8 @@
           <span id="duration">0:00</span>
         </div>
       </div>
+
+      <button class="recommendation-refresh" id="refreshWave" type="button">Обновить рекомендации</button>
 
       <div class="controls">
         <button class="btn-side" id="prevBtn" aria-label="Назад">
@@ -1798,7 +1782,6 @@
     </button>
   </div>
 
-  <div class="water-overlay" id="waterOverlay" aria-hidden="true"><div class="water-splash"></div><div class="water-ring"></div><div class="water-ring second"></div><i class="water-drop d1"></i><i class="water-drop d2"></i><i class="water-drop d3"></i><i class="water-drop d4"></i><i class="water-drop d5"></i><i class="water-drop d6"></i></div>
   <div class="admin-upload-modal" id="adminUploadModal">
     <div class="admin-upload-panel">
       <h2>Загрузка в общую библиотеку</h2>
@@ -2189,21 +2172,16 @@
       audioPlayer.play();
     });
 
-    const refreshWaveBtn=document.getElementById('refreshWave'), waterOverlay=document.getElementById('waterOverlay');
+    const refreshWaveBtn=document.getElementById('refreshWave');
     refreshWaveBtn.addEventListener('click',()=>{
       if(refreshWaveBtn.disabled)return;
       refreshWaveBtn.disabled=true;
-      waterOverlay.classList.remove('active');
-      void waterOverlay.offsetWidth;
-      waterOverlay.classList.add('active');
       shuffleRecommendationQueue();
-      updateRecommendationCard();
-      refreshWaveBtn.textContent='Обновляем…';
+      refreshWaveBtn.textContent='Готово';
       setTimeout(()=>{
-        waterOverlay.classList.remove('active');
         refreshWaveBtn.disabled=false;
         refreshWaveBtn.textContent='Обновить рекомендации';
-      },1150);
+      },450);
     });
 
     document.getElementById('selectMusicFolderBtn').addEventListener('click',()=>document.getElementById('folderMusicInput').click());
@@ -2378,6 +2356,8 @@
     }
 
     if (mobileSearchBtn) mobileSearchBtn.addEventListener('click', toggleSearch);
+    const topSearchBtn = document.getElementById('topSearchBtn');
+    if (topSearchBtn) topSearchBtn.addEventListener('click', toggleSearch);
 
     function renderSearchResults(query = '') {
       searchResults.innerHTML = '';
