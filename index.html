@@ -1935,7 +1935,7 @@
       try { return JSON.parse(raw); } catch(e) { return null; }
     }
     function applyThemeClass(n) {
-      Array.from(document.body.classList).forEach(c => { if (/^theme-\\d+$/.test(c)) document.body.classList.remove(c); });
+      Array.from(document.body.classList).forEach(c => { if (c.indexOf('theme-') === 0) document.body.classList.remove(c); });
       document.body.classList.add('theme-' + n, 'leaves-active');
     }
     function shuffleRecommendationQueue() {
