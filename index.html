@@ -2381,11 +2381,11 @@
 
     function renderSearchResults(query = '') {
       searchResults.innerHTML = '';
-      const normalizedQuery = query.trim().toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+      const normalizedQuery = query.trim().toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       const filtered = tracks.filter(t => {
-        const title = String(t.title || t.name || '').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
-        const artist = String(t.artist || '').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
-        const fileName = String(t.name || '').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+        const title = String(t.title || t.name || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const artist = String(t.artist || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const fileName = String(t.name || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         return !normalizedQuery || title.includes(normalizedQuery) || artist.includes(normalizedQuery) || fileName.includes(normalizedQuery);
       }).slice(0, 30);
 
