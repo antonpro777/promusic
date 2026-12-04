@@ -1549,6 +1549,19 @@
       }
     }
       [hidden] { display: none !important; }
+
+    .recommendation-card{width:min(92vw,470px);margin:0 auto 14px;padding:12px 15px;border-radius:20px;border:1px solid var(--btn-border);background:linear-gradient(135deg,var(--btn-bg),rgba(80,110,180,.14));display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;opacity:0;transform:translateY(14px);transition:.55s ease}
+    body.app-started .recommendation-card{opacity:1;transform:translateY(0)}
+    .recommendation-label{font-size:.68rem;font-weight:900;letter-spacing:2px;color:var(--text-sub);margin-bottom:4px}
+    .recommendation-next{color:var(--text-main);font-size:.82rem}
+    #nextTrackTitle{display:block;font-size:.92rem;font-weight:800;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .recommendation-refresh{border:1px solid var(--btn-border);border-radius:999px;padding:9px 12px;background:var(--btn-bg);color:var(--text-main);font:700 .72rem Montserrat,sans-serif;cursor:pointer}
+    .wave-overlay{position:fixed;inset:0;z-index:4000;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(80,150,255,.35),rgba(40,80,190,.15) 45%,transparent 75%);transition:opacity .35s}
+    .wave-overlay.active{opacity:1}
+    .wave-overlay:before,.wave-overlay:after{content:"";position:absolute;width:20vmax;height:20vmax;border:2px solid rgba(140,190,255,.7);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) scale(.1);animation:pmwave 1.1s ease-out both}
+    .wave-overlay:after{animation-delay:.18s}
+    @keyframes pmwave{to{transform:translate(-50%,-50%) scale(12);opacity:0}}
+    @media(max-width:520px){.recommendation-card{padding:10px 11px;gap:8px}.recommendation-refresh{padding:8px 9px;font-size:.65rem}#nextTrackTitle{max-width:45vw}}
   </style>
 </head>
 <body class="theme-1 leaves-active">
@@ -1702,6 +1715,10 @@
   <div class="app-container">
     <div class="player-wrapper">
       
+      <div class="recommendation-card">
+        <div><div class="recommendation-label">РЕКОМЕНДАЦИИ</div><div class="recommendation-next">Следующая композиция<strong id="nextTrackTitle">Подбираем музыку…</strong></div></div>
+        <button class="recommendation-refresh" id="refreshWave" type="button">↻ Обновить волну</button>
+      </div>
       <div class="cover-container" id="coverContainer">
         <div class="cover-art" id="coverArt">
           <svg class="cover-placeholder-icon" viewBox="0 0 24 24" id="defaultCover">
@@ -1736,12 +1753,7 @@
           <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
         </button>
         
-        <button class="btn-naked" id="addMusicBtn" title="Добавить музыку">
-          <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-        </button>
-        
-        <input type="file" id="audioInput" accept="audio/*" multiple style="display: none;">
-        <div id="catalogStatus" style="font-size:12px;opacity:.7;max-width:180px;text-align:center;">Загружаю каталог…</div>
+        <div id="catalogStatus" style="font-size:12px;opacity:.7;max-width:180px;text-align:center;">Загружаю общий каталог…</div>
       </div>
 
       <div class="volume-container">
@@ -1765,6 +1777,7 @@
     </button>
   </div>
 
+  <div class="wave-overlay" id="waveOverlay"></div>
   <audio id="audioPlayer"></audio>
 
   <script>
@@ -1834,6 +1847,7 @@
     let currentEqPreset = 'normal';
     let tracks = [];
     let currentTrackIndex = -1;
+    let recommendationQueue = [];
     let selectedButtonAnim = localStorage.getItem('promusic_button_anim') || 'pulse';
 
     const catalogStatus = document.getElementById('catalogStatus');
@@ -1842,7 +1856,7 @@
       if (catalogStatus) catalogStatus.textContent = 'Загружаю каталог…';
       const { data: rows, error } = await catalogClient
         .from('library_tracks')
-        .select('id,title,artist,file_name,file_path')
+        .select('id,title,artist,file_name,file_path,cover_path')
         .eq('is_active', true)
         .order('created_at', { ascending: true });
 
@@ -1862,13 +1876,16 @@
           name: row.file_name,
           title: row.title || row.file_name.replace(/\.[^/.]+$/, ''),
           artist: row.artist || 'Неизвестный исполнитель',
-          url: data.publicUrl
+          url: data.publicUrl,
+          coverUrl: row.cover_path ? catalogClient.storage.from('promusic-library').getPublicUrl(row.cover_path).data.publicUrl : null
         });
       }
 
       renderSearchResults();
       if (currentTrackIndex === -1 && tracks.length > 0) loadTrack(0);
-      if (catalogStatus) catalogStatus.textContent = 'В каталоге: ' + (rows || []).length + ' треков';
+      if (!recommendationQueue.length) shuffleRecommendationQueue();
+      updateRecommendationCard();
+      if (catalogStatus) catalogStatus.textContent = 'В общей библиотеке: ' + (rows || []).length + ' треков';
     }
 
     function saveState() {
@@ -1892,6 +1909,20 @@
       const raw = localStorage.getItem(SETTINGS_KEY);
       if (!raw) return null;
       try { return JSON.parse(raw); } catch(e) { return null; }
+    }
+    function applyThemeClass(n) {
+      Array.from(document.body.classList).forEach(c => { if (/^theme-\\d+$/.test(c)) document.body.classList.remove(c); });
+      document.body.classList.add('theme-' + n, 'leaves-active');
+    }
+    function shuffleRecommendationQueue() {
+      recommendationQueue = tracks.map((_,i)=>i).filter(i=>i!==currentTrackIndex);
+      for(let i=recommendationQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[recommendationQueue[i],recommendationQueue[j]]=[recommendationQueue[j],recommendationQueue[i]];}
+    }
+    function updateRecommendationCard() {
+      const el=document.getElementById('nextTrackTitle'); if(!el)return;
+      recommendationQueue=recommendationQueue.filter(i=>i!==currentTrackIndex&&tracks[i]);
+      const i=recommendationQueue.length?recommendationQueue[0]:(tracks.length>1?(currentTrackIndex+1)%tracks.length:-1);
+      el.textContent=i>=0?(tracks[i].title||tracks[i].name):'Пока нет следующего трека';
     }
 
     // --- АНИМАЦИИ КНОПОК ---
@@ -1932,9 +1963,7 @@
     const playIcon = document.getElementById('playIcon');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
-    const addMusicBtn = document.getElementById('addMusicBtn');
-    const audioInput = document.getElementById('audioInput');
-    const progressSlider = document.getElementById('progressSlider');
+     const progressSlider = document.getElementById('progressSlider');
     const volumeSlider = document.getElementById('volumeSlider');
     const currentTimeEl = document.getElementById('currentTime');
     const durationEl = document.getElementById('duration');
@@ -2037,6 +2066,8 @@
       }
 
       audioPlayer.src = track.url || URL.createObjectURL(track.blob);
+      recommendationQueue = recommendationQueue.filter(i=>i!==currentTrackIndex);
+      updateRecommendationCard();
       saveState();
     }
 
@@ -2045,7 +2076,7 @@
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 
       if (tracks.length === 0) {
-        addMusicBtn.click();
+        if (catalogStatus) catalogStatus.textContent = 'В общей библиотеке пока нет музыки';
         return;
       }
 
@@ -2071,46 +2102,17 @@
 
     nextBtn.addEventListener('click', () => {
       triggerButtonAnim(nextBtn);
-      if (tracks.length === 0) return;
-      let nextIndex = currentTrackIndex + 1;
-      if (nextIndex >= tracks.length) nextIndex = 0;
+      if (!tracks.length) return;
+      let nextIndex = recommendationQueue.length ? recommendationQueue.shift() : (currentTrackIndex + 1) % tracks.length;
+      if (nextIndex < 0 || nextIndex >= tracks.length) nextIndex = 0;
       loadTrack(nextIndex);
       audioPlayer.play();
     });
 
-    addMusicBtn.addEventListener('click', () => {
-      triggerButtonAnim(addMusicBtn);
-      audioInput.click();
-    });
-
-    audioInput.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files);
-      for (const file of files) {
-        const id = await saveTrackToDB(file);
-        const trackObj = { id, name: file.name, blob: file, title: file.name.replace(/\.[^/.]+$/, ""), artist: 'Неизвестный' };
-        tracks.push(trackObj);
-
-        if (window.jsmediatags) {
-          window.jsmediatags.read(file, {
-            onSuccess: (tag) => {
-              const tags = tag.tags;
-              if (tags.title) trackObj.title = tags.title;
-              if (tags.artist) trackObj.artist = tags.artist;
-              if (tags.picture) {
-                const { data, format } = tags.picture;
-                let base64String = "";
-                for (let i = 0; i < data.length; i++) base64String += String.fromCharCode(data[i]);
-                trackObj.coverUrl = `data:${format};base64,${window.btoa(base64String)}`;
-              }
-              if (currentTrackIndex === tracks.length - 1) loadTrack(currentTrackIndex);
-            }
-          });
-        }
-      }
-      if (currentTrackIndex === -1 && tracks.length > 0) {
-        loadTrack(0);
-      }
-      renderSearchResults();
+    const refreshWaveBtn=document.getElementById('refreshWave'), waveOverlay=document.getElementById('waveOverlay');
+    refreshWaveBtn.addEventListener('click',()=>{
+      refreshWaveBtn.disabled=true;waveOverlay.classList.add('active');refreshWaveBtn.textContent='Обновляем…';
+      setTimeout(()=>{shuffleRecommendationQueue();updateRecommendationCard();waveOverlay.classList.remove('active');refreshWaveBtn.disabled=false;refreshWaveBtn.textContent='↻ Обновить волну';},1100);
     });
 
     audioPlayer.addEventListener('timeupdate', () => {
@@ -2149,9 +2151,7 @@
       const savedState = loadSavedState();
       
       if (savedState) {
-        if (savedState.theme) {
-          document.body.className = `theme-${savedState.theme} leaves-active`;
-        }
+        if (savedState.theme) applyThemeClass(savedState.theme);
         if (savedState.isLightMode) document.body.classList.add('light-mode');
         if (savedState.isMinimalMode) document.body.classList.add('minimal-mode');
         if (savedState.buttonAnim) selectedButtonAnim = savedState.buttonAnim;
@@ -2236,7 +2236,7 @@
         const isLight = document.body.classList.contains('light-mode');
         const isMinimal = document.body.classList.contains('minimal-mode');
         
-        document.body.className = `theme-${themeNum} leaves-active`;
+        applyThemeClass(themeNum);
         if (isLight) document.body.classList.add('light-mode');
         if (isMinimal) document.body.classList.add('minimal-mode');
 
