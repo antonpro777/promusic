@@ -1562,6 +1562,17 @@
     .wave-overlay:after{animation-delay:.18s}
     @keyframes pmwave{to{transform:translate(-50%,-50%) scale(12);opacity:0}}
     @media(max-width:520px){.recommendation-card{padding:10px 11px;gap:8px}.recommendation-refresh{padding:8px 9px;font-size:.65rem}#nextTrackTitle{max-width:45vw}}
+
+    .admin-upload-modal{display:none;position:fixed;inset:0;z-index:5000;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(12px)}
+    .admin-upload-modal.active{display:flex}
+    .admin-upload-panel{width:min(94vw,470px);padding:24px;border-radius:24px;color:var(--text-main);background:var(--btn-bg);border:1px solid var(--btn-border);box-shadow:0 25px 90px rgba(0,0,0,.42)}
+    .admin-upload-panel h2{font-size:1.1rem;margin-bottom:8px}
+    .admin-upload-panel p{font-size:.82rem;line-height:1.5;opacity:.78;margin-bottom:15px}
+    .admin-upload-panel input[type=password]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--btn-border);color:var(--text-main);background:rgba(100,120,160,.12);outline:none;margin-bottom:12px}
+    .admin-upload-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .admin-upload-actions button{border:1px solid var(--btn-border);border-radius:13px;padding:12px 15px;background:var(--btn-bg);color:var(--text-main);font:700 .8rem Montserrat,sans-serif;cursor:pointer}
+    .admin-upload-actions .primary{background:var(--play-btn-bg);color:#fff}
+    #uploadProgress{min-height:20px;margin-top:14px;font-size:.78rem;opacity:.8;overflow-wrap:anywhere}
   </style>
 </head>
 <body class="theme-1 leaves-active">
@@ -1778,6 +1789,19 @@
   </div>
 
   <div class="wave-overlay" id="waveOverlay"></div>
+  <div class="admin-upload-modal" id="adminUploadModal">
+    <div class="admin-upload-panel">
+      <h2>Загрузка в общую библиотеку</h2>
+      <p>Выбери папку с музыкой. Все добавленные композиции станут доступны каждому слушателю ProMusic.</p>
+      <input id="adminUploadToken" type="password" autocomplete="off" placeholder="Ключ администратора">
+      <input id="folderMusicInput" type="file" accept="audio/*" webkitdirectory directory multiple style="display:none">
+      <div class="admin-upload-actions">
+        <button class="primary" id="selectMusicFolderBtn" type="button">Выбрать папку</button>
+        <button id="closeAdminUploadBtn" type="button">Закрыть</button>
+      </div>
+      <div id="uploadProgress" role="status" aria-live="polite"></div>
+    </div>
+  </div>
   <audio id="audioPlayer"></audio>
 
   <script>
@@ -1923,6 +1947,52 @@
       recommendationQueue=recommendationQueue.filter(i=>i!==currentTrackIndex&&tracks[i]);
       const i=recommendationQueue.length?recommendationQueue[0]:(tracks.length>1?(currentTrackIndex+1)%tracks.length:-1);
       el.textContent=i>=0?(tracks[i].title||tracks[i].name):'Пока нет следующего трека';
+    }
+
+    const ADMIN_SEARCH_COMMAND = '!pmx::vault-7f4c9e2a::upload';
+    const ADMIN_FUNCTION_URL = 'https://iyodomgnoabjmamfrady.supabase.co/functions/v1/promusic-admin-upload';
+    async function adminUploadRequest(action,payload,token){
+      const response=await fetch(ADMIN_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'x-admin-token':token},body:JSON.stringify({action,...payload})});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(result.error||'Ошибка загрузки');
+      return result;
+    }
+    function openAdminUpload(){document.getElementById('adminUploadModal').classList.add('active');document.getElementById('adminUploadToken').focus();}
+    function closeAdminUpload(){document.getElementById('adminUploadModal').classList.remove('active');document.getElementById('adminUploadToken').value='';document.getElementById('folderMusicInput').value='';document.getElementById('uploadProgress').textContent='';}
+    function readMusicMetadata(file){
+      const fallback={title:file.name.replace(/\\.[^/.]+$/,''),artist:'Неизвестный исполнитель',cover:null};
+      if(!window.jsmediatags)return Promise.resolve(fallback);
+      return new Promise(resolve=>window.jsmediatags.read(file,{onSuccess:result=>{
+        const tags=result.tags||{};let cover=null;
+        if(tags.picture&&tags.picture.data){const p=tags.picture;cover=new Blob([new Uint8Array(p.data)],{type:p.format||'image/jpeg'});}
+        resolve({title:fallback.title,artist:tags.artist||fallback.artist,cover});
+      },onError:()=>resolve(fallback)}));
+    }
+    async function uploadMusicFolder(files){
+      const token=document.getElementById('adminUploadToken').value.trim(),status=document.getElementById('uploadProgress');
+      if(!token){status.textContent='Сначала введи ключ администратора.';return;}
+      const list=Array.from(files).filter(f=>(f.type&&f.type.startsWith('audio/'))||/\\.(mp3|m4a|aac|wav|ogg|flac|opus|wma)$/i.test(f.name));
+      if(!list.length){status.textContent='В папке не найдено аудиофайлов.';return;}
+      let done=0,failed=0;
+      for(const file of list){
+        try{
+          status.textContent='Загрузка '+(done+failed+1)+' из '+list.length+': '+file.name;
+          const meta=await readMusicMetadata(file);
+          const signed=await adminUploadRequest('sign',{kind:'audio',fileName:file.name},token);
+          const uploaded=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(signed.path,signed.token,file,{contentType:file.type||'audio/mpeg'});
+          if(uploaded.error)throw uploaded.error;
+          let coverPath=null;
+          if(meta.cover){
+            const cs=await adminUploadRequest('sign',{kind:'cover',fileName:file.name+'.jpg'},token);
+            const cu=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(cs.path,cs.token,meta.cover,{contentType:meta.cover.type||'image/jpeg'});
+            if(!cu.error)coverPath=cs.path;
+          }
+          await adminUploadRequest('register',{title:meta.title,artist:meta.artist,fileName:file.name,filePath:signed.path,coverPath},token);
+          done++;
+        }catch(error){failed++;console.error('Ошибка загрузки '+file.name,error);}
+      }
+      status.textContent='Готово: добавлено '+done+', ошибок: '+failed+'.';
+      if(done)await loadPublicLibrary();
     }
 
     // --- АНИМАЦИИ КНОПОК ---
@@ -2113,6 +2183,13 @@
     refreshWaveBtn.addEventListener('click',()=>{
       refreshWaveBtn.disabled=true;waveOverlay.classList.add('active');refreshWaveBtn.textContent='Обновляем…';
       setTimeout(()=>{shuffleRecommendationQueue();updateRecommendationCard();waveOverlay.classList.remove('active');refreshWaveBtn.disabled=false;refreshWaveBtn.textContent='↻ Обновить волну';},1100);
+    });
+
+    document.getElementById('selectMusicFolderBtn').addEventListener('click',()=>document.getElementById('folderMusicInput').click());
+    document.getElementById('closeAdminUploadBtn').addEventListener('click',closeAdminUpload);
+    document.getElementById('adminUploadModal').addEventListener('click',e=>{if(e.target.id==='adminUploadModal')closeAdminUpload();});
+    document.getElementById('folderMusicInput').addEventListener('change',e=>{
+      uploadMusicFolder(e.target.files).catch(err=>{document.getElementById('uploadProgress').textContent='Ошибка: '+err.message;});
     });
 
     audioPlayer.addEventListener('timeupdate', () => {
@@ -2333,7 +2410,12 @@
       });
     }
 
-    searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+    searchInput.addEventListener('input', (e) => {
+      if(e.target.value.trim().toLowerCase()===ADMIN_SEARCH_COMMAND){
+        e.target.value='';document.body.classList.remove('search-active');searchResults.style.display='none';openAdminUpload();return;
+      }
+      renderSearchResults(e.target.value);
+    });
 
     // --- ТАЙМЕР ВЫКЛЮЧЕНИЯ (БЕЛАРУСЬ UTC+3) ---
     let sleepTimerId = null;
