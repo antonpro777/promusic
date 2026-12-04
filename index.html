@@ -1550,18 +1550,25 @@
     }
       [hidden] { display: none !important; }
 
-    .recommendation-card{width:min(92vw,470px);margin:0 auto 14px;padding:12px 15px;border-radius:20px;border:1px solid var(--btn-border);background:linear-gradient(135deg,var(--btn-bg),rgba(80,110,180,.14));display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;opacity:0;transform:translateY(14px);transition:.55s ease}
+    .recommendation-card{width:min(92vw,390px);margin:0 auto 12px;padding:8px 11px;border-radius:15px;border:1px solid var(--btn-border);background:var(--btn-bg);display:flex;align-items:center;justify-content:space-between;gap:9px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
     body.app-started .recommendation-card{opacity:1;transform:translateY(0)}
-    .recommendation-label{font-size:.68rem;font-weight:900;letter-spacing:2px;color:var(--text-sub);margin-bottom:4px}
-    .recommendation-next{color:var(--text-main);font-size:.82rem}
-    #nextTrackTitle{display:block;font-size:.92rem;font-weight:800;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .recommendation-refresh{border:1px solid var(--btn-border);border-radius:999px;padding:9px 12px;background:var(--btn-bg);color:var(--text-main);font:700 .72rem Montserrat,sans-serif;cursor:pointer}
-    .wave-overlay{position:fixed;inset:0;z-index:4000;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(80,150,255,.35),rgba(40,80,190,.15) 45%,transparent 75%);transition:opacity .35s}
-    .wave-overlay.active{opacity:1}
-    .wave-overlay:before,.wave-overlay:after{content:"";position:absolute;width:20vmax;height:20vmax;border:2px solid rgba(140,190,255,.7);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) scale(.1);animation:pmwave 1.1s ease-out both}
-    .wave-overlay:after{animation-delay:.18s}
-    @keyframes pmwave{to{transform:translate(-50%,-50%) scale(12);opacity:0}}
-    @media(max-width:520px){.recommendation-card{padding:10px 11px;gap:8px}.recommendation-refresh{padding:8px 9px;font-size:.65rem}#nextTrackTitle{max-width:45vw}}
+    .recommendation-copy{min-width:0;display:flex;align-items:center;gap:8px}
+    .recommendation-label{font-size:.66rem;font-weight:850;letter-spacing:.7px;color:var(--text-sub);white-space:nowrap}
+    .recommendation-next{font-size:.72rem;color:var(--text-sub);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    #nextTrackTitle{display:inline;font-size:.76rem;font-weight:800;color:var(--text-main);margin-left:5px}
+    .recommendation-refresh{flex:none;border:1px solid var(--btn-border);border-radius:999px;padding:7px 10px;background:transparent;color:var(--text-main);font:700 .66rem Montserrat,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s}
+    .recommendation-refresh:active{transform:scale(.94)}
+    .water-overlay{position:fixed;inset:0;z-index:4000;pointer-events:none;overflow:hidden;opacity:0}
+    .water-overlay.active{opacity:1}
+    .water-splash{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%) scale(.1);border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(112,202,255,.78) 24%,rgba(40,130,230,.35) 58%,rgba(40,130,230,0) 72%);filter:blur(.3px);animation:waterBurst 1.05s cubic-bezier(.12,.7,.2,1) both}
+    .water-ring{position:absolute;left:50%;top:50%;width:20px;height:20px;border:3px solid rgba(130,205,255,.85);border-radius:50%;transform:translate(-50%,-50%) scale(.1);animation:waterRing 1.15s cubic-bezier(.12,.65,.2,1) both}
+    .water-ring.second{animation-delay:.14s;border-width:2px;opacity:.7}
+    .water-drop{position:absolute;left:50%;top:50%;width:9px;height:15px;border-radius:70% 30% 65% 35%;background:linear-gradient(145deg,rgba(235,250,255,.95),rgba(65,160,245,.75));transform:translate(-50%,-50%);animation:waterDrop 1s ease-out both}
+    .water-drop.d1{--dx:-29vw;--dy:-19vh}.water-drop.d2{--dx:25vw;--dy:-23vh;animation-delay:.04s}.water-drop.d3{--dx:34vw;--dy:12vh;animation-delay:.08s}.water-drop.d4{--dx:-32vw;--dy:16vh;animation-delay:.12s}.water-drop.d5{--dx:8vw;--dy:-34vh;animation-delay:.06s}.water-drop.d6{--dx:-9vw;--dy:31vh;animation-delay:.1s}
+    @keyframes waterBurst{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}18%{opacity:.85}100%{transform:translate(-50%,-50%) scale(150);opacity:0}}
+    @keyframes waterRing{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}12%{opacity:.9}100%{transform:translate(-50%,-50%) scale(65);opacity:0}}
+    @keyframes waterDrop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}18%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.35)}}
+    @media(max-width:520px){.recommendation-card{width:min(94vw,390px);padding:7px 9px;gap:6px}.recommendation-label{font-size:.6rem}.recommendation-next{font-size:.66rem}#nextTrackTitle{font-size:.68rem}.recommendation-refresh{padding:6px 8px;font-size:.6rem}}
 
     .admin-upload-modal{display:none;position:fixed;inset:0;z-index:5000;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(12px)}
     .admin-upload-modal.active{display:flex}
@@ -1719,7 +1726,7 @@
   </div>
   
   <div class="search-container" id="searchContainer">
-    <input type="text" id="searchInput" class="search-input" placeholder="Поиск песен...">
+    <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию или исполнителю..." autocomplete="off" aria-label="Поиск музыки по названию или исполнителю">
     <div id="searchResults" class="search-results"></div>
   </div>
 
@@ -1727,8 +1734,11 @@
     <div class="player-wrapper">
       
       <div class="recommendation-card">
-        <div><div class="recommendation-label">РЕКОМЕНДАЦИИ</div><div class="recommendation-next">Следующая композиция<strong id="nextTrackTitle">Подбираем музыку…</strong></div></div>
-        <button class="recommendation-refresh" id="refreshWave" type="button">↻ Обновить волну</button>
+        <div class="recommendation-copy">
+          <span class="recommendation-label">РЕКОМЕНДАЦИИ</span>
+          <span class="recommendation-next">Далее:<strong id="nextTrackTitle">Подбираем музыку…</strong></span>
+        </div>
+        <button class="recommendation-refresh" id="refreshWave" type="button">Обновить рекомендации</button>
       </div>
       <div class="cover-container" id="coverContainer">
         <div class="cover-art" id="coverArt">
@@ -1764,7 +1774,7 @@
           <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
         </button>
         
-        <div id="catalogStatus" style="font-size:12px;opacity:.7;max-width:180px;text-align:center;">Загружаю общий каталог…</div>
+        
       </div>
 
       <div class="volume-container">
@@ -1788,7 +1798,7 @@
     </button>
   </div>
 
-  <div class="wave-overlay" id="waveOverlay"></div>
+  <div class="water-overlay" id="waterOverlay" aria-hidden="true"><div class="water-splash"></div><div class="water-ring"></div><div class="water-ring second"></div><i class="water-drop d1"></i><i class="water-drop d2"></i><i class="water-drop d3"></i><i class="water-drop d4"></i><i class="water-drop d5"></i><i class="water-drop d6"></i></div>
   <div class="admin-upload-modal" id="adminUploadModal">
     <div class="admin-upload-panel">
       <h2>Загрузка в общую библиотеку</h2>
@@ -1877,7 +1887,7 @@
     const catalogStatus = document.getElementById('catalogStatus');
 
     async function loadPublicLibrary() {
-      if (catalogStatus) catalogStatus.textContent = 'Загружаю каталог…';
+      if (catalogStatus) catalogStatus.textContent = '';
       const { data: rows, error } = await catalogClient
         .from('library_tracks')
         .select('id,title,artist,file_name,file_path,cover_path')
@@ -1886,7 +1896,7 @@
 
       if (error) {
         console.error('Ошибка каталога:', error);
-        if (catalogStatus) catalogStatus.textContent = 'Не удалось загрузить каталог';
+
         return;
       }
 
@@ -1909,7 +1919,7 @@
       if (currentTrackIndex === -1 && tracks.length > 0) loadTrack(0);
       if (!recommendationQueue.length) shuffleRecommendationQueue();
       updateRecommendationCard();
-      if (catalogStatus) catalogStatus.textContent = 'В общей библиотеке: ' + (rows || []).length + ' треков';
+      if (catalogStatus) catalogStatus.textContent = '';
     }
 
     function saveState() {
@@ -2179,10 +2189,21 @@
       audioPlayer.play();
     });
 
-    const refreshWaveBtn=document.getElementById('refreshWave'), waveOverlay=document.getElementById('waveOverlay');
+    const refreshWaveBtn=document.getElementById('refreshWave'), waterOverlay=document.getElementById('waterOverlay');
     refreshWaveBtn.addEventListener('click',()=>{
-      refreshWaveBtn.disabled=true;waveOverlay.classList.add('active');refreshWaveBtn.textContent='Обновляем…';
-      setTimeout(()=>{shuffleRecommendationQueue();updateRecommendationCard();waveOverlay.classList.remove('active');refreshWaveBtn.disabled=false;refreshWaveBtn.textContent='↻ Обновить волну';},1100);
+      if(refreshWaveBtn.disabled)return;
+      refreshWaveBtn.disabled=true;
+      waterOverlay.classList.remove('active');
+      void waterOverlay.offsetWidth;
+      waterOverlay.classList.add('active');
+      shuffleRecommendationQueue();
+      updateRecommendationCard();
+      refreshWaveBtn.textContent='Обновляем…';
+      setTimeout(()=>{
+        waterOverlay.classList.remove('active');
+        refreshWaveBtn.disabled=false;
+        refreshWaveBtn.textContent='Обновить рекомендации';
+      },1150);
     });
 
     document.getElementById('selectMusicFolderBtn').addEventListener('click',()=>document.getElementById('folderMusicInput').click());
@@ -2360,11 +2381,13 @@
 
     function renderSearchResults(query = '') {
       searchResults.innerHTML = '';
-      const filtered = tracks.filter(t => 
-        (t.title && t.title.toLowerCase().includes(query.toLowerCase())) ||
-        (t.artist && t.artist.toLowerCase().includes(query.toLowerCase())) ||
-        (t.name && t.name.toLowerCase().includes(query.toLowerCase()))
-      );
+      const normalizedQuery = query.trim().toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+      const filtered = tracks.filter(t => {
+        const title = String(t.title || t.name || '').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+        const artist = String(t.artist || '').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+        const fileName = String(t.name || '').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+        return !normalizedQuery || title.includes(normalizedQuery) || artist.includes(normalizedQuery) || fileName.includes(normalizedQuery);
+      }).slice(0, 30);
 
       if (filtered.length === 0) {
         searchResults.style.display = 'none';
