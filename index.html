@@ -2859,18 +2859,33 @@
       saveState();
     }
 
-    function togglePlay() {
-      if (!audioCtx) initAudioContext();
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    async function playAudioSafely() {
+      if (!audioPlayer.src) {
+        if (currentTrackIndex < 0 && tracks.length) loadTrack(0);
+        else if (currentTrackIndex >= 0) loadTrack(currentTrackIndex);
+      }
+      if (!audioPlayer.src) throw new Error('У выбранного трека отсутствует аудиоссылка');
+      if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+      await audioPlayer.play();
+      if (catalogStatus) catalogStatus.textContent = '';
+    }
 
+    async function togglePlay() {
+      if (!audioCtx) {
+        try { initAudioContext(); } catch (error) { console.warn('Эквалайзер недоступен:', error); }
+      }
       if (tracks.length === 0) {
         if (catalogStatus) catalogStatus.textContent = 'В общей библиотеке пока нет музыки';
         return;
       }
-
       if (audioPlayer.paused) {
-        if (currentTrackIndex === -1 && tracks.length > 0) loadTrack(0);
-        audioPlayer.play();
+        try {
+          if (currentTrackIndex === -1) loadTrack(0);
+          await playAudioSafely();
+        } catch (error) {
+          console.error('Не удалось запустить музыку:', error, audioPlayer.currentSrc);
+          if (catalogStatus) catalogStatus.textContent = 'Не удалось воспроизвести трек: ' + (error.message || 'проверьте аудиофайл и соединение');
+        }
       } else {
         audioPlayer.pause();
       }
@@ -2951,7 +2966,17 @@
     });
 
     audioPlayer.addEventListener('error', () => {
-      console.error('Ошибка воспроизведения:', audioPlayer.error, audioPlayer.currentSrc);
+      const mediaError = audioPlayer.error;
+      console.error('Ошибка воспроизведения:', mediaError, audioPlayer.currentSrc);
+      if (catalogStatus) {
+        const reason = mediaError ? ({
+          1: 'загрузка отменена',
+          2: 'ошибка сети',
+          3: 'не удалось декодировать аудиофайл',
+          4: 'формат или ссылка на аудиофайл не поддерживается'
+        }[mediaError.code] || 'неизвестная ошибка') : 'неизвестная ошибка';
+        catalogStatus.textContent = 'Музыка не воспроизводится: ' + reason;
+      }
     });
     audioPlayer.addEventListener('play', () => {
       playIcon.innerHTML = `<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>`;
