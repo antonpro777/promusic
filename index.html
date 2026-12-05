@@ -2932,11 +2932,11 @@
       triggerButtonAnim(prevBtn);
       if (!tracks.length || currentTrackIndex < 0) return;
       let previousIndex;
-      if (playbackHistory.length) {
+      if (playbackHistory.length) previousIndex = playbackHistory.pop();
+      else previousIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+      if (previousIndex !== currentTrackIndex) {
         forwardTrackHistory.push(currentTrackIndex);
-        previousIndex = playbackHistory.pop();
-      } else {
-        previousIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+        if (forwardTrackHistory.length > 100) forwardTrackHistory.shift();
       }
       playTrackAt(previousIndex, { history: false }).catch(err => console.warn('Не удалось вернуться к песне:', err));
     });
