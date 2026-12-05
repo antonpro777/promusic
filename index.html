@@ -1659,14 +1659,23 @@
       }
       .player-wrapper{width:min(100%,520px);max-width:520px}
       .cover-container{width:clamp(160px,19vw,238px);height:clamp(160px,19vw,238px)}
+      .settings-btn{
+        isolation:isolate;
+      }
+      .settings-btn::before{
+        content:"";position:absolute;z-index:-1;
+        left:0;top:-7px;width:58px;height:184px;
+        border:1px solid rgba(255,255,255,.11);border-radius:28px;
+        background:rgba(0,0,0,.58);
+        box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.035);
+        backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+        pointer-events:none;
+      }
       .desktop-side-actions{
         position:fixed;left:20px;top:68px;z-index:110;
         display:flex;flex-direction:column;align-items:center;gap:7px;
         width:58px;padding:12px 8px;
-        border:1px solid rgba(255,255,255,.13);border-radius:30px;
-        background:rgba(255,255,255,.055);
-        box-shadow:0 8px 28px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.07);
-        backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        background:transparent;border:0;box-shadow:none;backdrop-filter:none;
       }
       .desktop-side-actions .search-open-btn,.desktop-side-actions .favorites-open-btn{
         display:flex;align-items:center;justify-content:center;
@@ -1706,6 +1715,9 @@
       .top-brand-container .brand-refresh{display:none}
       .bottom-nav{width:min(92vw,390px);padding:0 8px}
     }
+    /* Calm, static background: no moving gradient or drifting clouds */
+    .bg-animated{animation:none!important;background-position:50% 50%!important;background-size:100% 100%!important}
+    .cloud{animation:none!important;opacity:.55}
     @media(max-height:620px) and (min-width:769px){
       .app-container{padding-top:72px;padding-bottom:14px}
       .cover-container{width:clamp(135px,22vh,185px);height:clamp(135px,22vh,185px);margin-bottom:8px}
