@@ -1,0 +1,11 @@
+{
+  "appId": "com.promusic.app",
+  "appName": "ProMusic",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
