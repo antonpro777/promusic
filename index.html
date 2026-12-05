@@ -2015,7 +2015,7 @@
       let startX=0,delta=0,dragging=false;
       knob.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;delta=0;knob.setPointerCapture(e.pointerId);knob.style.transition='none';});
       knob.addEventListener('pointermove',e=>{if(!dragging)return;delta=e.clientX-startX;const limit=25;knob.style.transform='translate(calc(-50% + '+Math.max(-limit,Math.min(limit,delta))+'px),-50%)';});
-      const finish=()=>{if(!dragging)return;dragging=false;knob.style.transition='';knob.style.transform='translate(-50%,-50%)';if(delta>18&&currentTrackIndex>=0){toggleFavorite(tracks[currentTrackIndex]);track.classList.add('is-liked');setTimeout(()=>track.classList.remove('is-liked'),650);}else if(delta< -18){if(tracks.length){let idx=recommendationQueue.length?recommendationQueue.shift():(currentTrackIndex+1)%tracks.length;loadTrack(idx);audioPlayer.play().catch(()=>{});}}};
+      const finish=()=>{if(!dragging)return;dragging=false;knob.style.transition='';knob.style.transform='translate(-50%,-50%)';if(delta>18&&currentTrackIndex>=0){const current=tracks[currentTrackIndex];if(!isFavorite(current))toggleFavorite(current);track.classList.add('is-liked');setTimeout(()=>track.classList.remove('is-liked'),650);}else if(delta< -18){if(tracks.length){let idx=recommendationQueue.length?recommendationQueue.shift():(currentTrackIndex+1)%tracks.length;loadTrack(idx);audioPlayer.play().catch(()=>{});}}};
       knob.addEventListener('pointerup',finish);knob.addEventListener('pointercancel',finish);
     })();
 
@@ -2344,6 +2344,8 @@
       if (index < 0 || index >= tracks.length) return;
       currentTrackIndex = index;
       const track = tracks[index];
+      const swipeTrack=document.getElementById('swipeLikeTrack');
+      if(swipeTrack)swipeTrack.classList.toggle('is-liked',isFavorite(track));
 
       trackTitleEl.textContent = track.title || track.name;
       trackArtistEl.textContent = track.artist || 'Неизвестный исполнитель';
