@@ -1619,27 +1619,28 @@
     .favorites-open-btn{display:none}
     .favorites-modal{position:fixed;inset:0;z-index:5000;background:rgba(1,5,20,.82);backdrop-filter:blur(18px) saturate(1.2);display:none;align-items:stretch;justify-content:stretch;padding:0;opacity:0;transition:opacity .28s ease}
     .favorites-modal.active{display:flex;opacity:1}
-    .favorites-panel{width:100%;height:100%;max-height:none;overflow:hidden;border:0;border-radius:0;background:linear-gradient(145deg,rgba(5,15,40,.98),rgba(2,7,22,.99));box-shadow:none;display:flex;flex-direction:column;color:#fff;padding:clamp(18px,3vw,42px) clamp(16px,5vw,72px);animation:favoritesEnter .38s cubic-bezier(.2,.8,.2,1) both}
+    .favorites-panel{width:100%;height:100%;max-height:none;overflow:hidden;border:0;border-radius:0;background:var(--bg-gradient);background-attachment:fixed;box-shadow:none;display:flex;flex-direction:column;color:var(--text-main);padding:clamp(18px,3vw,42px) clamp(16px,5vw,72px);animation:favoritesEnter .38s cubic-bezier(.2,.8,.2,1) both}
     @keyframes favoritesEnter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
-    .favorites-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 24px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .favorites-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 24px;border-bottom:1px solid var(--btn-border)}
     .favorites-header>div{display:flex;flex-direction:column;gap:5px}
-    .favorites-eyebrow{font-size:.65rem;letter-spacing:.2em;color:#77aaff;font-weight:800}
+    .favorites-eyebrow{font-size:.65rem;letter-spacing:.2em;color:var(--accent-color);font-weight:800}
     .favorites-header strong{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:900}
-    .favorites-header small{font-size:.78rem;color:rgba(255,255,255,.55)}
-    .favorites-header button{width:44px;height:44px;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font-size:28px;cursor:pointer}
-    .favorites-toolbar{display:flex;justify-content:space-between;padding:18px 16px 10px;color:rgba(255,255,255,.42);font-size:.68rem;text-transform:uppercase;letter-spacing:.12em}
-    .favorites-list{overflow:auto;overscroll-behavior:contain;padding:4px 8px 24px;display:flex;flex-direction:column;gap:5px}
-    .favorites-empty{padding:48px 12px;text-align:center;color:rgba(255,255,255,.55);font-size:.9rem}
-    .favorite-track{width:100%;display:flex;align-items:center;gap:16px;padding:10px 14px;border:1px solid transparent;border-radius:15px;background:rgba(255,255,255,.035);color:#fff;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-    .favorite-track:hover{background:rgba(65,125,255,.13);border-color:rgba(105,155,255,.2);transform:translateY(-1px)}
-    .favorite-track.is-playing{background:linear-gradient(90deg,rgba(37,99,235,.25),rgba(37,99,235,.06));border-color:rgba(90,145,255,.35)}
-    .favorite-track img{width:clamp(52px,6vw,68px);height:clamp(52px,6vw,68px);border-radius:11px;object-fit:cover;background:rgba(255,255,255,.08);box-shadow:0 5px 18px rgba(0,0,0,.28)}
+    .favorites-header small{font-size:.78rem;color:var(--text-sub)}
+    .favorites-header button{width:44px;height:44px;border:1px solid var(--btn-border);border-radius:50%;background:var(--btn-bg);color:var(--text-main);font-size:28px;cursor:pointer}
+    .favorites-toolbar{display:flex;justify-content:space-between;padding:18px 16px 10px;color:var(--text-sub);font-size:.68rem;text-transform:uppercase;letter-spacing:.12em}
+    .favorites-list{overflow:auto;overscroll-behavior:contain;padding:4px 8px 24px;display:flex;flex-direction:column;gap:7px}
+    .favorites-empty{padding:48px 12px;text-align:center;color:var(--text-sub);font-size:.9rem}
+    .favorite-track{width:100%;display:flex;align-items:center;gap:16px;padding:11px 15px;border:1px solid transparent;border-radius:15px;background:var(--btn-bg);color:var(--text-main);text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .favorite-track:hover{background:var(--btn-hover-bg);border-color:var(--btn-border);transform:translateY(-1px)}
+    .favorite-track.is-playing{padding:14px 17px;transform:scale(1.008);background:var(--btn-hover-bg);border-color:var(--accent-color);box-shadow:0 7px 24px color-mix(in srgb,var(--accent-color) 20%,transparent)}
+    .favorite-track img{width:clamp(56px,6.3vw,74px);height:clamp(56px,6.3vw,74px);border-radius:11px;object-fit:cover;background:var(--btn-hover-bg);box-shadow:0 5px 18px rgba(0,0,0,.2)}
+    .favorite-track.is-playing img{width:clamp(62px,6.8vw,80px);height:clamp(62px,6.8vw,80px)}
     .favorite-track-copy{min-width:0;flex:1}
     .favorite-track-copy strong,.favorite-track-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .favorite-track-copy strong{font-size:.9rem;font-weight:750}.favorite-track-copy small{font-size:.76rem;color:rgba(255,255,255,.52);margin-top:5px}
-    .favorite-play{width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:14px;cursor:pointer}
-    .favorite-remove{border:0;background:transparent;color:rgba(255,255,255,.45);font-size:19px;padding:10px;cursor:pointer}
-    .favorite-remove:hover{color:#ff6b83}
+    .favorite-track-copy strong{font-size:.9rem;font-weight:750}.favorite-track-copy small{font-size:.76rem;color:var(--text-sub);margin-top:5px}
+    .favorite-play{width:38px;height:38px;border:1px solid var(--btn-border);border-radius:50%;background:var(--btn-hover-bg);color:var(--text-main);font-size:14px;cursor:pointer}
+    .favorite-remove{border:0;background:transparent;color:var(--text-sub);font-size:19px;padding:10px;cursor:pointer}
+    .favorite-remove:hover{color:var(--accent-color)}
     @media(max-width:600px){.favorites-panel{padding:18px 12px}.favorites-header{padding-bottom:18px}.favorites-toolbar{padding:14px 8px 8px}.favorite-track{gap:10px;padding:8px}.favorite-track-copy strong{font-size:.8rem}.favorite-track-copy small{font-size:.68rem}}
     @media(min-width:769px){
       .app-container{transform:translateX(20px)}
@@ -1740,6 +1741,11 @@
       .progress-container{margin-bottom:8px}
       .volume-container{margin-top:6px}
     }
+    .cover-loading-state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;color:var(--text-main);font-size:clamp(.85rem,2vw,1rem);letter-spacing:.04em}
+    .cover-loading-spinner{width:34px;height:34px;border:3px solid var(--btn-border);border-top-color:var(--accent-color);border-radius:50%;animation:coverSpin .8s linear infinite}
+    @keyframes coverSpin{to{transform:rotate(360deg)}}
+    .cover-art.is-loading{background:var(--btn-bg);display:grid;place-items:center}
+
 </style>
 </head>
 <body class="theme-1 leaves-active">
@@ -1900,10 +1906,8 @@
     <div class="player-wrapper">
       
       <div class="cover-container" id="coverContainer">
-        <div class="cover-art" id="coverArt">
-          <svg class="cover-placeholder-icon" viewBox="0 0 24 24" id="defaultCover">
-            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-          </svg>
+        <div class="cover-art is-loading" id="coverArt">
+          <div class="cover-loading-state"><span class="cover-loading-spinner"></span><strong>Загрузка</strong></div>
         </div>
       </div>
 
@@ -2153,6 +2157,10 @@
 
     async function loadPublicLibrary() {
       if (catalogStatus) catalogStatus.textContent = '';
+      trackTitleEl.textContent='Загрузка';
+      trackArtistEl.textContent='Загружаем музыку…';
+      coverArt.classList.add('is-loading');
+      coverArt.innerHTML='<div class="cover-loading-state"><span class="cover-loading-spinner"></span><strong>Загрузка</strong></div>';
       const { data: rows, error } = await catalogClient
         .from('library_tracks')
         .select('id,title,artist,file_name,file_path,cover_path')
@@ -2162,6 +2170,7 @@
       if (error) {
         console.error('Ошибка каталога:', error);
         if(tracks.length){const randomStart=Math.floor(Math.random()*tracks.length);loadTrack(randomStart);shuffleRecommendationQueue();}
+        else{trackTitleEl.textContent='Не удалось загрузить';trackArtistEl.textContent='Проверьте подключение';coverArt.classList.remove('is-loading');coverArt.innerHTML='<svg class="cover-placeholder-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';}
         renderFavorites();
         return;
       }
@@ -2182,6 +2191,12 @@
         });
       }
 
+      if (tracks.length === 0) {
+        trackTitleEl.textContent='Нет треков';
+        trackArtistEl.textContent='Музыка пока не добавлена';
+        coverArt.classList.remove('is-loading');
+        coverArt.innerHTML='<svg class="cover-placeholder-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';
+      }
       if (tracks.length > 0) {
         const randomStart=Math.floor(Math.random()*tracks.length);
         loadTrack(randomStart);
@@ -2413,6 +2428,7 @@
     }
 
     function applyTrackCover(track,index,url){
+      if(index===currentTrackIndex){coverArt.classList.remove('is-loading');}
       if(!url)return;
       track.coverUrl=url;
       document.querySelectorAll('.search-result-cover').forEach(img=>{
@@ -2479,10 +2495,13 @@
       trackArtistEl.textContent = track.artist || 'Неизвестный исполнитель';
 
       if (track.coverUrl) {
+        coverArt.classList.remove('is-loading');
         coverArt.innerHTML = `<img src="${track.coverUrl}" alt="Обложка">`;
       } else {
-        coverArt.innerHTML = `<svg class="cover-placeholder-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`;
+        coverArt.classList.add('is-loading');
+        coverArt.innerHTML = '<div class="cover-loading-state"><span class="cover-loading-spinner"></span><strong>Загрузка</strong></div>';
         if(track.url && window.jsmediatags)loadEmbeddedCover(track,index);
+        else setTimeout(()=>{if(currentTrackIndex===index&&!track.coverUrl){coverArt.classList.remove('is-loading');coverArt.innerHTML='<svg class="cover-placeholder-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4-1.79 4-4 4-4-1.79-4-4V7h4V3h-6z"/></svg>'; }},9000);
       }
 
       audioPlayer.pause();
