@@ -11,6 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
+  <script>if(/Android/i.test(navigator.userAgent)){document.documentElement.classList.add("android-performance");}</script>
   <style>
     /* 1. ОСНОВНАЯ СИНЯЯ ТЕМА (ТЁМНАЯ) */
     body.theme-1 {
@@ -1919,6 +1920,41 @@
       .volume-container{margin-top:10px!important}
     }
 
+
+    /* Android performance profile: preserve layout and features, reduce GPU repaint work. */
+    html.android-performance .bg-animated {
+      animation: none !important;
+      background-size: 100% 100% !important;
+      filter: none !important;
+      transform: none !important;
+    }
+    html.android-performance .bg-clouds,
+    html.android-performance #leaves-container,
+    html.android-performance #burst-canvas {
+      display: none !important;
+    }
+    html.android-performance .bg-clouds::before,
+    html.android-performance .bg-clouds::after {
+      display: none !important;
+      animation: none !important;
+    }
+    html.android-performance .cloud,
+    html.android-performance .cover-placeholder::before,
+    html.android-performance .ny-sub-text {
+      animation: none !important;
+      filter: none !important;
+    }
+    html.android-performance *,
+    html.android-performance *::before,
+    html.android-performance *::after {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    html.android-performance .cover-art img,
+    html.android-performance .search-result-cover,
+    html.android-performance .favorite-track img {
+      content-visibility: auto;
+    }
 </style>
 </head>
 <body class="theme-1 leaves-active">
@@ -2805,8 +2841,8 @@
 
       audioPlayer.pause();
       audioPlayer.crossOrigin = 'anonymous';
-      audioPlayer.setAttribute('fetchpriority','high');
-      audioPlayer.preload = 'auto';
+      audioPlayer.removeAttribute('fetchpriority');
+      audioPlayer.preload = 'metadata';
       audioPlayer.src = track.url || URL.createObjectURL(track.blob);
       if(track.isPublic){
         getOfflineFavorite(track.id).then(saved=>{
