@@ -2218,6 +2218,13 @@
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_L7SRxhlZKnEN0iGNHap2zQ_q_DzXS_4';
     const catalogClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
+    // Прокси аудио через домен приложения: помогает при проблемном маршруте
+    // мобильного оператора к домену Supabase Storage.
+    function getMusicProxyUrl(path) {
+      const safePath = String(path || '').split('/').map(encodeURIComponent).join('/');
+      return window.location.origin + '/music-proxy/' + safePath;
+    }
+
     function openDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -2502,7 +2509,7 @@
 
       for (const row of rows || []) {
         if (tracks.some(t => t.publicId === row.id)) continue;
-        const { data } = catalogClient.storage.from('promusic-library').getPublicUrl(row.file_path);
+        const audioUrl = getMusicProxyUrl(row.file_path);
         tracks.push({
           id: 'public-' + row.id,
           publicId: row.id,
@@ -2510,8 +2517,8 @@
           name: row.file_name,
           title: row.title || row.file_name.replace(/\.[^/.]+$/, ''),
           artist: row.artist || 'Неизвестный исполнитель',
-          url: data.publicUrl,
-          coverUrl: row.cover_path ? catalogClient.storage.from('promusic-library').getPublicUrl(row.cover_path).data.publicUrl : null,
+          url: audioUrl,
+          coverUrl: row.cover_path ? getMusicProxyUrl(row.cover_path) : null,
           filePath: row.file_path
         });
       }
