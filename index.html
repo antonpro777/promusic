@@ -2587,12 +2587,21 @@
       if(button && button.disabled)return;
       if(button)button.disabled=true;
       if(waterOverlay){waterOverlay.classList.remove('active');void waterOverlay.offsetWidth;waterOverlay.classList.add('active');}
+      let nextIndex=-1;
       if(favoritesPlaybackMode){
         favoritesPlaybackQueue=shuffleIndexes(favoriteIndexes(true));
+        nextIndex=favoritesPlaybackQueue.shift()??-1;
       }else{
         shuffleRecommendationQueue();
+        nextIndex=recommendationQueue.shift()??-1;
       }
-      updateRecommendationCard();
+      if(nextIndex>=0){
+        loadTrack(nextIndex);
+        audioPlayer.play().catch(err=>console.warn('Не удалось запустить обновлённую песню:',err));
+        if(favoritesPlaybackMode)renderFavorites();
+      }else{
+        updateRecommendationCard();
+      }
       if(button)setTimeout(()=>{button.disabled=false;updateFavoritesPlaybackUI();},1350);
       setTimeout(()=>waterOverlay&&waterOverlay.classList.remove('active'),1400);
     }
