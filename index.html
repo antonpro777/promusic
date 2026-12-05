@@ -1756,6 +1756,32 @@
     @keyframes coverGlow{from{transform:translate3d(-8%,-5%,0) scale(.9)}to{transform:translate3d(10%,8%,0) scale(1.18)}}
 
 
+    /* Theme-aware, balanced background glow: keep both upper corners equally bright */
+    .cloud-1{
+      background:radial-gradient(circle,
+        color-mix(in srgb,var(--accent-color) 42%,transparent) 0%,
+        color-mix(in srgb,var(--accent-color) 22%,transparent) 42%,
+        transparent 72%) !important;
+    }
+    .cloud-2{
+      background:radial-gradient(circle,
+        color-mix(in srgb,var(--accent-color) 42%,transparent) 0%,
+        color-mix(in srgb,var(--accent-color) 22%,transparent) 42%,
+        transparent 72%) !important;
+    }
+    .bg-clouds::before{
+      background:
+        radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--accent-color) 34%,transparent),transparent 43%),
+        radial-gradient(ellipse at 82% 18%,color-mix(in srgb,var(--accent-color) 34%,transparent),transparent 43%),
+        radial-gradient(ellipse at 50% 78%,color-mix(in srgb,var(--accent-color) 15%,transparent),transparent 48%) !important;
+    }
+    .bg-clouds::after{
+      background:
+        radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--accent-color) 20%,transparent),transparent 44%),
+        radial-gradient(ellipse at 82% 18%,color-mix(in srgb,var(--accent-color) 20%,transparent),transparent 44%),
+        radial-gradient(ellipse at 50% 82%,color-mix(in srgb,var(--accent-color) 12%,transparent),transparent 48%) !important;
+    }
+
     /* Full-screen mobile glass stage: all player controls live inside one surface */
     @media(max-width:768px){
       html,body{width:100%;min-height:100%;overflow-x:hidden}
