@@ -1956,24 +1956,7 @@
       content-visibility: auto;
     }
 
-    /* Поддержать проект */
-    .support-open-btn{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(34,197,94,.45);border-radius:14px;background:rgba(20,83,45,.22);color:var(--text-main);font:700 12px Montserrat,sans-serif;cursor:pointer;transition:.2s}
-    .support-open-btn:hover{background:rgba(34,197,94,.28);transform:translateY(-1px)}
-    .support-open-btn svg{width:18px;height:18px;fill:#22c55e}
-    .support-modal{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.68);backdrop-filter:blur(12px)}
-    .support-modal.active{display:flex}
-    .support-panel{width:min(100%,390px);padding:26px;border:1px solid rgba(34,197,94,.35);border-radius:24px;background:linear-gradient(145deg,rgba(8,24,24,.98),rgba(8,16,32,.98));color:#fff;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.45);animation:supportIn .22s ease-out}
-    @keyframes supportIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-    .support-sber-mark{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;background:#21a038;box-shadow:0 8px 28px rgba(33,160,56,.3)}
-    .support-sber-mark svg{width:42px;height:42px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-    .support-panel h2{margin:0 0 8px;font-size:22px;font-weight:900}
-    .support-panel p{margin:0;color:#cbd5e1;font-size:13px;line-height:1.55}
-    .support-card-preview{margin:20px 0 12px;padding:16px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(120deg,rgba(33,160,56,.2),rgba(255,255,255,.04));font-size:18px;font-weight:800;letter-spacing:2px}
-    .support-warning{font-size:11px!important;color:#aab7c8!important}
-    .support-close-btn{width:100%;margin-top:20px;padding:13px;border:0;border-radius:13px;background:#21a038;color:#fff;font:800 13px Montserrat,sans-serif;cursor:pointer}
-    .support-close-btn:hover{background:#16852c}
-    @media(max-width:768px){.support-open-btn{display:none}.support-mobile-btn{display:flex!important}}
-    .support-mobile-btn{display:none!important}
+
 
 </style>
 </head>
@@ -1995,7 +1978,6 @@
   <div class="desktop-side-actions">
     <button class="search-open-btn" id="desktopSearchBtn" type="button" aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.65 13.39l4.23 4.22 1.41-1.41-4.22-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg></button>
     <button class="favorites-open-btn" id="favoritesOpenBtn" type="button" aria-label="Любимые песни" title="Любимые песни"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg></button>
-    <button class="support-open-btn" id="supportOpenBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5s4.25 9.5 9.5 9.5 9.5-4.25 9.5-9.5S17.25 2.5 12 2.5Zm-1.1 14.2-4.2-4.2 1.55-1.55 2.65 2.65 5.85-5.85 1.55 1.55-7.4 7.4Z"/></svg>Поддержать</button>
   </div>
 
   <div class="settings-modal" id="settingsModal">
@@ -2207,22 +2189,8 @@
       </svg>
     </button>
     <button class="bottom-nav-btn" id="mobileFavoritesBtn" aria-label="Любимые песни"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg></button>
-    <button class="bottom-nav-btn support-mobile-btn" id="mobileSupportBtn" aria-label="Поддержать проект" title="Поддержать проект"><svg viewBox="0 0 24 24"><path d="M12 2.5c-5.25 0-9.5 4.25-9.5 9.5s4.25 9.5 9.5 9.5 9.5-4.25 9.5-9.5S17.25 2.5 12 2.5Zm-1.1 14.2-4.2-4.2 1.55-1.55 2.65 2.65 5.85-5.85 1.55 1.55-7.4 7.4Z"/></svg></button>
   </div>
 
-
-  <div class="support-modal" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
-    <div class="support-panel">
-      <div class="support-sber-mark" aria-label="СберБанк">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 15.5 24 6l16 9.5M8 15.5v17L24 42l16-9.5v-17M8 32.5l16-9 16 9"/></svg>
-      </div>
-      <h2 id="supportTitle">Поддержать ProMusic</h2>
-      <p>Спасибо, что помогаешь развивать проект. Перевод — добровольный.</p>
-      <div class="support-card-preview">•••• •••• •••• 8004</div>
-      <p class="support-warning">Полный номер карты не размещён на сайте ради безопасности. Используй платёжную ссылку или QR-код, полученные напрямую от владельца карты.</p>
-      <button class="support-close-btn" id="supportCloseBtn" type="button">Понятно</button>
-    </div>
-  </div>
 
   <div class="admin-upload-modal" id="adminUploadModal">
     <div class="admin-upload-panel">
@@ -3373,23 +3341,6 @@
       document.getElementById('nyOverlay').classList.remove('active');
     });
 
-
-    // Окно поддержки проекта
-    const supportModal = document.getElementById('supportModal');
-    const openSupport = () => supportModal && supportModal.classList.add('active');
-    const closeSupport = () => supportModal && supportModal.classList.remove('active');
-    ['supportOpenBtn','mobileSupportBtn'].forEach(id => {
-      const button = document.getElementById(id);
-      if (button) button.addEventListener('click', openSupport);
-    });
-    const supportCloseBtn = document.getElementById('supportCloseBtn');
-    if (supportCloseBtn) supportCloseBtn.addEventListener('click', closeSupport);
-    if (supportModal) supportModal.addEventListener('click', event => {
-      if (event.target === supportModal) closeSupport();
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeSupport();
-    });
 
     // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
     window.addEventListener('DOMContentLoaded', async () => {
