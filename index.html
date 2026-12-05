@@ -2168,9 +2168,13 @@
   <audio id="audioPlayer" crossorigin="anonymous" preload="auto"></audio>
 
   <script>
+    // --- ОФЛАЙН-КЭШ ОБОЛОЧКИ ПРИЛОЖЕНИЯ ---
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
+    }
     // --- ИНИЦИАЛИЗАЦИЯ И ХРАНИЛИЩЕ INDEXEDDB ДЛЯ МУЗЫКИ ---
     const DB_NAME = 'ProMusicDB';
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
     const STORE_NAME = 'tracks';
 
     // Публичный каталог PROMUSIC: слушатели только читают список и аудиофайлы.
@@ -2185,6 +2189,9 @@
           const db = e.target.result;
           if (!db.objectStoreNames.contains(STORE_NAME)) {
             db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          }
+          if (!db.objectStoreNames.contains('offlineFavorites')) {
+            db.createObjectStore('offlineFavorites', { keyPath: 'id' });
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -2213,6 +2220,64 @@
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
       });
+    }
+
+    // Любимые публичные треки хранятся отдельно от APK в памяти устройства.
+    async function getOfflineFavorite(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction('offlineFavorites', 'readonly').objectStore('offlineFavorites').get(String(id));
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function getAllOfflineFavorites() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction('offlineFavorites', 'readonly').objectStore('offlineFavorites').getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveOfflineFavorite(record) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('offlineFavorites', 'readwrite');
+        tx.objectStore('offlineFavorites').put(record);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function removeOfflineFavorite(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('offlineFavorites', 'readwrite');
+        tx.objectStore('offlineFavorites').delete(String(id));
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+    async function downloadFavoriteForOffline(track) {
+      if (!track || !track.isPublic || !track.url) return;
+      const id = String(track.id);
+      const existing = await getOfflineFavorite(id);
+      if (existing && existing.blob) return;
+      try {
+        const response = await fetch(track.url);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const blob = await response.blob();
+        await saveOfflineFavorite({
+          id, publicId: track.publicId, name: track.name, title: track.title,
+          artist: track.artist, coverUrl: track.coverUrl || null, blob,
+          savedAt: Date.now()
+        });
+        track.offlineAvailable = true;
+        renderFavorites();
+      } catch (error) {
+        console.warn('Не удалось сохранить трек для офлайн-прослушивания:', error);
+        const row = document.querySelector('[data-favorite-id="' + CSS.escape(id) + '"] .favorite-offline-status');
+        if (row) row.textContent = 'Не удалось скачать';
+      }
     }
 
     async function deleteTrackFromDB(id) {
@@ -2244,8 +2309,11 @@
     function toggleFavorite(track){
       if(!track)return;
       const id=String(track.id);
-      favoriteTrackIds=isFavorite(track)?favoriteTrackIds.filter(x=>x!==id):[...favoriteTrackIds,id];
+      const removing=isFavorite(track);
+      favoriteTrackIds=removing?favoriteTrackIds.filter(x=>x!==id):[...favoriteTrackIds,id];
       saveFavorites();
+      if(removing){removeOfflineFavorite(id).catch(console.warn);}
+      else if(track.isPublic){downloadFavoriteForOffline(track);}
       favoritesPlaybackQueue=favoritesPlaybackQueue.filter(i=>tracks[i]&&String(tracks[i].id)!==id);
       if(favoritesPlaybackMode&&!favoriteTrackIds.length)leaveFavoritesPlayback();
       renderFavorites();updatePlayerFavoriteButton();
@@ -2309,7 +2377,10 @@
         const copy=document.createElement('div');copy.className='favorite-track-copy';
         const title=document.createElement('strong');title.textContent=track.title||track.name;
         const artist=document.createElement('small');artist.textContent=track.artist||'Неизвестный исполнитель';
-        copy.append(title,artist);
+        const offline=document.createElement('small');offline.className='favorite-offline-status';
+        offline.textContent=track.isPublic?(track.offlineAvailable?'Сохранено на устройстве':'Загружается для офлайн-прослушивания'):'Локальный трек';
+        copy.append(title,artist,offline);
+        row.dataset.favoriteId=String(track.id);
         const play=document.createElement('button');play.className='favorite-play';play.type='button';play.textContent=idx===currentTrackIndex&&!audioPlayer.paused?'Ⅱ':'▶';play.setAttribute('aria-label','Слушать песню');
         play.addEventListener('click',e=>{e.stopPropagation();if(idx===currentTrackIndex&&favoritesPlaybackMode&&!audioPlayer.paused){audioPlayer.pause();}else{startFavoritesPlayback(idx);}});
         const remove=document.createElement('button');remove.className='favorite-remove';remove.type='button';remove.textContent='♥';remove.setAttribute('aria-label','Убрать из любимых');
@@ -2692,6 +2763,15 @@
       audioPlayer.setAttribute('fetchpriority','high');
       audioPlayer.preload = 'auto';
       audioPlayer.src = track.url || URL.createObjectURL(track.blob);
+      if(track.isPublic){
+        getOfflineFavorite(track.id).then(saved=>{
+          if(saved&&saved.blob&&currentTrackIndex===index){
+            track.offlineAvailable=true;
+            audioPlayer.src=URL.createObjectURL(saved.blob);
+            audioPlayer.load();
+          }
+        }).catch(console.warn);
+      }
       audioPlayer.load();
       recommendationQueue = recommendationQueue.filter(i=>i!==currentTrackIndex);
       updateRecommendationCard();
@@ -2840,6 +2920,16 @@
       updateButtonAnimUI();
 
       try {
+        const offlineTracks = await getAllOfflineFavorites();
+        for (const item of offlineTracks) {
+          if (!tracks.some(t => String(t.id) === String(item.id))) {
+            tracks.push({
+              id: item.id, publicId: item.publicId, isPublic: true,
+              name: item.name, title: item.title, artist: item.artist,
+              coverUrl: item.coverUrl, blob: item.blob, offlineAvailable: true
+            });
+          }
+        }
         const dbTracks = await getAllTracksFromDB();
         for (const item of dbTracks) {
           const trackObj = { id: item.id, name: item.name, blob: item.blob, title: item.name.replace(/\.[^/.]+$/, ""), artist: 'Неизвестный' };
