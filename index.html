@@ -2892,8 +2892,10 @@
         else if (currentTrackIndex >= 0) loadTrack(currentTrackIndex);
       }
       if (!audioPlayer.src) throw new Error('У выбранного трека отсутствует аудиоссылка');
+      // Call play() directly in the click gesture, then wake the audio context.
+      const playPromise = audioPlayer.play();
       if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
-      await audioPlayer.play();
+      await playPromise;
       if (catalogStatus) catalogStatus.textContent = '';
     }
 
