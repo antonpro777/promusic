@@ -1756,6 +1756,34 @@
     @keyframes coverGlow{from{transform:translate3d(-8%,-5%,0) scale(.9)}to{transform:translate3d(10%,8%,0) scale(1.18)}}
 
 
+    /* Desktop-only: faster, brighter animated accent lighting */
+    @media (min-width:769px) and (prefers-reduced-motion:no-preference){
+      .bg-animated{
+        animation:gradientShift 9s ease-in-out infinite alternate!important;
+        filter:saturate(1.42) brightness(1.08);
+      }
+      .cloud{
+        animation:floatCloud 9s ease-in-out infinite alternate!important;
+        filter:blur(1px) saturate(1.35);
+        opacity:1;
+      }
+      .bg-clouds::before{
+        opacity:.52;
+        filter:blur(48px);
+        animation:auroraDrift 11s ease-in-out infinite alternate;
+      }
+      .bg-clouds::after{
+        opacity:.44;
+        filter:blur(48px);
+        animation:auroraDrift 14s ease-in-out infinite alternate-reverse;
+      }
+      @keyframes auroraDrift{
+        0%{transform:translate3d(-6%,-4%,0) rotate(-5deg) scale(.9)}
+        50%{transform:translate3d(6%,5%,0) rotate(5deg) scale(1.14)}
+        100%{transform:translate3d(-3%,7%,0) rotate(-2deg) scale(1.04)}
+      }
+    }
+
     /* Theme-aware, balanced background glow: keep both upper corners equally bright */
     .cloud-1{
       background:radial-gradient(circle,
