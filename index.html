@@ -1569,7 +1569,7 @@
     @keyframes screenSplash{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}18%{opacity:.8}100%{transform:translate(-50%,-50%) scale(95);opacity:0}}
     @keyframes screenDrop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}16%{opacity:.95}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.25)}}
     @media(min-width:769px){
-      .app-container{justify-content:center;padding:100px 7vw 30px 280px;transform:none}
+      .app-container{justify-content:center;padding:100px 7vw 30px 280px;transform:translateX(20px)}
       .player-wrapper{width:min(100%,650px);max-width:650px}
       #refreshWave,.top-brand-container .search-open-btn{display:none}
       .desktop-side-actions{
@@ -1585,7 +1585,8 @@
         box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 18px var(--brand-shadow);
         backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
       }
-      .desktop-side-actions .search-open-btn,
+      .desktop-side-actions .search-open-btn{box-sizing:border-box;width:42px;height:42px;min-height:42px;margin:0;padding:9px;display:flex;align-items:center;justify-content:center;border:1px solid var(--btn-border);border-radius:12px;background:var(--btn-hover-bg);color:var(--text-main)}
+      .desktop-side-actions .search-open-btn svg{width:21px;height:21px;fill:currentColor;display:block}
       .desktop-side-actions .recommendation-refresh{
         box-sizing:border-box;width:100%;min-height:42px;margin:0;
         display:flex;align-items:center;justify-content:center;gap:9px;
@@ -1629,8 +1630,8 @@
     </svg>
   </button>
   <div class="desktop-side-actions">
-    <button class="search-open-btn" id="desktopSearchBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.65 13.39l4.23 4.22 1.41-1.41-4.22-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg><span>Поиск</span></button>
-    <button class="recommendation-refresh" id="desktopRefreshBtn" type="button">Обновить рекомендации от ProMusic</button>
+    <button class="search-open-btn" id="desktopSearchBtn" type="button" aria-label="Поиск" title="Поиск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.65 13.39l4.23 4.22 1.41-1.41-4.22-4.23A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg></button>
+    <button class="recommendation-refresh" id="desktopRefreshBtn" type="button">Обновить рекомендации</button>
   </div>
 
   <div class="settings-modal" id="settingsModal">
@@ -2303,7 +2304,7 @@
       if(button){button.disabled=true;button.textContent='Обновляем…';}
       if(waterOverlay){waterOverlay.classList.remove('active');void waterOverlay.offsetWidth;waterOverlay.classList.add('active');}
       shuffleRecommendationQueue();
-      if(button)setTimeout(()=>{button.disabled=false;button.textContent=button.id==='desktopRefreshBtn'?'Обновить рекомендации от ProMusic':'Обновить рекомендации';},1350);
+      if(button)setTimeout(()=>{button.disabled=false;button.textContent='Обновить рекомендации';},1350);
       setTimeout(()=>waterOverlay&&waterOverlay.classList.remove('active'),1400);
     }
     refreshWaveBtn.addEventListener('click',()=>refreshRecommendations(refreshWaveBtn));
