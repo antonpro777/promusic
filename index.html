@@ -1617,12 +1617,6 @@
     .brand-refresh{display:none}
     .search-open-btn svg{width:20px;height:20px;fill:currentColor;display:block}
     .favorites-open-btn{display:none}
-    .swipe-like-wrap{display:flex;justify-content:flex-end;width:100%;margin:0 0 7px;padding-right:calc((100% - 250px)/2 - 20px)}
-    .swipe-like-track{position:relative;width:76px;height:27px;border-radius:999px;background:rgba(148,163,184,.14);border:1px solid var(--btn-border);display:flex;align-items:center;justify-content:space-between;padding:0 8px;touch-action:pan-y;user-select:none}
-    .swipe-hint{font-size:17px;line-height:1;color:var(--text-sub);opacity:.65}
-    .swipe-heart{position:absolute;left:50%;top:50%;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--btn-bg);border:1px solid rgba(248,80,112,.45);box-shadow:0 2px 9px rgba(0,0,0,.22);transform:translate(-50%,-50%);cursor:grab;touch-action:none;transition:background .18s}
-    .swipe-heart svg{width:14px;height:14px;fill:#f04465}
-    .swipe-like-track.is-liked .swipe-heart{background:rgba(240,68,101,.18)}
     .favorites-modal{position:fixed;inset:0;z-index:5000;background:rgba(2,6,23,.62);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
     .favorites-modal.active{display:flex}
     .favorites-panel{width:min(460px,94vw);max-height:min(72vh,620px);overflow:hidden;border:1px solid var(--btn-border);border-radius:20px;background:var(--panel-bg,var(--btn-bg));box-shadow:0 20px 70px rgba(0,0,0,.4);display:flex;flex-direction:column;color:var(--text-main)}
@@ -1655,6 +1649,58 @@
       .favorites-open-btn{display:none}
       .swipe-like-wrap{padding-right:calc((100% - 250px)/2 - 20px)}
     }
+
+    /* Responsive desktop player + consistent white icon controls */
+    @media (min-width:769px){
+      .app-container{
+        justify-content:flex-end;
+        padding:clamp(82px,12vh,110px) clamp(22px,7vw,104px) 28px clamp(205px,21vw,300px);
+        transform:none;
+      }
+      .player-wrapper{width:min(100%,520px);max-width:520px}
+      .cover-container{width:clamp(160px,19vw,238px);height:clamp(160px,19vw,238px)}
+      .desktop-side-actions{left:20px;top:78px;width:auto;padding:0;gap:15px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+      .desktop-side-actions .search-open-btn,.desktop-side-actions .favorites-open-btn{
+        display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;
+        padding:7px;border:0;border-radius:50%;background:transparent;color:#fff;box-shadow:none;
+      }
+      .desktop-side-actions .search-open-btn svg,.desktop-side-actions .favorites-open-btn svg{width:27px;height:27px;fill:#fff}
+      .desktop-side-actions .favorites-open-btn{color:#fff}
+      .top-brand-container .brand-refresh{display:flex;margin:8px 0 0;min-height:30px;padding:6px 13px;border-radius:999px;font-size:.66rem}
+      .top-brand-container .search-open-btn{display:none}
+      .controls{gap:clamp(10px,1.4vw,18px)}
+      .player-favorite-btn{width:30px;height:30px;margin-left:1px}
+    }
+    .player-favorite-btn{
+      flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+      width:28px;height:28px;padding:3px;margin-left:2px;border:0;border-radius:50%;
+      background:transparent;color:#fff;cursor:pointer;opacity:.9;
+      transition:transform .16s ease,opacity .16s ease,color .16s ease;
+    }
+    .player-favorite-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .player-favorite-btn.is-favorite{color:#fff;opacity:1}
+    .player-favorite-btn.is-favorite svg{fill:#fff}
+    .player-favorite-btn:active{transform:scale(.86)}
+    @media(max-width:768px){
+      .app-container{padding:70px 12px 88px;overflow-y:auto;min-height:100dvh;height:auto}
+      .player-wrapper{width:min(100%,500px);max-width:100%}
+      .cover-container{width:clamp(145px,42vw,205px);height:clamp(145px,42vw,205px)}
+      .controls{gap:clamp(8px,3vw,18px)}
+      .btn-side{width:clamp(44px,12vw,58px);height:clamp(44px,12vw,58px)}
+      .btn-play{width:clamp(58px,16vw,76px);height:clamp(58px,16vw,76px)}
+      .player-favorite-btn{width:26px;height:26px;margin-left:-4px}
+      .favorites-open-btn{display:none}
+      .top-brand-container .brand-refresh{display:none}
+      .bottom-nav{width:min(92vw,390px);padding:0 8px}
+    }
+    @media(max-height:620px) and (min-width:769px){
+      .app-container{padding-top:72px;padding-bottom:14px}
+      .cover-container{width:clamp(135px,22vh,185px);height:clamp(135px,22vh,185px);margin-bottom:8px}
+      .track-info{margin-bottom:8px}
+      .progress-container{margin-bottom:8px}
+      .volume-container{margin-top:6px}
+    }
+
 </style>
 </head>
 <body class="theme-1 leaves-active">
@@ -1837,13 +1883,6 @@
 
       <button class="recommendation-refresh" id="refreshWave" type="button">Обновить рекомендации</button>
 
-      <div class="swipe-like-wrap">
-        <div class="swipe-like-track" id="swipeLikeTrack" aria-label="Смахни вправо, чтобы добавить в любимые, или влево, чтобы пропустить">
-          <span class="swipe-hint swipe-left">‹</span>
-          <span class="swipe-hint swipe-right">›</span>
-          <span class="swipe-heart" id="swipeHeart" role="img" aria-label="Сердце"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg></span>
-        </div>
-      </div>
       <div class="controls">
         <button class="btn-side" id="prevBtn" aria-label="Назад">
           <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
@@ -1855,6 +1894,9 @@
 
         <button class="btn-side" id="nextBtn" aria-label="Вперед">
           <svg class="btn-icon-side" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <button class="player-favorite-btn" id="playerFavoriteBtn" type="button" aria-label="Добавить в любимые" title="Добавить в любимые">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg>
         </button>
         
         
@@ -1887,6 +1929,7 @@
         <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
       </svg>
     </button>
+    <button class="bottom-nav-btn" id="mobileFavoritesBtn" aria-label="Любимые песни"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg></button>
   </div>
 
   <div class="admin-upload-modal" id="adminUploadModal">
@@ -1983,8 +2026,16 @@
       const id=String(track.id);
       favoriteTrackIds=isFavorite(track)?favoriteTrackIds.filter(x=>x!==id):[...favoriteTrackIds,id];
       saveFavorites();renderFavorites();
-      const heart=document.getElementById('swipeLikeTrack');
-      if(heart)heart.classList.toggle('is-liked',isFavorite(track));
+      updatePlayerFavoriteButton();
+    }
+    function updatePlayerFavoriteButton(){
+      const button=document.getElementById('playerFavoriteBtn');
+      const track=currentTrackIndex>=0?tracks[currentTrackIndex]:null;
+      if(!button)return;
+      const liked=isFavorite(track);
+      button.classList.toggle('is-favorite',liked);
+      button.setAttribute('aria-label',liked?'Убрать из любимых':'Добавить в любимые');
+      button.title=liked?'Убрать из любимых':'Добавить в любимые';
     }
     function renderFavorites(){
       const list=document.getElementById('favoritesList');if(!list)return;
@@ -2008,18 +2059,10 @@
     const favoritesModal=document.getElementById('favoritesModal');
     const favoritesOpenBtn=document.getElementById('favoritesOpenBtn');
     if(favoritesOpenBtn)favoritesOpenBtn.addEventListener('click',()=>{renderFavorites();favoritesModal.classList.add('active');});
+    const mobileFavoritesBtn=document.getElementById('mobileFavoritesBtn');
+    if(mobileFavoritesBtn)mobileFavoritesBtn.addEventListener('click',()=>{renderFavorites();favoritesModal.classList.add('active');});
     document.getElementById('closeFavoritesBtn').addEventListener('click',()=>favoritesModal.classList.remove('active'));
     favoritesModal.addEventListener('click',e=>{if(e.target===favoritesModal)favoritesModal.classList.remove('active');});
-    (function setupSwipeLike(){
-      const track=document.getElementById('swipeLikeTrack'),knob=document.getElementById('swipeHeart');if(!track||!knob)return;
-      let startX=0,delta=0,dragging=false;
-      knob.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;delta=0;knob.setPointerCapture(e.pointerId);knob.style.transition='none';});
-      knob.addEventListener('pointermove',e=>{if(!dragging)return;delta=e.clientX-startX;const limit=25;knob.style.transform='translate(calc(-50% + '+Math.max(-limit,Math.min(limit,delta))+'px),-50%)';});
-      const finish=()=>{if(!dragging)return;dragging=false;knob.style.transition='';knob.style.transform='translate(-50%,-50%)';if(delta>18&&currentTrackIndex>=0){const current=tracks[currentTrackIndex];if(!isFavorite(current))toggleFavorite(current);track.classList.add('is-liked');setTimeout(()=>track.classList.remove('is-liked'),650);}else if(delta< -18){if(tracks.length){let idx=recommendationQueue.length?recommendationQueue.shift():(currentTrackIndex+1)%tracks.length;loadTrack(idx);audioPlayer.play().catch(()=>{});}}};
-      knob.addEventListener('pointerup',finish);knob.addEventListener('pointercancel',finish);
-    })();
-
-
     const catalogStatus = document.getElementById('catalogStatus');
 
     async function loadPublicLibrary() {
@@ -2344,8 +2387,7 @@
       if (index < 0 || index >= tracks.length) return;
       currentTrackIndex = index;
       const track = tracks[index];
-      const swipeTrack=document.getElementById('swipeLikeTrack');
-      if(swipeTrack)swipeTrack.classList.toggle('is-liked',isFavorite(track));
+      updatePlayerFavoriteButton();
 
       trackTitleEl.textContent = track.title || track.name;
       trackArtistEl.textContent = track.artist || 'Неизвестный исполнитель';
@@ -2404,6 +2446,11 @@
       if (nextIndex < 0 || nextIndex >= tracks.length) nextIndex = 0;
       loadTrack(nextIndex);
       audioPlayer.play();
+    });
+    document.getElementById('playerFavoriteBtn').addEventListener('click',()=>{
+      if(currentTrackIndex<0)return;
+      toggleFavorite(tracks[currentTrackIndex]);
+      triggerButtonAnim(document.getElementById('playerFavoriteBtn'));
     });
 
     const refreshWaveBtn=document.getElementById('refreshWave');
