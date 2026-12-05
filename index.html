@@ -2174,25 +2174,61 @@
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
+    function applyTrackCover(track,index,url){
+      if(!url)return;
+      track.coverUrl=url;
+      document.querySelectorAll('.search-result-cover').forEach(img=>{
+        if(img.dataset.trackId===String(track.id))img.src=url;
+      });
+      if(currentTrackIndex===index)coverArt.innerHTML=`<img src="${url}" alt="Обложка">`;
+    }
+    async function lookupArtwork(track,index){
+      if(track.coverUrl||track.artworkLookup)return;
+      track.artworkLookup=true;
+      try{
+        const term=encodeURIComponent((track.artist||'')+' '+(track.title||track.name||''));
+        const response=await fetch('https://itunes.apple.com/search?term='+term+'&entity=song&limit=8');
+        if(!response.ok)throw new Error('Поиск обложки недоступен');
+        const data=await response.json();
+        const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9а-яё]+/g,' ').trim();
+        const wantedTitle=norm(track.title||track.name),wantedArtist=norm(track.artist);
+        const candidates=(data.results||[]).map(item=>{
+          const title=norm(item.trackName),artist=norm(item.artistName);
+          const titleMatch=title===wantedTitle||title.includes(wantedTitle)||wantedTitle.includes(title);
+          const artistMatch=!wantedArtist||artist===wantedArtist||artist.includes(wantedArtist)||wantedArtist.includes(artist);
+          return {item,score:(titleMatch?2:0)+(artistMatch?2:0)};
+        }).filter(x=>x.score>=3).sort((a,b)=>b.score-a.score);
+        if(candidates.length){
+          const artwork=candidates[0].item.artworkUrl100||candidates[0].item.artworkUrl60;
+          if(artwork)applyTrackCover(track,index,artwork.replace(/100x100bb|60x60bb/,'600x600bb'));
+        }
+      }catch(error){console.debug('Не удалось найти обложку:',error);}
+      finally{track.artworkLookup=false;}
+    }
     async function loadEmbeddedCover(track,index){
-      if(track.coverUrl||track.coverLoading||!track.filePath)return;
+      if(track.coverUrl||track.coverLoading)return;
       track.coverLoading=true;
       try{
-        const {data:blob,error}=await catalogClient.storage.from('promusic-library').download(track.filePath);
-        if(error||!blob)throw error||new Error('Аудиофайл недоступен');
-        window.jsmediatags.read(blob,{onSuccess:result=>{
-          track.coverLoading=false;
-          if(!result.tags||!result.tags.picture)return;
-          const imageBlob=pictureBlob(result.tags.picture);
-          if(!imageBlob)return;
-          track._coverObjectUrl=URL.createObjectURL(imageBlob);
-          track.coverUrl=track._coverObjectUrl;
-          document.querySelectorAll('.search-result-cover').forEach(img=>{
-            if(img.dataset.trackId===String(track.id))img.src=track.coverUrl;
+        if(track.filePath){
+          const {data:blob,error}=await catalogClient.storage.from('promusic-library').download(track.filePath);
+          if(error||!blob)throw error||new Error('Аудиофайл недоступен');
+          await new Promise(resolve=>{
+            window.jsmediatags.read(blob,{onSuccess:result=>{
+              const imageBlob=result.tags&&pictureBlob(result.tags.picture);
+              if(imageBlob)applyTrackCover(track,index,URL.createObjectURL(imageBlob));
+              resolve();
+            },onError:()=>resolve()});
           });
-          if(currentTrackIndex===index)coverArt.innerHTML=`<img src="${track.coverUrl}" alt="Обложка">`;
-        },onError:error=>{track.coverLoading=false;console.debug('Встроенная обложка не найдена:',error);}});
-      }catch(error){track.coverLoading=false;console.debug('Не удалось прочитать встроенную обложку:',error);}
+        }else if(track.blob&&window.jsmediatags){
+          await new Promise(resolve=>window.jsmediatags.read(track.blob,{onSuccess:result=>{
+            const imageBlob=result.tags&&pictureBlob(result.tags.picture);
+            if(imageBlob)applyTrackCover(track,index,URL.createObjectURL(imageBlob));
+            resolve();
+          },onError:()=>resolve()}));
+        }
+      }catch(error){console.debug('Не удалось прочитать встроенную обложку:',error);}
+      finally{track.coverLoading=false;}
+      if(!track.coverUrl)await lookupArtwork(track,index);
     }
 
     function loadTrack(index) {
