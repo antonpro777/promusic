@@ -1573,6 +1573,11 @@
       .player-wrapper{width:min(100%,650px);max-width:650px}
       #refreshWave,.top-brand-container .search-open-btn{display:none}
       .desktop-side-actions{
+        position:fixed;left:20px;top:78px;z-index:110;opacity:0;pointer-events:none;transition:opacity .5s ease
+      }
+      body.app-started .desktop-side-actions{opacity:1;pointer-events:auto}
+      .desktop-side-actions.is-hidden{display:none}
+      .desktop-side-actions{
         position:fixed;left:20px;top:78px;z-index:110;
         display:flex;flex-direction:column;align-items:stretch;gap:10px;
         width:218px;padding:13px;border-radius:20px;
@@ -2016,8 +2021,11 @@
     async function uploadMusicFolder(files){
       const token=document.getElementById('adminUploadToken').value.trim(),status=document.getElementById('uploadProgress');
       if(!token){status.textContent='Сначала введи ключ администратора.';return;}
-      const list=Array.from(files).filter(f=>(f.type&&f.type.startsWith('audio/'))||/\.(mp3|m4a|aac|wav|ogg|flac|opus|wma)$/i.test(f.name));
+      const allFiles=Array.from(files);
+      const list=allFiles.filter(f=>(f.type&&f.type.startsWith('audio/'))||/\.(mp3|m4a|aac|wav|ogg|flac|opus|wma)$/i.test(f.name));
       if(!list.length){status.textContent='В папке не найдено аудиофайлов.';return;}
+      const imageFiles=allFiles.filter(f=>(f.type&&f.type.startsWith('image/'))||/\.(jpg|jpeg|png|webp|gif|avif|bmp)$/i.test(f.name));
+      const sidecarFor=(audioFile)=>imageFiles.find(image=>image.name.replace(/\.[^/.]+$/,'').toLowerCase()===audioFile.name.replace(/\.[^/.]+$/,'').toLowerCase());
       let done=0,failed=0;
       for(const file of list){
         try{
@@ -2027,10 +2035,12 @@
           const uploaded=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(signed.path,signed.token,file,{contentType:file.type||'audio/mpeg'});
           if(uploaded.error)throw uploaded.error;
           let coverPath=null;
-          if(meta.cover){
-            const ext=meta.cover.type.split('/')[1]||'jpeg';
+          const coverFile=meta.cover||sidecarFor(file);
+          if(coverFile){
+            const coverType=coverFile.type||'image/jpeg';
+            const ext=coverType.split('/')[1]||coverFile.name.split('.').pop().toLowerCase()||'jpg';
             const cs=await adminUploadRequest('sign',{kind:'cover',fileName:file.name+'.'+ext},token);
-            const cu=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(cs.path,cs.token,meta.cover,{contentType:meta.cover.type||'image/jpeg'});
+            const cu=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(cs.path,cs.token,coverFile,{contentType:coverType});
             if(!cu.error)coverPath=cs.path;else console.warn('Не удалось загрузить обложку:',cu.error);
           }
           await adminUploadRequest('register',{title:meta.title,artist:meta.artist,fileName:file.name,filePath:signed.path,coverPath},token);
