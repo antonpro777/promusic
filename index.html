@@ -1650,22 +1650,35 @@
       .swipe-like-wrap{padding-right:calc((100% - 250px)/2 - 20px)}
     }
 
-    /* Responsive desktop player + consistent white icon controls */
+    /* Desktop controls aligned beneath settings; responsive player sizing */
     @media (min-width:769px){
       .app-container{
         justify-content:flex-end;
         padding:clamp(82px,12vh,110px) clamp(22px,7vw,104px) 28px clamp(205px,21vw,300px);
-        transform:none;
+        transform:translateX(-12px);
       }
       .player-wrapper{width:min(100%,520px);max-width:520px}
       .cover-container{width:clamp(160px,19vw,238px);height:clamp(160px,19vw,238px)}
-      .desktop-side-actions{left:20px;top:78px;width:auto;padding:0;gap:15px;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
-      .desktop-side-actions .search-open-btn,.desktop-side-actions .favorites-open-btn{
-        display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:40px;
-        padding:7px;border:0;border-radius:50%;background:transparent;color:#fff;box-shadow:none;
+      .desktop-side-actions{
+        position:fixed;left:20px;top:68px;z-index:110;
+        display:flex;flex-direction:column;align-items:center;gap:7px;
+        width:58px;padding:12px 8px;
+        border:1px solid rgba(255,255,255,.13);border-radius:30px;
+        background:rgba(255,255,255,.055);
+        box-shadow:0 8px 28px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.07);
+        backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
       }
-      .desktop-side-actions .search-open-btn svg,.desktop-side-actions .favorites-open-btn svg{width:27px;height:27px;fill:#fff}
-      .desktop-side-actions .favorites-open-btn{color:#fff}
+      .desktop-side-actions .search-open-btn,.desktop-side-actions .favorites-open-btn{
+        display:flex;align-items:center;justify-content:center;
+        width:46px;height:46px;min-height:46px;padding:7px;
+        border:0;border-radius:50%;background:transparent;color:#fff;box-shadow:none;
+      }
+      .desktop-side-actions .search-open-btn svg,.desktop-side-actions .favorites-open-btn svg{
+        display:block;width:30px;height:30px;fill:#fff;
+      }
+      .desktop-side-actions .search-open-btn:hover,.desktop-side-actions .favorites-open-btn:hover{
+        background:rgba(255,255,255,.1);
+      }
       .top-brand-container .brand-refresh{display:flex;margin:8px 0 0;min-height:30px;padding:6px 13px;border-radius:999px;font-size:.66rem}
       .top-brand-container .search-open-btn{display:none}
       .controls{gap:clamp(10px,1.4vw,18px)}
@@ -1700,7 +1713,6 @@
       .progress-container{margin-bottom:8px}
       .volume-container{margin-top:6px}
     }
-
 </style>
 </head>
 <body class="theme-1 leaves-active">
