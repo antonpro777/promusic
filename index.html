@@ -1979,7 +1979,7 @@
     function openAdminUpload(){document.getElementById('adminUploadModal').classList.add('active');document.getElementById('adminUploadToken').focus();}
     function closeAdminUpload(){document.getElementById('adminUploadModal').classList.remove('active');document.getElementById('adminUploadToken').value='';document.getElementById('folderMusicInput').value='';document.getElementById('uploadProgress').textContent='';}
     function pictureMime(format){
-      const f=String(format||'').toLowerCase().replace(/^image\\//,'');
+      const f=String(format||'').toLowerCase().replace('image/','');
       return ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',avif:'image/avif',bmp:'image/bmp'}[f]||'image/jpeg');
     }
     function pictureBlob(picture){
@@ -1987,7 +1987,7 @@
       return new Blob([new Uint8Array(picture.data)],{type:pictureMime(picture.format)});
     }
     function readMusicMetadata(file){
-      const fallback={title:file.name.replace(/\\.[^/.]+$/,''),artist:'Неизвестный исполнитель',cover:null};
+      const fallback={title:file.name.replace(/\.[^/.]+$/,''),artist:'Неизвестный исполнитель',cover:null};
       if(!window.jsmediatags)return Promise.resolve(fallback);
       return new Promise(resolve=>window.jsmediatags.read(file,{onSuccess:result=>{
         const tags=result.tags||{};
