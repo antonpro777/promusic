@@ -2567,10 +2567,12 @@
       triggerButtonAnim(nextBtn);
       if (!tracks.length) return;
       if(favoritesPlaybackMode&&playNextFavorite())return;
-      let nextIndex = recommendationQueue.length ? recommendationQueue.shift() : (currentTrackIndex + 1) % tracks.length;
-      if (nextIndex < 0 || nextIndex >= tracks.length) nextIndex = 0;
+      recommendationQueue=recommendationQueue.filter(i=>i!==currentTrackIndex&&tracks[i]);
+      if(!recommendationQueue.length)shuffleRecommendationQueue();
+      const nextIndex=recommendationQueue.shift();
+      if(nextIndex===undefined)return;
       loadTrack(nextIndex);
-      audioPlayer.play();
+      audioPlayer.play().catch(err=>console.warn('Не удалось запустить следующую песню:',err));
     });
     document.getElementById('playerFavoriteBtn').addEventListener('click',()=>{
       if(currentTrackIndex<0)return;
