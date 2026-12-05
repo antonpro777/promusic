@@ -2501,7 +2501,7 @@
         coverArt.classList.add('is-loading');
         coverArt.innerHTML = '<div class="cover-loading-state"><span class="cover-loading-spinner"></span><strong>Загрузка</strong></div>';
         if(track.url && window.jsmediatags)loadEmbeddedCover(track,index);
-        else setTimeout(()=>{if(currentTrackIndex===index&&!track.coverUrl){coverArt.classList.remove('is-loading');coverArt.innerHTML='<svg class="cover-placeholder-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4-1.79 4-4 4-4-1.79-4-4V7h4V3h-6z"/></svg>'; }},9000);
+        else setTimeout(()=>{if(currentTrackIndex===index&&!track.coverUrl){coverArt.classList.remove('is-loading');coverArt.innerHTML='<svg class="cover-placeholder-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>'; }},9000);
       }
 
       audioPlayer.pause();
