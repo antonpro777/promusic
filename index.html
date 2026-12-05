@@ -1760,23 +1760,31 @@
     @media (min-width:769px) and (prefers-reduced-motion:no-preference){
       .bg-animated{
         animation:gradientShift 9s ease-in-out infinite alternate!important;
-        filter:saturate(1.42) brightness(1.08);
+        filter:saturate(1.22);
       }
       .cloud{
         animation:floatCloud 9s ease-in-out infinite alternate!important;
-        filter:blur(1px) saturate(1.35);
-        opacity:1;
+        filter:blur(2px) saturate(1.2);
+        opacity:.78;
       }
       .bg-clouds::before{
-        opacity:.52;
-        filter:blur(48px);
+        opacity:.24;
+        filter:blur(54px);
         animation:auroraDrift 11s ease-in-out infinite alternate;
       }
       .bg-clouds::after{
-        opacity:.44;
-        filter:blur(48px);
+        opacity:.18;
+        filter:blur(54px);
         animation:auroraDrift 14s ease-in-out infinite alternate-reverse;
       }
+    }
+    @media (min-width:769px) and (prefers-reduced-motion:no-preference){
+      body:not(.light-mode) .bg-animated{
+        filter:saturate(1.16) brightness(.68)!important;
+      }
+      body:not(.light-mode) .cloud{opacity:.58}
+      body:not(.light-mode) .bg-clouds::before{opacity:.19}
+      body:not(.light-mode) .bg-clouds::after{opacity:.14}
       @keyframes auroraDrift{
         0%{transform:translate3d(-6%,-4%,0) rotate(-5deg) scale(.9)}
         50%{transform:translate3d(6%,5%,0) rotate(5deg) scale(1.14)}
