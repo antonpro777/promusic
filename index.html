@@ -2190,7 +2190,7 @@
         const response=await fetch('https://itunes.apple.com/search?term='+term+'&entity=song&limit=8');
         if(!response.ok)throw new Error('Поиск обложки недоступен');
         const data=await response.json();
-        const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9а-яё]+/g,' ').trim();
+        const norm=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9а-яё]+/g,' ').trim();
         const wantedTitle=norm(track.title||track.name),wantedArtist=norm(track.artist);
         const candidates=(data.results||[]).map(item=>{
           const title=norm(item.trackName),artist=norm(item.artistName);
