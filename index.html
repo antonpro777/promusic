@@ -1617,20 +1617,30 @@
     .brand-refresh{display:none}
     .search-open-btn svg{width:20px;height:20px;fill:currentColor;display:block}
     .favorites-open-btn{display:none}
-    .favorites-modal{position:fixed;inset:0;z-index:5000;background:rgba(2,6,23,.62);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
-    .favorites-modal.active{display:flex}
-    .favorites-panel{width:min(460px,94vw);max-height:min(72vh,620px);overflow:hidden;border:1px solid var(--btn-border);border-radius:20px;background:var(--panel-bg,var(--btn-bg));box-shadow:0 20px 70px rgba(0,0,0,.4);display:flex;flex-direction:column;color:var(--text-main)}
-    .favorites-header{display:flex;align-items:center;justify-content:space-between;padding:17px 19px;border-bottom:1px solid var(--btn-border);font-size:1rem}
-    .favorites-header button{border:0;background:transparent;color:var(--text-main);font-size:27px;cursor:pointer}
-    .favorites-list{overflow:auto;padding:9px}
-    .favorites-empty{padding:28px 12px;text-align:center;color:var(--text-sub);font-size:.85rem}
-    .favorite-track{width:100%;display:flex;align-items:center;gap:11px;padding:9px;border:0;border-radius:12px;background:transparent;color:var(--text-main);text-align:left;cursor:pointer}
-    .favorite-track:hover{background:var(--btn-hover-bg)}
-    .favorite-track img{width:44px;height:44px;border-radius:9px;object-fit:cover;background:var(--btn-hover-bg)}
+    .favorites-modal{position:fixed;inset:0;z-index:5000;background:rgba(1,5,20,.82);backdrop-filter:blur(18px) saturate(1.2);display:none;align-items:stretch;justify-content:stretch;padding:0;opacity:0;transition:opacity .28s ease}
+    .favorites-modal.active{display:flex;opacity:1}
+    .favorites-panel{width:100%;height:100%;max-height:none;overflow:hidden;border:0;border-radius:0;background:linear-gradient(145deg,rgba(5,15,40,.98),rgba(2,7,22,.99));box-shadow:none;display:flex;flex-direction:column;color:#fff;padding:clamp(18px,3vw,42px) clamp(16px,5vw,72px);animation:favoritesEnter .38s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes favoritesEnter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+    .favorites-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 24px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .favorites-header>div{display:flex;flex-direction:column;gap:5px}
+    .favorites-eyebrow{font-size:.65rem;letter-spacing:.2em;color:#77aaff;font-weight:800}
+    .favorites-header strong{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:900}
+    .favorites-header small{font-size:.78rem;color:rgba(255,255,255,.55)}
+    .favorites-header button{width:44px;height:44px;border:1px solid rgba(255,255,255,.15);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font-size:28px;cursor:pointer}
+    .favorites-toolbar{display:flex;justify-content:space-between;padding:18px 16px 10px;color:rgba(255,255,255,.42);font-size:.68rem;text-transform:uppercase;letter-spacing:.12em}
+    .favorites-list{overflow:auto;overscroll-behavior:contain;padding:4px 8px 24px;display:flex;flex-direction:column;gap:5px}
+    .favorites-empty{padding:48px 12px;text-align:center;color:rgba(255,255,255,.55);font-size:.9rem}
+    .favorite-track{width:100%;display:flex;align-items:center;gap:16px;padding:10px 14px;border:1px solid transparent;border-radius:15px;background:rgba(255,255,255,.035);color:#fff;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+    .favorite-track:hover{background:rgba(65,125,255,.13);border-color:rgba(105,155,255,.2);transform:translateY(-1px)}
+    .favorite-track.is-playing{background:linear-gradient(90deg,rgba(37,99,235,.25),rgba(37,99,235,.06));border-color:rgba(90,145,255,.35)}
+    .favorite-track img{width:clamp(52px,6vw,68px);height:clamp(52px,6vw,68px);border-radius:11px;object-fit:cover;background:rgba(255,255,255,.08);box-shadow:0 5px 18px rgba(0,0,0,.28)}
     .favorite-track-copy{min-width:0;flex:1}
     .favorite-track-copy strong,.favorite-track-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .favorite-track-copy strong{font-size:.82rem}.favorite-track-copy small{font-size:.7rem;color:var(--text-sub);margin-top:3px}
-    .favorite-remove{border:0;background:transparent;color:#f04465;font-size:18px;padding:7px;cursor:pointer}
+    .favorite-track-copy strong{font-size:.9rem;font-weight:750}.favorite-track-copy small{font-size:.76rem;color:rgba(255,255,255,.52);margin-top:5px}
+    .favorite-play{width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(255,255,255,.07);color:#fff;font-size:14px;cursor:pointer}
+    .favorite-remove{border:0;background:transparent;color:rgba(255,255,255,.45);font-size:19px;padding:10px;cursor:pointer}
+    .favorite-remove:hover{color:#ff6b83}
+    @media(max-width:600px){.favorites-panel{padding:18px 12px}.favorites-header{padding-bottom:18px}.favorites-toolbar{padding:14px 8px 8px}.favorite-track{gap:10px;padding:8px}.favorite-track-copy strong{font-size:.8rem}.favorite-track-copy small{font-size:.68rem}}
     @media(min-width:769px){
       .app-container{transform:translateX(20px)}
       .top-brand-container{top:20px;gap:5px}
@@ -1715,9 +1725,14 @@
       .top-brand-container .brand-refresh{display:none}
       .bottom-nav{width:min(92vw,390px);padding:0 8px}
     }
-    /* Calm, static background: no moving gradient or drifting clouds */
-    .bg-animated{animation:none!important;background-position:50% 50%!important;background-size:100% 100%!important}
-    .cloud{animation:none!important;opacity:.55}
+    /* Animated aurora background */
+    .bg-animated{background-size:350% 350%;animation:gradientShift 18s ease-in-out infinite alternate!important;filter:saturate(1.18)}
+    .cloud{animation:floatCloud 18s ease-in-out infinite alternate!important;filter:blur(2px);opacity:.82}
+    .bg-clouds::before,.bg-clouds::after{content:"";position:absolute;inset:-25%;pointer-events:none;mix-blend-mode:screen;filter:blur(58px);opacity:.3}
+    .bg-clouds::before{background:radial-gradient(ellipse at 22% 38%,rgba(35,105,255,.34),transparent 42%),radial-gradient(ellipse at 78% 66%,rgba(0,205,255,.2),transparent 38%);animation:auroraDrift 22s ease-in-out infinite alternate}
+    .bg-clouds::after{background:radial-gradient(ellipse at 72% 20%,rgba(90,75,255,.24),transparent 36%),radial-gradient(ellipse at 34% 82%,rgba(20,100,220,.2),transparent 42%);animation:auroraDrift 30s ease-in-out infinite alternate-reverse}
+    @keyframes auroraDrift{0%{transform:translate3d(-3%,-2%,0) rotate(-3deg) scale(.95)}50%{transform:translate3d(3%,2%,0) rotate(3deg) scale(1.08)}100%{transform:translate3d(-1%,4%,0) rotate(-1deg) scale(1.02)}}
+    @media(prefers-reduced-motion:reduce){.bg-animated,.cloud,.bg-clouds::before,.bg-clouds::after{animation:none!important}}
     @media(max-height:620px) and (min-width:769px){
       .app-container{padding-top:72px;padding-bottom:14px}
       .cover-container{width:clamp(135px,22vh,185px);height:clamp(135px,22vh,185px);margin-bottom:8px}
@@ -1935,7 +1950,11 @@
 
   <div class="favorites-modal" id="favoritesModal" aria-hidden="true">
     <div class="favorites-panel">
-      <div class="favorites-header"><strong>Любимые песни</strong><button type="button" id="closeFavoritesBtn" aria-label="Закрыть">×</button></div>
+      <header class="favorites-header">
+        <div><span class="favorites-eyebrow">ВАША КОЛЛЕКЦИЯ</span><strong>Любимые песни</strong><small id="favoritesCount">0 треков</small></div>
+        <button type="button" id="closeFavoritesBtn" aria-label="Закрыть">×</button>
+      </header>
+      <div class="favorites-toolbar"><span>Обложка и название</span><span>Воспроизведение</span></div>
       <div class="favorites-list" id="favoritesList"><div class="favorites-empty">Пока нет любимых песен</div></div>
     </div>
   </div>
@@ -2049,8 +2068,10 @@
       if(!track)return;
       const id=String(track.id);
       favoriteTrackIds=isFavorite(track)?favoriteTrackIds.filter(x=>x!==id):[...favoriteTrackIds,id];
-      saveFavorites();renderFavorites();
-      updatePlayerFavoriteButton();
+      saveFavorites();
+      favoritesPlaybackQueue=favoritesPlaybackQueue.filter(i=>tracks[i]&&String(tracks[i].id)!==id);
+      if(favoritesPlaybackMode&&!favoriteTrackIds.length)leaveFavoritesPlayback();
+      renderFavorites();updatePlayerFavoriteButton();
     }
     function updatePlayerFavoriteButton(){
       const button=document.getElementById('playerFavoriteBtn');
@@ -2061,22 +2082,63 @@
       button.setAttribute('aria-label',liked?'Убрать из любимых':'Добавить в любимые');
       button.title=liked?'Убрать из любимых':'Добавить в любимые';
     }
+    let favoritesPlaybackMode=false;
+    let favoritesPlaybackQueue=[];
+    function shuffleIndexes(values){
+      const result=values.slice();
+      for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+      return result;
+    }
+    function favoriteIndexes(excludeCurrent=false){
+      return favoriteTrackIds.map(id=>tracks.findIndex(t=>String(t.id)===id)).filter(i=>i>=0&&(!excludeCurrent||i!==currentTrackIndex));
+    }
+    function updateFavoritesPlaybackUI(){
+      [document.getElementById('desktopRefreshBtn'),document.getElementById('refreshWave')].forEach(btn=>{
+        if(!btn)return;
+        btn.classList.toggle('favorites-mode-active',favoritesPlaybackMode);
+        btn.innerHTML=favoritesPlaybackMode?'<span>Любимые · перемешать</span><span class="favorites-mode-close" title="Выйти из режима любимых" aria-label="Выйти из режима любимых">×</span>':'Обновить рекомендации';
+        btn.setAttribute('aria-label',favoritesPlaybackMode?'Перемешать любимые песни или выйти из режима':'Обновить рекомендации');
+      });
+    }
+    function startFavoritesPlayback(index){
+      const track=tracks[index];if(!track)return;
+      favoritesPlaybackMode=true;
+      favoritesPlaybackQueue=shuffleIndexes(favoriteIndexes(true));
+      loadTrack(index);
+      audioPlayer.play().catch(()=>{});
+      updateFavoritesPlaybackUI();renderFavorites();
+    }
+    function leaveFavoritesPlayback(){
+      favoritesPlaybackMode=false;favoritesPlaybackQueue=[];updateFavoritesPlaybackUI();
+      shuffleRecommendationQueue();
+    }
+    function playNextFavorite(){
+      if(!favoritesPlaybackMode)return false;
+      if(!favoritesPlaybackQueue.length)favoritesPlaybackQueue=shuffleIndexes(favoriteIndexes(true));
+      if(!favoritesPlaybackQueue.length){leaveFavoritesPlayback();return false;}
+      const next=favoritesPlaybackQueue.shift();loadTrack(next);audioPlayer.play().catch(()=>{});
+      return true;
+    }
     function renderFavorites(){
       const list=document.getElementById('favoritesList');if(!list)return;
       const items=favoriteTrackIds.map(id=>tracks.find(t=>String(t.id)===id)).filter(Boolean);
+      const count=document.getElementById('favoritesCount');if(count)count.textContent=items.length+' треков';
       list.innerHTML='';
       if(!items.length){list.innerHTML='<div class="favorites-empty">Пока нет любимых песен</div>';return;}
       items.forEach(track=>{
-        const row=document.createElement('div');row.className='favorite-track';
+        const idx=tracks.indexOf(track);
+        const row=document.createElement('div');row.className='favorite-track'+(idx===currentTrackIndex&&favoritesPlaybackMode?' is-playing':'');
         const cover=document.createElement('img');cover.alt='';cover.src=track.coverUrl||'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"%3E%3Crect width="40" height="40" rx="8" fill="%23334155"/%3E%3Cpath d="M23 8v17a6 6 0 1 1-3-5V8z" fill="%23cbd5e1"/%3E%3C/svg%3E';
         const copy=document.createElement('div');copy.className='favorite-track-copy';
         const title=document.createElement('strong');title.textContent=track.title||track.name;
         const artist=document.createElement('small');artist.textContent=track.artist||'Неизвестный исполнитель';
         copy.append(title,artist);
+        const play=document.createElement('button');play.className='favorite-play';play.type='button';play.textContent=idx===currentTrackIndex&&!audioPlayer.paused?'Ⅱ':'▶';play.setAttribute('aria-label','Слушать песню');
+        play.addEventListener('click',e=>{e.stopPropagation();if(idx===currentTrackIndex&&favoritesPlaybackMode&&!audioPlayer.paused){audioPlayer.pause();}else{startFavoritesPlayback(idx);}});
         const remove=document.createElement('button');remove.className='favorite-remove';remove.type='button';remove.textContent='♥';remove.setAttribute('aria-label','Убрать из любимых');
         remove.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(track);});
-        row.append(cover,copy,remove);
-        row.addEventListener('click',()=>{const idx=tracks.indexOf(track);if(idx>=0){loadTrack(idx);audioPlayer.play().catch(()=>{});document.getElementById('favoritesModal').classList.remove('active');}});
+        row.append(cover,copy,play,remove);
+        row.addEventListener('click',()=>startFavoritesPlayback(idx));
         list.appendChild(row);
       });
     }
@@ -2466,6 +2528,7 @@
     nextBtn.addEventListener('click', () => {
       triggerButtonAnim(nextBtn);
       if (!tracks.length) return;
+      if(favoritesPlaybackMode&&playNextFavorite())return;
       let nextIndex = recommendationQueue.length ? recommendationQueue.shift() : (currentTrackIndex + 1) % tracks.length;
       if (nextIndex < 0 || nextIndex >= tracks.length) nextIndex = 0;
       loadTrack(nextIndex);
@@ -2480,7 +2543,15 @@
     const refreshWaveBtn=document.getElementById('refreshWave');
     const desktopRefreshBtn=document.getElementById('desktopRefreshBtn');
     const waterOverlay=document.getElementById('waterOverlay');
-    function refreshRecommendations(button){
+    function refreshRecommendations(button,event){
+      if(event&&event.target&&event.target.closest('.favorites-mode-close')){leaveFavoritesPlayback();return;}
+      if(favoritesPlaybackMode){
+        favoritesPlaybackQueue=shuffleIndexes(favoriteIndexes(true));
+        if(button){button.classList.add('is-shuffling');setTimeout(()=>button.classList.remove('is-shuffling'),700);}
+        if(waterOverlay){waterOverlay.classList.remove('active');void waterOverlay.offsetWidth;waterOverlay.classList.add('active');}
+        setTimeout(()=>waterOverlay&&waterOverlay.classList.remove('active'),1400);
+        return;
+      }
       if(button && button.disabled)return;
       if(button){button.disabled=true;button.textContent='Обновляем…';}
       if(waterOverlay){waterOverlay.classList.remove('active');void waterOverlay.offsetWidth;waterOverlay.classList.add('active');}
@@ -2488,8 +2559,8 @@
       if(button)setTimeout(()=>{button.disabled=false;button.textContent='Обновить рекомендации';},1350);
       setTimeout(()=>waterOverlay&&waterOverlay.classList.remove('active'),1400);
     }
-    refreshWaveBtn.addEventListener('click',()=>refreshRecommendations(refreshWaveBtn));
-    if(desktopRefreshBtn)desktopRefreshBtn.addEventListener('click',()=>refreshRecommendations(desktopRefreshBtn));
+    refreshWaveBtn.addEventListener('click',e=>refreshRecommendations(refreshWaveBtn,e));
+    if(desktopRefreshBtn)desktopRefreshBtn.addEventListener('click',e=>refreshRecommendations(desktopRefreshBtn,e));
 
     document.getElementById('selectMusicFolderBtn').addEventListener('click',()=>document.getElementById('folderMusicInput').click());
     document.getElementById('closeAdminUploadBtn').addEventListener('click',closeAdminUpload);
@@ -2518,6 +2589,7 @@
     });
 
     audioPlayer.addEventListener('ended', () => {
+      if(favoritesPlaybackMode){playNextFavorite();return;}
       nextBtn.click();
     });
 
