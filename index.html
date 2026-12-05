@@ -2109,8 +2109,8 @@
       [document.getElementById('desktopRefreshBtn'),document.getElementById('refreshWave')].forEach(btn=>{
         if(!btn)return;
         btn.classList.toggle('favorites-mode-active',favoritesPlaybackMode);
-        btn.innerHTML=favoritesPlaybackMode?'<span>Любимые · перемешать</span><span class="favorites-mode-close" title="Выйти из режима любимых" aria-label="Выйти из режима любимых">×</span>':'Обновить рекомендации';
-        btn.setAttribute('aria-label',favoritesPlaybackMode?'Перемешать любимые песни или выйти из режима':'Обновить рекомендации');
+        btn.innerHTML=favoritesPlaybackMode?'<span>Обновить любимые</span><span class="favorites-mode-close" title="Выйти из режима любимых" aria-label="Выйти из режима любимых">×</span>':'Обновить рекомендации';
+        btn.setAttribute('aria-label',favoritesPlaybackMode?'Обновить список любимых песен или выйти из режима':'Обновить рекомендации');
       });
     }
     function startFavoritesPlayback(index){
@@ -2250,7 +2250,8 @@
     function updateRecommendationCard() {
       const el=document.getElementById('nextTrackTitle'); if(!el)return;
       recommendationQueue=recommendationQueue.filter(i=>i!==currentTrackIndex&&tracks[i]);
-      const i=recommendationQueue.length?recommendationQueue[0]:(tracks.length>1?(currentTrackIndex+1)%tracks.length:-1);
+      const activeQueue=favoritesPlaybackMode?favoritesPlaybackQueue:recommendationQueue;
+      const i=activeQueue.length?activeQueue[0]:(tracks.length>1&&!favoritesPlaybackMode?(currentTrackIndex+1)%tracks.length:-1);
       el.textContent=i>=0?(tracks[i].title||tracks[i].name):'Пока нет следующего трека';
     }
 
@@ -2583,18 +2584,16 @@
     function refreshRecommendations(button,event){
       const closeControl=event&&event.target&&event.target.closest?event.target.closest('.favorites-mode-close'):null;
       if(closeControl){event.preventDefault();event.stopPropagation();leaveFavoritesPlayback();return;}
+      if(button && button.disabled)return;
+      if(button)button.disabled=true;
+      if(waterOverlay){waterOverlay.classList.remove('active');void waterOverlay.offsetWidth;waterOverlay.classList.add('active');}
       if(favoritesPlaybackMode){
         favoritesPlaybackQueue=shuffleIndexes(favoriteIndexes(true));
-        if(button){button.classList.add('is-shuffling');setTimeout(()=>button.classList.remove('is-shuffling'),700);}
-        if(waterOverlay){waterOverlay.classList.remove('active');void waterOverlay.offsetWidth;waterOverlay.classList.add('active');}
-        setTimeout(()=>waterOverlay&&waterOverlay.classList.remove('active'),1400);
-        return;
+      }else{
+        shuffleRecommendationQueue();
       }
-      if(button && button.disabled)return;
-      if(button){button.disabled=true;button.textContent='Обновляем…';}
-      if(waterOverlay){waterOverlay.classList.remove('active');void waterOverlay.offsetWidth;waterOverlay.classList.add('active');}
-      shuffleRecommendationQueue();
-      if(button)setTimeout(()=>{button.disabled=false;button.textContent='Обновить рекомендации';},1350);
+      updateRecommendationCard();
+      if(button)setTimeout(()=>{button.disabled=false;updateFavoritesPlaybackUI();},1350);
       setTimeout(()=>waterOverlay&&waterOverlay.classList.remove('active'),1400);
     }
     refreshWaveBtn.addEventListener('click',e=>refreshRecommendations(refreshWaveBtn,e));
