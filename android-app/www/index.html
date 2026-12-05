@@ -2222,7 +2222,7 @@
     // мобильного оператора к домену Supabase Storage.
     function getMusicProxyUrl(path) {
       const safePath = String(path || '').split('/').map(encodeURIComponent).join('/');
-      return window.location.origin + '/music-proxy/' + safePath;
+      return 'https://promusic-six.vercel.app/music-proxy/' + safePath;
     }
 
     function openDB() {
