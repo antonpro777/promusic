@@ -19,6 +19,21 @@ npx cap open android
 
 В Android Studio дождись синхронизации Gradle. Для тестового APK выбери **Build → Build Bundle(s) / APK(s) → Build APK(s)**. APK появится в `android-app/android/app/build/outputs/apk/debug/`.
 
+## Автоматическая сборка APK через GitHub
+
+В репозитории настроен workflow **Build ProMusic Android APK**. Он запускается при изменениях в `android-app/` и его можно запустить вручную:
+
+1. Открой репозиторий https://github.com/antonpro777/promusic
+2. Перейди во вкладку **Actions**.
+3. Выбери **Build ProMusic Android APK**.
+4. Нажми **Run workflow** → ещё раз **Run workflow**.
+5. Дождись зелёного статуса **Success**.
+6. Открой завершённый запуск и внизу страницы найди **Artifacts**.
+7. Скачай архив `promusic-debug-apk`, распакуй его. Внутри будет `app-debug.apk`.
+8. Перенеси APK на Android-телефон и открой его для установки. Если Android спросит разрешение на установку из этого источника, разреши его для приложения, которым открываешь файл.
+
+Это тестовая debug-сборка, не публикация в Google Play. APK не содержит музыкальную библиотеку: избранные треки сохраняются отдельно в памяти приложения.
+
 ## Обновление веб-версии внутри Android
 После изменения `www/index.html` выполни из `android-app`:
 
