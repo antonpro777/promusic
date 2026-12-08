@@ -2666,7 +2666,7 @@
           status.textContent='Загрузка '+(done+failed+1)+' из '+list.length+': '+file.name;
           const meta=await readMusicMetadata(file);
           const signed=await adminUploadRequest('sign',{kind:'audio',fileName:file.name},token);
-          const uploaded=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(signed.path,signed.token,file,{contentType:file.type||'audio/mpeg'});
+          const uploaded=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(signed.path,signed.token,file,{contentType:file.type||'audio/mpeg',cacheControl:'31536000'});
           if(uploaded.error)throw uploaded.error;
           let coverPath=null;
           const coverFile=meta.cover||sidecarFor(file);
@@ -2674,7 +2674,7 @@
             const coverType=coverFile.type||'image/jpeg';
             const ext=coverType.split('/')[1]||coverFile.name.split('.').pop().toLowerCase()||'jpg';
             const cs=await adminUploadRequest('sign',{kind:'cover',fileName:file.name+'.'+ext},token);
-            const cu=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(cs.path,cs.token,coverFile,{contentType:coverType});
+            const cu=await catalogClient.storage.from('promusic-library').uploadToSignedUrl(cs.path,cs.token,coverFile,{contentType:coverType,cacheControl:'31536000'});
             if(!cu.error)coverPath=cs.path;else console.warn('Не удалось загрузить обложку:',cu.error);
           }
           await adminUploadRequest('register',{title:meta.title,artist:meta.artist,fileName:file.name,filePath:signed.path,coverPath},token);
