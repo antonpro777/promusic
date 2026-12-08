@@ -3115,20 +3115,28 @@
           const trackObj = { id: item.id, name: item.name, blob: item.blob, title: item.name.replace(/\.[^/.]+$/, ""), artist: 'Неизвестный' };
           tracks.push(trackObj);
 
-          if (window.jsmediatags) {
+          // Чтение ID3-тегов не должно тормозить запуск каталога и плеера.
+          const readTagsWhenIdle = () => {
+            if (!window.jsmediatags || !item.blob) return;
             window.jsmediatags.read(item.blob, {
               onSuccess: (tag) => {
-                const tags = tag.tags;
+                const tags = tag.tags || {};
                 if (tags.title) trackObj.title = tags.title;
                 if (tags.artist) trackObj.artist = tags.artist;
-                if (tags.picture) {
+                if (tags.picture && !trackObj.coverUrl) {
                   const { data, format } = tags.picture;
                   let base64String = "";
                   for (let i = 0; i < data.length; i++) base64String += String.fromCharCode(data[i]);
                   trackObj.coverUrl = `data:${format};base64,${window.btoa(base64String)}`;
                 }
-              }
+              },
+              onError: () => {}
             });
+          };
+          if ('requestIdleCallback' in window) {
+            requestIdleCallback(readTagsWhenIdle, { timeout: 5000 });
+          } else {
+            setTimeout(readTagsWhenIdle, 1200);
           }
         }
 
@@ -3488,9 +3496,14 @@
 
 
     // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
-    window.addEventListener('DOMContentLoaded', async () => {
-      await initApp();
-      await loadPublicLibrary();
+    window.addEventListener('DOMContentLoaded', () => {
+      // Не заставляем публичный каталог ждать IndexedDB и чтения тегов локальных файлов.
+      // initApp применяет настройки синхронно, а локальные треки догружаются в фоне.
+      initApp();
+      loadPublicLibrary().catch(error => {
+        console.error('Не удалось запустить каталог:', error);
+        if (catalogStatus) catalogStatus.textContent = 'Не удалось загрузить каталог. Проверь подключение.';
+      });
     });
   </script>
 </body>
