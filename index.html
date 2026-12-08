@@ -2512,6 +2512,56 @@
     }
 
     function mergePublicCatalogRows(rows) {
+      for (const row of rows || []) {
+        const mapped = mapPublicTrack(row);
+        const existing = tracks.find(t => String(t.publicId) === String(row.id));
+        if (existing) Object.assign(existing, mapped);
+        else tracks.push(mapped);
+      }
+    }
+
+    async function loadPublicLibrary() {
+      if (catalogStatus) catalogStatus.textContent = '';
+      trackTitleEl.textContent='Загрузка';
+      trackArtistEl.textContent='Загружаем музыку…';
+      coverArt.classList.add('is-loading');
+      coverArt.innerHTML='<div class="cover-loading-state"><span class="cover-loading-spinner"></span><strong>Загрузка</strong></div>';
+
+      // Показываем последний сохранённый каталог сразу, не ожидая ответа сети.
+      let cachedRows = [];
+      try {
+        cachedRows = JSON.parse(localStorage.getItem(PUBLIC_CATALOG_CACHE_KEY) || '[]');
+        if (!Array.isArray(cachedRows)) cachedRows = [];
+      } catch (_) { cachedRows = []; }
+      if (cachedRows.length) {
+        mergePublicCatalogRows(cachedRows);
+        if (currentTrackIndex < 0 && tracks.length) {
+          loadTrack(0);
+          shuffleRecommendationQueue();
+        }
+      }
+
+      const { data: rows, error } = await catalogClient
+        .from('library_tracks')
+        .select('id,title,artist,file_name,file_path,cover_path')
+        .eq('is_active', true)
+        .order('created_at', { ascending: true });
+
+      if (error) {
+        console.error('Ошибка каталога:', error);
+        if(tracks.length){
+          if(currentTrackIndex < 0) loadTrack(Math.floor(Math.random()*tracks.length));
+          shuffleRecommendationQueue();
+        } else {
+          trackTitleEl.textContent='Не удалось загрузить';
+          trackArtistEl.textContent='Проверьте подключение';
+          coverArt.classList.remove('is-loading');
+          coverArt.innerHTML='<svg class="cover-placeholder-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';
+        }
+        renderFavorites();
+        return;
+      }
+
       mergePublicCatalogRows(rows || []);
       try {
         localStorage.setItem(PUBLIC_CATALOG_CACHE_KEY, JSON.stringify(rows || []));
